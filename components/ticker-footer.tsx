@@ -2,7 +2,6 @@
 
 export function TickerFooter() {
   const items = [
-    "SYSTEM: STABLE",
     "KERNEL: 6.x_UBUNTU",
     "ENGINE: RAPTOR_V3_FFSC",
     "MODEL: CLAUDE_3.5_SONNET",
@@ -10,16 +9,16 @@ export function TickerFooter() {
   ]
 
   // Duplicate for seamless loop
-  const tickerContent = [...items, ...items]
+  const tickerContent = [...items, ...items, ...items, ...items]
 
   return (
-    <footer className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/5 bg-black/80 backdrop-blur-sm">
-      <div className="overflow-hidden py-3">
+    <footer className="fixed bottom-14 md:bottom-0 left-0 right-0 z-30 border-t border-border bg-background/90 backdrop-blur-sm md:left-16 lg:left-20">
+      <div className="overflow-hidden py-2 sm:py-3">
         <div className="animate-ticker flex whitespace-nowrap">
           {tickerContent.map((item, index) => (
             <span
               key={index}
-              className="mx-8 font-mono text-xs tracking-widest text-muted-foreground"
+              className="mx-4 sm:mx-6 font-mono text-[10px] sm:text-xs tracking-wider text-muted-foreground"
             >
               [ {item} ]
             </span>

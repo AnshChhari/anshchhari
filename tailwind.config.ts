@@ -10,8 +10,13 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-jakarta)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-geist-mono)', 'Menlo', 'monospace'],
+      },
+      colors: {
+        status: 'var(--status)',
+        cobalt: '#2E5BFF',
+        phosphor: '#22C55E',
       },
     },
   },

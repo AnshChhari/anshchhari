@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'A.C | Propulsion & Intelligence',
-  description: 'Architecting at the edge of Propulsion & Intelligence. Methalox frontier, agentic architecture, and core systems engineering.',
+  title: 'Ansh Chhari | Technical Command Center',
+  description: 'Exploring propulsion engineering and machine intelligence. FFSC efficiency, agentic reasoning, and core systems.',
   generator: 'v0.app',
-  keywords: ['propulsion', 'AI', 'aerospace', 'agentic architecture', 'systems engineering', 'methalox', 'raptor'],
+  keywords: ['propulsion', 'AI', 'aerospace', 'starlink', 'raptor', 'machine learning', 'NEET'],
   authors: [{ name: 'Ansh Chhari' }],
   icons: {
     icon: [
@@ -39,9 +39,11 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#020202',
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 }
 
 export default function RootLayout({
@@ -51,7 +53,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${plusJakarta.variable} ${geistMono.variable} font-sans antialiased bg-black text-foreground`}>
+      <body className={`${plusJakarta.variable} ${geistMono.variable} font-sans antialiased`}>
         {children}
         <Analytics />
       </body>
