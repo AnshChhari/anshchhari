@@ -1,209 +1,153 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { WireframePlanet } from "./wireframe-planet"
-import { CandlestickChart } from "./candlestick-chart"
-import { TerminalVisual } from "./terminal-visual"
+import { useEffect, useRef, useState } from "react"
+import { NozzleWireframe } from "./nozzle-wireframe"
+import { NeuralPulse } from "./neural-pulse"
 
-interface ProjectCardProps {
-  title: string
-  description: string
-  tags: string[]
+interface CardProps {
   children: React.ReactNode
   className?: string
-  delay?: number
 }
 
-function ProjectCard({ title, description, tags, children, className = "", delay = 0 }: ProjectCardProps) {
-  const [isVisible, setIsVisible] = useState(false)
+function GlassCard({ children, className = "" }: CardProps) {
+  const cardRef = useRef<HTMLDivElement>(null)
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
+  const [isHovering, setIsHovering] = useState(false)
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), delay)
-    return () => clearTimeout(timer)
-  }, [delay])
+    const card = cardRef.current
+    if (!card) return
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = card.getBoundingClientRect()
+      setMousePosition({
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top,
+      })
+    }
+
+    card.addEventListener("mousemove", handleMouseMove)
+    return () => card.removeEventListener("mousemove", handleMouseMove)
+  }, [])
 
   return (
     <div
-      className={`glass-card rounded-xl p-6 transition-all duration-500 hover:scale-[1.02] ${className} ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      }`}
+      ref={cardRef}
+      onMouseEnter={() => setIsHovering(true)}
+      onMouseLeave={() => setIsHovering(false)}
+      className={`relative overflow-hidden rounded-lg bg-black/40 backdrop-blur-xl kinetic-border transition-all duration-300 ${className}`}
+      style={{
+        background: isHovering
+          ? `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(79, 70, 229, 0.05), transparent 40%)`
+          : undefined,
+      }}
     >
-      <div className="flex flex-col h-full">
-        <div className="flex-1 flex items-center justify-center mb-6">
-          {children}
-        </div>
-        <div>
-          <h3 className="text-xl font-semibold text-foreground mb-2">{title}</h3>
-          <p className="text-sm text-muted-foreground mb-4 leading-relaxed">{description}</p>
-          <div className="flex flex-wrap gap-2">
-            {tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-2 py-1 text-xs font-mono rounded bg-secondary/50 text-muted-foreground border border-border"
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
+      {children}
     </div>
   )
 }
 
 export function ProjectMatrix() {
   return (
-    <section className="px-6 py-20">
+    <section className="px-6 py-24 sm:py-32">
       <div className="max-w-6xl mx-auto">
         {/* Section header */}
-        <div className="mb-12">
-          <p className="text-sm font-mono text-muted-foreground uppercase tracking-widest mb-2">
+        <div className="mb-16">
+          <h2 className="font-mono text-xs tracking-[0.3em] text-muted-foreground uppercase mb-4">
             Project Matrix
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-foreground">
-            Systems & Research
           </h2>
+          <div className="h-px w-16 bg-white/20" />
         </div>
 
-        {/* Bento grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Orbital Mechanics - Large card */}
-          <ProjectCard
-            title="Orbital Mechanics"
-            description="Satellite tracking systems and rocket propulsion research. Real-time trajectory analysis and orbital decay predictions."
-            tags={["Python", "NumPy", "Astrodynamics"]}
-            className="md:col-span-2 lg:col-span-1 lg:row-span-2 min-h-[400px]"
-            delay={100}
-          >
-            <div className="w-full h-48 lg:h-64 flex items-center justify-center">
-              <WireframePlanet />
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {/* Propulsion - Primary Card */}
+          <GlassCard className="md:col-span-2 lg:col-span-2 p-8 min-h-[400px] flex flex-col">
+            <div className="flex-1 flex flex-col lg:flex-row gap-8">
+              {/* Content */}
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="inline-block px-3 py-1 text-xs font-mono tracking-wider bg-white/5 text-muted-foreground mb-6 uppercase">
+                    Propulsion
+                  </span>
+                  <h3 className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-6" style={{ letterSpacing: "0.1em" }}>
+                    THE METHALOX FRONTIER
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed max-w-lg">
+                    Analyzing the Raptor 3 Full-Flow Staged Combustion (FFSC) cycle. 
+                    Deleting complexity via gasification to achieve a 330-bar chamber pressure—the ultimate engineering subtraction.
+                  </p>
+                </div>
+                
+                {/* Stats */}
+                <div className="flex gap-8 mt-8 pt-6 border-t border-white/5">
+                  <div>
+                    <div className="font-mono text-2xl font-bold text-foreground">330</div>
+                    <div className="text-xs text-muted-foreground font-mono">BAR PRESSURE</div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-2xl font-bold text-foreground">FFSC</div>
+                    <div className="text-xs text-muted-foreground font-mono">CYCLE TYPE</div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Visual */}
+              <div className="flex-1 min-h-[250px]">
+                <NozzleWireframe />
+              </div>
             </div>
-          </ProjectCard>
+          </GlassCard>
 
-          {/* Quant Labs */}
-          <ProjectCard
-            title="Quant Labs"
-            description="Algorithmic trading models and market volatility analysis using statistical arbitrage."
-            tags={["Python", "Pandas", "TA-Lib"]}
-            className="min-h-[280px]"
-            delay={200}
-          >
-            <div className="w-full h-40 flex items-center justify-center">
-              <CandlestickChart />
+          {/* Intelligence - Secondary Card */}
+          <GlassCard className="p-8 min-h-[400px] flex flex-col">
+            <div className="flex-1 flex flex-col">
+              <span className="inline-block px-3 py-1 text-xs font-mono tracking-wider bg-white/5 text-muted-foreground mb-6 uppercase w-fit">
+                Intelligence
+              </span>
+              <h3 className="font-mono text-xl font-bold tracking-tight text-foreground mb-4" style={{ letterSpacing: "0.1em" }}>
+                AGENTIC ARCHITECTURE
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed mb-8">
+                The pivot from LLMs to Autonomous Reasoning Agents (Claude/GPT-o1). 
+                Developing the synergy between AI World Models and local Ubuntu kernels.
+              </p>
+              
+              {/* Visual */}
+              <div className="flex-1 flex items-center justify-center">
+                <NeuralPulse />
+              </div>
             </div>
-          </ProjectCard>
+          </GlassCard>
 
-          {/* Core Systems */}
-          <ProjectCard
-            title="Core Systems"
-            description="Ubuntu Linux environments, networking bridges, and custom TUI tools for system administration."
-            tags={["Linux", "Bash", "Networking"]}
-            className="min-h-[280px]"
-            delay={300}
-          >
-            <div className="w-full h-40 flex items-center justify-center">
-              <TerminalVisual />
+          {/* Infrastructure - Small Card */}
+          <GlassCard className="lg:col-span-3 p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="flex-1">
+                <span className="inline-block px-3 py-1 text-xs font-mono tracking-wider bg-white/5 text-muted-foreground mb-4 uppercase">
+                  Infrastructure
+                </span>
+                <h3 className="font-mono text-xl font-bold tracking-tight text-foreground mb-3" style={{ letterSpacing: "0.1em" }}>
+                  CORE SYSTEMS
+                </h3>
+                <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
+                  Optimized Linux environments and deterministic networking. 
+                  Terminal-first architecture on Ubuntu 24.04.
+                </p>
+              </div>
+              
+              {/* Terminal preview */}
+              <div className="flex-shrink-0 font-mono text-sm bg-black/60 p-4 rounded border border-white/5">
+                <div className="flex items-center gap-2 text-muted-foreground mb-2">
+                  <span className="text-green-500">$</span>
+                  <span>uname -r</span>
+                </div>
+                <div className="text-foreground/70">6.x.x-ubuntu</div>
+              </div>
             </div>
-          </ProjectCard>
-
-          {/* Additional cards */}
-          <ProjectCard
-            title="Signal Processing"
-            description="RF signal analysis for satellite communication systems and ground station telemetry."
-            tags={["SDR", "GNURadio", "FFT"]}
-            className="min-h-[280px]"
-            delay={400}
-          >
-            <div className="w-full h-40 flex items-center justify-center">
-              <SignalWave />
-            </div>
-          </ProjectCard>
-
-          <ProjectCard
-            title="Data Pipelines"
-            description="High-frequency data ingestion and real-time analytics for market microstructure research."
-            tags={["Kafka", "TimescaleDB", "Rust"]}
-            className="min-h-[280px]"
-            delay={500}
-          >
-            <div className="w-full h-40 flex items-center justify-center">
-              <DataFlow />
-            </div>
-          </ProjectCard>
+          </GlassCard>
         </div>
       </div>
     </section>
-  )
-}
-
-// Signal wave visual
-function SignalWave() {
-  return (
-    <svg className="w-full h-full max-w-[200px]" viewBox="0 0 200 100">
-      <defs>
-        <linearGradient id="signalGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-          <stop offset="0%" stopColor="rgba(99, 102, 241, 0.2)" />
-          <stop offset="50%" stopColor="rgba(99, 102, 241, 0.8)" />
-          <stop offset="100%" stopColor="rgba(99, 102, 241, 0.2)" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M 0 50 Q 25 20, 50 50 T 100 50 T 150 50 T 200 50"
-        stroke="url(#signalGradient)"
-        strokeWidth="2"
-        fill="none"
-        className="animate-pulse"
-      />
-      <path
-        d="M 0 50 Q 25 80, 50 50 T 100 50 T 150 50 T 200 50"
-        stroke="rgba(147, 51, 234, 0.5)"
-        strokeWidth="1.5"
-        fill="none"
-        className="animate-pulse"
-        style={{ animationDelay: "0.5s" }}
-      />
-    </svg>
-  )
-}
-
-// Data flow visual
-function DataFlow() {
-  return (
-    <svg className="w-full h-full max-w-[200px]" viewBox="0 0 200 100">
-      {/* Nodes */}
-      {[20, 60, 100, 140, 180].map((x, i) => (
-        <g key={i}>
-          <circle
-            cx={x}
-            cy={50 + Math.sin(i * 0.8) * 20}
-            r="8"
-            fill="rgba(99, 102, 241, 0.3)"
-            stroke="rgba(99, 102, 241, 0.8)"
-            strokeWidth="1"
-          />
-          <circle
-            cx={x}
-            cy={50 + Math.sin(i * 0.8) * 20}
-            r="3"
-            fill="rgba(99, 102, 241, 1)"
-            className="animate-pulse"
-            style={{ animationDelay: `${i * 0.2}s` }}
-          />
-        </g>
-      ))}
-      {/* Connections */}
-      {[0, 1, 2, 3].map((i) => (
-        <line
-          key={i}
-          x1={20 + i * 40}
-          y1={50 + Math.sin(i * 0.8) * 20}
-          x2={60 + i * 40}
-          y2={50 + Math.sin((i + 1) * 0.8) * 20}
-          stroke="rgba(99, 102, 241, 0.4)"
-          strokeWidth="1"
-          strokeDasharray="4 2"
-        />
-      ))}
-    </svg>
   )
 }
