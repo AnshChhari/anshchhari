@@ -38,10 +38,10 @@ export function TerminalVisual() {
         <div className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
       </div>
       <div className="space-y-1 min-h-[80px]">
-        {lines.map((line, i) => (
+        {lines.filter(Boolean).map((line, i) => (
           <div
-            key={`${line}-${i}`}
-            className={`${line.startsWith("$") ? "text-[oklch(0.7_0.2_145)]" : "text-muted-foreground"}`}
+            key={`${i}-${line}`}
+            className={line.startsWith("$") ? "text-[oklch(0.7_0.2_145)]" : "text-muted-foreground"}
           >
             {line}
           </div>
