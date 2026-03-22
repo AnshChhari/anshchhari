@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist_Mono, Inter } from 'next/font/google'
+import { Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const inter = Inter({ 
+const plusJakarta = Plus_Jakarta_Sans({ 
   subsets: ["latin"],
-  variable: '--font-inter'
+  variable: '--font-jakarta'
 });
 
 const geistMono = Geist_Mono({ 
@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Ansh Chhari | Space Technology & Quantitative Finance',
-  description: 'Building at the intersection of Space Technology & Quantitative Finance. Orbital mechanics, algorithmic trading, and systems engineering.',
+  title: 'A.C | Propulsion & Intelligence',
+  description: 'Architecting at the edge of Propulsion & Intelligence. Methalox frontier, agentic architecture, and core systems engineering.',
   generator: 'v0.app',
-  keywords: ['space technology', 'quantitative finance', 'orbital mechanics', 'algorithmic trading', 'systems engineering'],
+  keywords: ['propulsion', 'AI', 'aerospace', 'agentic architecture', 'systems engineering', 'methalox', 'raptor'],
   authors: [{ name: 'Ansh Chhari' }],
   icons: {
     icon: [
@@ -51,7 +51,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`${inter.variable} ${geistMono.variable} font-sans antialiased bg-black text-foreground`}>
+      <body className={`${plusJakarta.variable} ${geistMono.variable} font-sans antialiased bg-black text-foreground`}>
         {children}
         <Analytics />
       </body>
