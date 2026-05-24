@@ -1,6 +1,7 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
-import { ProjectMatrix } from "@/components/project-matrix"
+import { BeyondMedicine } from "@/components/beyond-medicine"
+import { CinemaSection } from "@/components/cinema-section"
 import { TickerFooter } from "@/components/ticker-footer"
 
 export default function Home() {
@@ -9,22 +10,26 @@ export default function Home() {
       {/* Film grain overlay */}
       <div className="film-grain" />
 
-      {/* Header */}
+      {/* Navigation */}
       <Header />
 
       {/* Content */}
-      <div className="relative z-10 pb-16">
+      <div className="relative z-10">
         {/* Hero Section */}
         <Hero />
         
-        {/* Divider */}
-        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-        
-        {/* Project Matrix - Bento Grid */}
-        <ProjectMatrix />
+        {/* Beyond Medicine Section */}
+        <div className="border-t border-white/5">
+          <BeyondMedicine />
+        </div>
+
+        {/* Cinema Section */}
+        <div className="border-t border-white/5">
+          <CinemaSection />
+        </div>
       </div>
 
-      {/* Ticker Footer */}
+      {/* Footer */}
       <TickerFooter />
     </main>
   )
