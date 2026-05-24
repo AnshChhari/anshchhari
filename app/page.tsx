@@ -14,19 +14,19 @@ export default function Home() {
       <Header />
 
       {/* Content */}
-      <div className="relative z-10">
+      <div className="relative z-10 pt-0">
         {/* Hero Section */}
         <Hero />
         
-        {/* Beyond Medicine Section */}
-        <div className="border-t border-white/5">
+        {/* Explorations Section */}
+        <section className="border-t border-white/10">
           <BeyondMedicine />
-        </div>
+        </section>
 
-        {/* Cinema Section */}
-        <div className="border-t border-white/5">
+        {/* Cinematic Archive Section */}
+        <section className="border-t border-white/10">
           <CinemaSection />
-        </div>
+        </section>
       </div>
 
       {/* Footer */}

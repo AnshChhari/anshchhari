@@ -13,52 +13,52 @@ interface Movie {
 export function CinemaSection() {
   const movies: Movie[] = [
     {
-      title: 'Project Hail Mary',
-      year: 2026,
-      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ZILEBiuKci1kenSC3oPBl4O4bvh42H.png',
-      meaning: 'Built my fascination for scale, time and ambition.',
-    },
-    {
-      title: 'The Martian',
-      year: 2015,
-      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-k7rSfZzJ0pxAnkJzesHHO0RAZCDaSl.png',
-      meaning: 'Ingenuity against impossible odds.',
+      title: 'Interstellar',
+      year: 2014,
+      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-I2VsBHu3gKMUvj5yvXfI7CyXpLyrUd.png',
+      meaning: 'Scale, time and ambition.',
     },
     {
       title: 'The Godfather',
       year: 1972,
       poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-5hjpgTBHLga5Dnb3OtGShaShEyqq7n.png',
-      meaning: 'Masterpiece of storytelling and power.',
-    },
-    {
-      title: 'Whiplash',
-      year: 2014,
-      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-cFrpu9J0Mvd5DTBnK51IPjdm0yar7A.png',
-      meaning: 'Intensity and obsession portrayed perfectly.',
-    },
-    {
-      title: 'Parasite',
-      year: 2019,
-      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-8pjP3Xk4JUDVIzZrLaka0FUfKNATSc.png',
-      meaning: 'Social commentary through brilliant visuals.',
+      meaning: 'Masterpiece of power and control.',
     },
     {
       title: 'The Social Network',
       year: 2010,
       poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fVwTq3mh9OX00BgkXkk03XYFvcFvHd.png',
-      meaning: 'Made technology feel cultural.',
+      meaning: 'Technology as culture.',
+    },
+    {
+      title: 'Parasite',
+      year: 2019,
+      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-8pjP3Xk4JUDVIzZrLaka0FUfKNATSc.png',
+      meaning: 'Social structures and decay.',
     },
     {
       title: 'Chungking Express',
       year: 1994,
       poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-smTBVWnlcncmQRHIalh8doMPlvzHQG.png',
-      meaning: 'Poetic cinema that captures emotion.',
+      meaning: 'Poetry in motion.',
     },
     {
-      title: 'Interstellar',
+      title: 'Whiplash',
       year: 2014,
-      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-I2VsBHu3gKMUvj5yvXfI7CyXpLyrUd.png',
-      meaning: 'Scale, time and humanity&apos;s reach.',
+      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-cFrpu9J0Mvd5DTBnK51IPjdm0yar7A.png',
+      meaning: 'Obsession and precision.',
+    },
+    {
+      title: 'The Martian',
+      year: 2015,
+      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-k7rSfZzJ0pxAnkJzesHHO0RAZCDaSl.png',
+      meaning: 'Engineering the impossible.',
+    },
+    {
+      title: 'Project Hail Mary',
+      year: 2021,
+      poster: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-ZILEBiuKci1kenSC3oPBl4O4bvh42H.png',
+      meaning: 'Humanity&apos;s last breath.',
     },
   ]
 
@@ -86,31 +86,25 @@ export function CinemaSection() {
   }
 
   return (
-    <section id="cinema" className="relative py-24 px-6 overflow-hidden">
-      {/* Background glow effects */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 right-1/4 w-[600px] h-[600px] bg-gradient-radial from-blue-500/5 via-transparent to-transparent blur-3xl" />
-        <div className="absolute bottom-1/4 left-1/4 w-[500px] h-[500px] bg-gradient-radial from-purple-500/5 via-transparent to-transparent blur-3xl" />
-      </div>
-
+    <section id="archive" className="relative py-24 px-6 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        {/* Section heading */}
+        {/* Section heading - terminal style */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="mb-20 text-center"
+          className="mb-20"
         >
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-sans font-bold text-white mb-4">
-            Cinema I Keep Revisiting
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-mono font-bold text-white mb-3 tracking-tight">
+            CINEMATIC ARCHIVE
           </h2>
-          <p className="text-lg text-white/60 font-light">
-            Stories, visuals and characters that stayed with me.
+          <p className="text-base text-white/50 font-light tracking-wide">
+            Films that stayed in memory.
           </p>
         </motion.div>
 
-        {/* Movies grid */}
+        {/* Movies grid - 4 columns */}
         <motion.div
           variants={containerVariants}
           initial="hidden"
@@ -124,13 +118,13 @@ export function CinemaSection() {
               variants={cardVariants}
               className="group relative"
             >
-              {/* Movie poster card */}
+              {/* Movie card - minimal, archived aesthetic */}
               <motion.div
                 whileHover={{
-                  y: -12,
-                  transition: { duration: 0.3 },
+                  y: -6,
+                  transition: { duration: 0.25 },
                 }}
-                className="relative h-96 rounded-xl overflow-hidden movie-card"
+                className="relative h-80 overflow-hidden border border-white/10 group-hover:border-white/25 transition-all duration-300 bg-black/40"
               >
                 {/* Poster image */}
                 <div className="relative w-full h-full">
@@ -138,41 +132,45 @@ export function CinemaSection() {
                     src={movie.poster}
                     alt={movie.title}
                     fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="object-cover group-hover:scale-110 transition-transform duration-700"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    priority={idx < 4}
                   />
 
-                  {/* Gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 group-hover:opacity-70 transition-opacity duration-300" />
+                  {/* Dark overlay - very dark to preserve archival feel */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-90 group-hover:opacity-75 transition-opacity duration-300" />
 
-                  {/* Content overlay */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-6">
-                    {/* Year badge */}
-                    <div className="mb-4">
-                      <span className="inline-block px-3 py-1 rounded-full text-xs font-mono text-white/60 bg-white/5 border border-white/10 group-hover:bg-white/10 group-hover:text-white/80 transition-all duration-300">
-                        {movie.year}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h3 className="text-xl font-bold text-white mb-2 group-hover:text-white transition-colors">
-                      {movie.title}
-                    </h3>
-
-                    {/* Meaning - revealed on hover */}
-                    <motion.p
-                      initial={{ opacity: 0, y: 10 }}
-                      whileHover={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="text-sm text-white/70 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    >
-                      {movie.meaning}
-                    </motion.p>
-                  </div>
+                  {/* Subtle scanlines overlay */}
+                  <div className="absolute inset-0 opacity-[0.03] bg-gradient-to-b from-white to-transparent pointer-events-none" />
                 </div>
 
-                {/* Glow border on hover */}
-                <div className="absolute inset-0 rounded-xl border border-white/0 group-hover:border-white/20 transition-colors duration-300 pointer-events-none" />
+                {/* Content overlay */}
+                <div className="absolute inset-0 flex flex-col justify-end p-4">
+                  {/* Year - monospace */}
+                  <div className="mb-3">
+                    <span className="text-xs font-mono text-white/40 tracking-wider">
+                      [{movie.year}]
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h3 className="text-base font-mono font-semibold text-white mb-2 group-hover:text-white/90 transition-colors tracking-wide">
+                    {movie.title}
+                  </h3>
+
+                  {/* Metadata - revealed on hover */}
+                  <motion.p
+                    initial={{ opacity: 0, y: 4 }}
+                    whileHover={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.25 }}
+                    className="text-xs text-white/50 leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 font-light"
+                  >
+                    {movie.meaning}
+                  </motion.p>
+                </div>
+
+                {/* Subtle top glow on hover */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
             </motion.div>
           ))}
