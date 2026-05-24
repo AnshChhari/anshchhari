@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'A.C | Propulsion & Intelligence',
-  description: 'Architecting at the edge of Propulsion & Intelligence. Methalox frontier, agentic architecture, and core systems engineering.',
+  title: 'Ansh Chhari | Medical Student • AI • Robotics • Space',
+  description: 'Exploring AI, space systems, robotics, and thoughtful technology. A futuristic personal universe.',
   generator: 'v0.app',
-  keywords: ['propulsion', 'AI', 'aerospace', 'agentic architecture', 'systems engineering', 'methalox', 'raptor'],
+  keywords: ['medical student', 'AI', 'space systems', 'robotics', 'aerospace', 'technology', 'portfolio', 'cinematic'],
   authors: [{ name: 'Ansh Chhari' }],
   icons: {
     icon: [
