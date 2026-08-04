@@ -5,7 +5,7 @@ import { ArrowDown } from 'lucide-react'
 
 export function Hero() {
   const mainText = 'Ansh Chhari'
-  const subText = 'Architecting at the edge of Rocket Propulsion, Satellite Mesh Networks, and Quantized Intelligence.'
+  const subText = 'A 17yr old guy who likes to tinker stuff and is currently interested in Artificial Intelligence, Satellite Mesh Networks, BCIs, Philosophy and Psychology.'
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -63,7 +63,7 @@ export function Hero() {
           variants={itemVariants}
           className="text-xs md:text-sm font-mono text-green-400 tracking-[0.2em] uppercase mb-6 opacity-80"
         >
-          Welcome to
+          Hey, I am
         </motion.p>
 
         {/* Main title */}
