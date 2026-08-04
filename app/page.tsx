@@ -2,6 +2,7 @@ import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { BeyondMedicine } from "@/components/beyond-medicine"
 import { CinemaSection } from "@/components/cinema-section"
+import { ResearchSection } from "@/components/research-section"
 import { TickerFooter } from "@/components/ticker-footer"
 
 export default function Home() {
@@ -26,6 +27,11 @@ export default function Home() {
         {/* Cinematic Archive Section */}
         <section className="border-t border-white/10">
           <CinemaSection />
+        </section>
+
+        {/* Research Section */}
+        <section className="border-t border-white/10">
+          <ResearchSection />
         </section>
       </div>
 

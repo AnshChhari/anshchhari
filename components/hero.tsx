@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 
 export function Hero() {
   const mainText = 'Ansh Chhari'
-  const subText = 'Architecting at the edge of Propulsion & Intelligence.'
+  const subText = 'Architecting at the edge of Propulsion, Satellite Networks & Artificial Intelligence.'
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-20 overflow-hidden">
