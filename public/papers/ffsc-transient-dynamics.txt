@@ -1,0 +1,13 @@
+Transient Gas-Gas Dynamics in Full-Flow Staged Combustion (FFSC) Methane/LOX Architectures
+
+Research Note / Draft
+Category: Aerospace Propulsion
+Status: In Progress
+
+Abstract:
+Investigating fluid-thermal dynamics during transient throttling in dual-preburner Full-Flow Staged Combustion (FFSC) rocket engines. Analyzes oxygen and fuel turbopump spin-up stability, autogenous tank pressurization, and gas-gas injector mixing efficiency under sub-critical to super-critical pressure transitions.
+
+Technical Tags:
+#FullFlowStagedCombustion #DualPreburner #AutogenousPressurization #RaptorArchitecture #LOX-CH4
+
+Note: This is a research note / draft and is currently in development.

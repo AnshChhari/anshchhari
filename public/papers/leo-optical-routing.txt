@@ -1,0 +1,13 @@
+Direct-to-Cell Ephemeris Routing & Phased Array Spatial Beamforming in LEO Constellations
+
+Research Note / Draft
+Category: Satellite Systems
+Status: In Progress
+
+Abstract:
+An inquiry into low-latency packet routing across Optical Inter-Satellite Links (OISL) within Low-Earth Orbit (LEO) satellite constellations. Benchmarks Doppler compensation algorithms and dynamic eNodeB payload spatial beamforming for direct broadband connectivity to unmodified mobile handsets.
+
+Technical Tags:
+#StarlinkDtC #OpticalISL #PhasedArray #eNodeB #DopplerCompensation #LEOMesh
+
+Note: This is a research note / draft and is currently in development.

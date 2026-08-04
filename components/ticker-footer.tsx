@@ -13,8 +13,8 @@ export function TickerFooter() {
   ]
 
   return (
-    <footer id="contact" className="relative border-t border-white/10 bg-black/50 backdrop-blur-sm">
-      <div className="max-w-7xl mx-auto px-6 py-16">
+    <footer id="contact" className="relative border-t border-white/10 bg-gradient-to-t from-black via-black/50 to-black/0">
+      <div className="max-w-7xl mx-auto px-6 py-20">
         {/* Main footer content */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
           {/* Left section - Description */}
@@ -41,13 +41,13 @@ export function TickerFooter() {
               Navigation
             </h4>
             <nav className="space-y-2 text-sm">
-              {['About', 'Interests', 'Cinema', 'Projects'].map((item) => (
+              {[{ label: 'Research', href: '#research' }, { label: 'Home', href: '#' }].map((item) => (
                 <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="text-white/60 hover:text-white transition-colors duration-300"
+                  key={item.label}
+                  href={item.href}
+                  className="text-white/60 hover:text-cyan-400 transition-colors duration-300"
                 >
-                  {item}
+                  {item.label}
                 </a>
               ))}
             </nav>

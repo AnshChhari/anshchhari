@@ -1,0 +1,179 @@
+
+
+Empirical Evaluation of 4-Bit Post-Training Quantization on
+Llama-3-8B:
+Memory Footprint, Latency, and Multi-Domain Accuracy on
+Consumer Hardware
+Ansh Chhari
+Independent Researcher, Guna, Madhya Pradesh, India
+contact@anshchhari.vercel.app
+July 5, 2026
+Abstract
+The   deployment   of   multi-billion   parameter   language
+models  on  consumer-grade  hardware  requires  stringent
+memory  optimization.    This  study  presents  a  compre-
+hensive empirical benchmarking of Post-Training Quanti-
+zation (PTQ) techniques—specifically Activation-Aware
+Weight Quantization (AWQ) and GPTQ—applied to the
+Meta-Llama-3-8B-Instruct  model.We  systematically
+evaluate the trade-offs between VRAM consumption, de-
+code throughput,  Time to First Token (TTFT), and task
+performance  across  coding  (HumanEval),  mathematical
+reasoning (GSM8K), and general knowledge (MMLU) on
+a  single  NVIDIA  RTX  4090  GPU.  Our  results  indicate
+that 4-bit AWQ reduces the memory footprint from 16.1
+GB to 5.7 GB, freeing 10.4 GB of VRAM. This compres-
+sion increases decode throughput by 124% while exhibit-
+ing a marginal 1.8% degradation in zero-shot coding ac-
+curacy. These findings establish a validated systems-level
+baseline for deploying highly capable local models under
+tight hardware constraints.
+1  Introduction
+The deployment of Large Language Models (LLMs) in lo-
+cal, consumer-grade environments is strictly bottlenecked
+by  memory  bandwidth  and  Video  RAM  (VRAM)  ca-
+pacity.    While  16-bit  floating-point  (FP16)  models  of-
+fer baseline reasoning capabilities, their substantial mem-
+ory requirements preclude concurrent execution of multi-
+model pipelines on standard hardware, such as the 24 GB
+NVIDIA RTX 4090.
+Post-Training Quantization (PTQ) mitigates these con-
+straints by compressing model weights to lower bit-width
+formats (e.g.,  8-bit or 4-bit) without incurring the com-
+putational overhead associated with Quantization-Aware
+Training (QAT). Previous work has established the math-
+ematical viability of asymmetric uniform quantization [1,
+2].  However, localized deployment requires precise em-
+pirical measurement of how these theoretical methods im-
+pact system-level metrics, particularly latency and multi-
+domain reasoning, across varied calibration datasets.
+This  paper  evaluates  the  concrete  hardware  implica-
+tions of deploying quantized Llama-3-8B models [3]. We
+extend prior benchmarking efforts by introducing compre-
+hensive metrics,  including Time to First Token (TTFT),
+and  measuring  degradation  across  multiple  specific  do-
+mains rather than relying solely on perplexity.
+2  Quantization Formalism
+Quantization  maps  continuous  FP16  values  into  a  dis-
+crete integer space. The asymmetric uniform quantization
+function, incorporating a scaling factorSand a zero-point
+Z, utilizes a round-to-nearest-integer operation.  It is for-
+mally defined as:
+W
+q
+=clip
+
+⌊
+W
+S
+⌉+Z,q
+min
+,q
+max
+
+(1)
+where⌊·⌉denotes the round-to-nearest-integer operation,
+and[q
+min
+,q
+max
+]defines the boundaries of the target integer
+type.
+Advanced  PTQ  methods,  such  as  AWQ  [1],  protect
+salient weights corresponding to high-magnitude input ac-
+tivations.  By applying a per-channel scaling factor prior
+to quantization,  AWQ minimizes the quantization noise
+E=W−
+ˆ
+Win  critical  computation  paths,  thereby  pre-
+serving structural integrity at 4-bit precision.
+1
+
+3  Experimental Methodology
+To ensure reproducibility, our evaluation isolated specific
+hardware and software variables, utilizing a rigorous cali-
+bration framework.
+3.1  Hardware and Software Stack
+All  experiments  were  conducted  on  a  single  NVIDIA
+GeForce RTX 4090 GPU (24 GB GDDR6X VRAM). The
+host system utilized an AMD Ryzen 9 7950X processor
+and 64 GB of DDR5 RAM running Ubuntu 22.04.  Infer-
+ence and benchmarking were executed using vLLM ver-
+sion 0.4.0 [4] compiled with CUDA 12.1.
+3.2  Model and Calibration Parameters
+We  evaluated  theMeta-Llama-3-8B-Instructarchi-
+tecture.   To  address  potential  domain  mismatch  during
+quantization,  calibration  for  AWQ  and  GPTQ  utilized
+a  hybrid  dataset  comprising  both  standard  English  text
+(WikiText-2)  and  code  snippets  (a  subset  of  StarCoder
+data).
+Generation  hyperparameters  were  strictly  controlled
+across  all  benchmarks:   temperatureT=0.1,  top-p=
+0.95, a fixed prompt context of 1024 tokens, and a maxi-
+mum generation length of 512 tokens.
+4  Results and Analysis
+Table 1 details the empirical performance measurements,
+contrasting VRAM allocation, decode throughput, prefill
+latency  (TTFT),  and  accuracy  retention  across  standard
+benchmarks.
+4.1  Throughput and VRAM Trade-offs
+The empirical data confirms that 4-bit AWQ offers an op-
+timal compute-to-memory ratio for consumer hardware.
+VRAM  usage  decreased  by  10.4  GB  compared  to  the
+FP16 baseline, dropping from 16.1 GB to 5.7 GB. On a
+24 GB GPU, this leaves approximately 18.3 GB of avail-
+able VRAM, facilitating the simultaneous deployment of
+vision encoders or localized embedding models.
+Decode  throughput  scaled  non-linearly,  accelerating
+from 54.2 tokens/s (FP16) to 121.5 tokens/s (4-bit AWQ),
+primarily  driven  by  the  alleviation  of  memory  band-
+width  bottlenecks  during  auto-regressive  matrix  opera-
+tions.However,  this  compression  introduces  a  minor
+trade-off in prefill latency; TTFT increased from 142 ms
+to 160 ms due to the dequantization overhead during the
+initial forward pass.
+4.2  Multi-Domain Accuracy Retention
+Task  degradation  varied  by  domain.   Evaluated  against
+the HumanEval coding benchmark [5], 4-bit AWQ experi-
+enced a 1.8% absolute drop in pass@1 zero-shot accuracy.
+Mathematical  reasoning  (GSM8K)  proved  more  robust,
+retaining 78.4% accuracy (a 1.2% drop). The hybrid cali-
+bration dataset successfully mitigated catastrophic forget-
+ting in highly structured tasks like code generation, prov-
+ing that AWQ is highly suitable for engineering-focused
+inference workloads.
+5  Conclusion
+This  evaluation  provides  empirical  evidence  that  4-bit
+AWQ is a highly viable deployment format for 8-billion
+parameter models on consumer hardware. By shifting the
+bottleneck from VRAM capacity to compute capability,
+systems can achieve inference speeds exceeding 120 to-
+kens/s and free 10.4 GB of VRAM without incurring un-
+acceptable losses in reasoning or coding accuracy.
+References
+[1]  J.  Lin,  J.  Tang,  H.  Tang,  et  al.,AWQ:  Activation-
+aware  Weight  Quantization  for  LLM  Compression
+and  Acceleration,  Machine  Learning  and  Systems,
+2023.
+[2]  E.  Frantar,  S.  Ashkboos,  T.  Hoefler,  and  D.  Alis-
+tarh,GPTQ: Accurate Post-Training Quantization for
+Generative Pre-trained Transformers, arXiv preprint
+arXiv:2210.17323, 2022.
+[3]  Meta AI,The Llama 3 Herd of Models, arXiv preprint
+arXiv:2407.21783, 2024.
+[4]  W. Kwon, Z. Li, S. Zhuang, et al.,Efficient Memory
+Management for Large Language Model Serving with
+PagedAttention, SOSP, 2023.
+[5]  M. Chen, J. Tworek, H. Jun, et al.,Evaluating Large
+Language  Models  Trained  on  Code,  arXiv  preprint
+arXiv:2107.03374, 2021.
+2
+
+Table 1: Empirical benchmarking of Llama-3-8B-Instruct on an RTX 4090. Accuracy evaluated via zero-shot pass@1
+(HumanEval, GSM8K) and 5-shot (MMLU).
+FormatVRAM (GB)  Throughput (tok/s)  TTFT (ms)  HumanEval (%)  GSM8K (%)  MMLU (%)
+FP16 (Base)16.154.214262.279.668.4
+8-bit RTN9.368.114861.879.167.9
+4-bit GPTQ5.9118.216559.876.265.1
+4-bit AWQ5.7121.516060.478.466.8
+3
