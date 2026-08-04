@@ -31,24 +31,24 @@ export function Hero() {
     <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-20 overflow-hidden">
       {/* Animated background glows */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
-        {/* Primary cyan glow */}
+        {/* Primary green glow */}
         <motion.div
           animate={{
             y: [0, 50, 0],
-            opacity: [0.3, 0.5, 0.3],
+            opacity: [0.2, 0.35, 0.2],
           }}
           transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-radial from-cyan-500/30 via-cyan-500/5 to-transparent blur-3xl pointer-events-none"
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-radial from-green-500/20 via-green-500/5 to-transparent blur-3xl pointer-events-none"
         />
         
-        {/* Secondary purple glow */}
+        {/* Secondary emerald glow */}
         <motion.div
           animate={{
             y: [50, 0, 50],
-            opacity: [0.2, 0.4, 0.2],
+            opacity: [0.15, 0.3, 0.15],
           }}
           transition={{ duration: 10, repeat: Infinity }}
-          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-gradient-radial from-purple-500/20 via-purple-500/5 to-transparent blur-3xl pointer-events-none"
+          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-gradient-radial from-emerald-500/15 via-emerald-500/5 to-transparent blur-3xl pointer-events-none"
         />
       </div>
 
@@ -61,7 +61,7 @@ export function Hero() {
         {/* Prefix text */}
         <motion.p
           variants={itemVariants}
-          className="text-xs md:text-sm font-mono text-cyan-400 tracking-[0.2em] uppercase mb-6 opacity-80"
+          className="text-xs md:text-sm font-mono text-green-400 tracking-[0.2em] uppercase mb-6 opacity-80"
         >
           Welcome to
         </motion.p>
@@ -77,7 +77,7 @@ export function Hero() {
         {/* Divider */}
         <motion.div
           variants={itemVariants}
-          className="w-24 h-1 bg-gradient-to-r from-cyan-500/50 via-cyan-400 to-cyan-500/50 mx-auto mb-8 rounded-full"
+          className="w-24 h-1 bg-gradient-to-r from-green-500/50 via-green-400 to-green-500/50 mx-auto mb-8 rounded-full"
         />
 
         {/* Sub-heading */}
@@ -97,7 +97,7 @@ export function Hero() {
             href="#research"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 bg-gradient-to-r from-cyan-500 to-cyan-600 text-black font-mono text-sm font-bold uppercase tracking-wider rounded hover:shadow-lg hover:shadow-cyan-500/50 transition-all duration-300"
+            className="px-8 py-3 bg-gradient-to-r from-green-500 to-green-600 text-black font-mono text-sm font-bold uppercase tracking-wider rounded hover:shadow-lg hover:shadow-green-500/50 transition-all duration-300"
           >
             View Research
           </motion.a>

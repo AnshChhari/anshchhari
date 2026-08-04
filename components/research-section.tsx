@@ -27,7 +27,7 @@ const papers: Paper[] = [
     abstract:
       'A comprehensive empirical benchmarking of Post-Training Quantization (PTQ) techniques—specifically Activation-Aware Weight Quantization (AWQ) and GPTQ—applied to Meta-Llama-3-8B-Instruct on NVIDIA RTX 4090. Results demonstrate that 4-bit AWQ reduces VRAM footprint from 16.1 GB to 5.7 GB (saving 10.4 GB), boosting decode throughput by 124% (to 121.5 tok/s) with only a 1.8% degradation in zero-shot coding accuracy (HumanEval).',
     tags: ['#AWQ', '#GPTQ', '#PostTrainingQuantization', '#vLLM', '#RTX4090', '#HumanEval', '#MMLU'],
-    pdfUrl: 'https://example.com/papers/quantization.pdf',
+    pdfUrl: 'https://drive.google.com/file/d/1sblkauILH9eMorbZq_56Ry6tOW8HFf_s/view?usp=sharing',
     status: 'published',
   },
   {
@@ -122,10 +122,10 @@ export function ResearchSection() {
             {papers.map((paper, idx) => (
               <motion.div key={idx} variants={cardVariants} className="group">
                 {/* Paper card */}
-                <div className="p-5 md:p-6 border border-white/10 group-hover:border-cyan-500/50 bg-gradient-to-br from-white/5 to-white/[0.02] hover:from-white/[0.08] hover:to-white/[0.04] transition-all duration-300 rounded-lg backdrop-blur-sm">
+                <div className="p-5 md:p-6 border border-white/10 group-hover:border-green-500/50 bg-gradient-to-br from-white/5 to-white/[0.02] hover:from-white/[0.08] hover:to-white/[0.04] transition-all duration-300 rounded-lg backdrop-blur-sm">
                   {/* Category & Status */}
                   <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className="text-xs font-mono text-cyan-400/80 tracking-widest uppercase px-2 py-1 border border-cyan-500/30 rounded-sm bg-cyan-500/10">
+                    <span className="text-xs font-mono text-green-400/80 tracking-widest uppercase px-2 py-1 border border-green-500/30 rounded-sm bg-green-500/10">
                       {paper.category}
                     </span>
                     {paper.status === 'draft' && (
@@ -146,7 +146,7 @@ export function ResearchSection() {
                   </p>
 
                   {/* Title */}
-                  <h3 className="text-base md:text-lg font-bold text-white mb-4 leading-snug group-hover:text-cyan-300 transition-colors">
+                  <h3 className="text-base md:text-lg font-bold text-white mb-4 leading-snug group-hover:text-green-300 transition-colors">
                     {paper.title}
                   </h3>
 
@@ -158,7 +158,7 @@ export function ResearchSection() {
                   {/* Tags */}
                   <div className="mb-5 flex flex-wrap gap-2">
                     {paper.tags.map((tag, tagIdx) => (
-                      <span key={tagIdx} className="text-xs text-white/50 font-mono hover:text-cyan-400 transition-colors">
+                      <span key={tagIdx} className="text-xs text-white/50 font-mono hover:text-green-400 transition-colors">
                         {tag}
                       </span>
                     ))}
@@ -166,24 +166,45 @@ export function ResearchSection() {
 
                   {/* Actions */}
                   <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => handleOpenPaper(paper)}
-                      className="flex-1 sm:flex-none border border-cyan-500/50 hover:border-cyan-400 text-xs font-mono py-2 px-4 uppercase tracking-widest text-cyan-300 hover:text-white hover:bg-cyan-500/10 transition-all duration-200 rounded"
-                    >
-                      {paper.status === 'published' ? 'View Paper' : 'View Draft'}
-                    </motion.button>
-                    <motion.a
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      href={paper.pdfUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 sm:flex-none border border-white/30 hover:border-white text-xs font-mono py-2 px-4 uppercase tracking-widest text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded text-center"
-                    >
-                      Download PDF
-                    </motion.a>
+                    {paper.status === 'published' ? (
+                      <>
+                        <motion.a
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          href={paper.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 sm:flex-none border border-green-500/50 hover:border-green-400 text-xs font-mono py-2 px-4 uppercase tracking-widest text-green-300 hover:text-white hover:bg-green-500/10 transition-all duration-200 rounded"
+                        >
+                          View Paper
+                        </motion.a>
+                        <motion.a
+                          whileHover={{ scale: 1.02 }}
+                          whileTap={{ scale: 0.98 }}
+                          href={paper.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 sm:flex-none border border-green-500/50 hover:border-green-400 text-xs font-mono py-2 px-4 uppercase tracking-widest text-green-300 hover:text-white hover:bg-green-500/10 transition-all duration-200 rounded text-center"
+                        >
+                          Download PDF
+                        </motion.a>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          disabled
+                          className="flex-1 sm:flex-none border border-white/20 text-xs font-mono py-2 px-4 uppercase tracking-widest text-white/30 bg-white/[0.02] cursor-not-allowed rounded opacity-50"
+                        >
+                          View Paper
+                        </button>
+                        <button
+                          disabled
+                          className="flex-1 sm:flex-none border border-white/20 text-xs font-mono py-2 px-4 uppercase tracking-widest text-white/30 bg-white/[0.02] cursor-not-allowed rounded opacity-50 text-center"
+                        >
+                          Download PDF
+                        </button>
+                      </>
+                    )}
                   </div>
                 </div>
               </motion.div>

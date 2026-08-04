@@ -52,11 +52,9 @@ export function Header() {
             href="https://www.instagram.com/anshchhari1/"
             target="_blank"
             rel="noopener noreferrer"
-            whileHover={{ 
-              borderColor: 'rgba(255, 255, 255, 0.6)',
-              backgroundColor: 'rgba(255, 255, 255, 0.05)'
-            }}
-            className="px-5 py-2 font-mono text-xs font-semibold tracking-widest text-white border border-white/30 transition-all duration-300 uppercase"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            className="px-4 md:px-5 py-2 font-mono text-xs font-semibold tracking-widest text-white border border-green-500/50 bg-green-500/10 rounded hover:bg-green-500/20 hover:border-green-400 transition-all duration-300 uppercase"
           >
             Connect
           </motion.a>
