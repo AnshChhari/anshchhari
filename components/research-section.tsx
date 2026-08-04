@@ -27,7 +27,7 @@ const papers: Paper[] = [
     abstract:
       'A comprehensive empirical benchmarking of Post-Training Quantization (PTQ) techniques—specifically Activation-Aware Weight Quantization (AWQ) and GPTQ—applied to Meta-Llama-3-8B-Instruct on NVIDIA RTX 4090. Results demonstrate that 4-bit AWQ reduces VRAM footprint from 16.1 GB to 5.7 GB (saving 10.4 GB), boosting decode throughput by 124% (to 121.5 tok/s) with only a 1.8% degradation in zero-shot coding accuracy (HumanEval).',
     tags: ['#AWQ', '#GPTQ', '#PostTrainingQuantization', '#vLLM', '#RTX4090', '#HumanEval', '#MMLU'],
-    pdfUrl: '/papers/Ansh_Chhari_Quantization_Empirical_Revised.pdf',
+    pdfUrl: 'https://example.com/papers/quantization.pdf',
     status: 'published',
   },
   {
@@ -38,7 +38,7 @@ const papers: Paper[] = [
     abstract:
       'Investigating fluid-thermal dynamics during transient throttling in dual-preburner Full-Flow Staged Combustion (FFSC) rocket engines. Analyzes oxygen and fuel turbopump spin-up stability, autogenous tank pressurization, and gas-gas injector mixing efficiency under sub-critical to super-critical pressure transitions.',
     tags: ['#FullFlowStagedCombustion', '#DualPreburner', '#AutogenousPressurization', '#RaptorArchitecture', '#LOX-CH4'],
-    pdfUrl: '/papers/ffsc-transient-dynamics.txt',
+    pdfUrl: 'https://example.com/papers/ffsc.pdf',
     status: 'draft',
   },
   {
@@ -49,7 +49,7 @@ const papers: Paper[] = [
     abstract:
       'An inquiry into low-latency packet routing across Optical Inter-Satellite Links (OISL) within Low-Earth Orbit (LEO) satellite constellations. Benchmarks Doppler compensation algorithms and dynamic eNodeB payload spatial beamforming for direct broadband connectivity to unmodified mobile handsets.',
     tags: ['#StarlinkDtC', '#OpticalISL', '#PhasedArray', '#eNodeB', '#DopplerCompensation', '#LEOMesh'],
-    pdfUrl: '/papers/leo-optical-routing.txt',
+    pdfUrl: 'https://example.com/papers/leo.pdf',
     status: 'draft',
   },
 ]
@@ -93,21 +93,21 @@ export function ResearchSection() {
 
   return (
     <>
-      <section id="research" className="relative py-24 px-6 overflow-hidden">
-        <div className="max-w-6xl mx-auto">
+      <section id="research" className="relative py-16 md:py-24 px-4 md:px-6 overflow-hidden">
+        <div className="max-w-5xl mx-auto">
           {/* Section heading */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="mb-20"
+            className="mb-12 md:mb-20"
           >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-mono font-bold text-white mb-3 tracking-tight">
-              RESEARCH & PUBLICATIONS
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-mono text-white mb-3 tracking-tight">
+              RESEARCH PAPERS
             </h2>
-            <p className="text-base text-white/50 font-light tracking-wide">
-              Peer-reviewed papers and technical investigations.
+            <p className="text-sm md:text-base text-white/60 font-light tracking-wide">
+              Technical investigations and peer-reviewed publications.
             </p>
           </motion.div>
 
@@ -117,64 +117,73 @@ export function ResearchSection() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="grid grid-cols-1 md:grid-cols-1 lg:grid-cols-1 gap-8"
+            className="space-y-6"
           >
             {papers.map((paper, idx) => (
-              <motion.div key={idx} variants={cardVariants} className="group relative">
+              <motion.div key={idx} variants={cardVariants} className="group">
                 {/* Paper card */}
-                <div className="p-6 border border-zinc-800/80 bg-zinc-950/40 hover:border-zinc-700 transition-all duration-300 rounded-sm">
-                  {/* Header row */}
-                  <div className="mb-4 flex items-start justify-between gap-4">
-                    <div>
-                      {/* Category tag */}
-                      <div className="mb-3 flex items-center gap-2">
-                        <span className="text-xs font-mono text-zinc-500 tracking-widest uppercase">
-                          [ {paper.category} ]
-                        </span>
-                        {paper.status === 'draft' && (
-                          <span className="text-xs font-mono text-zinc-600 tracking-wider uppercase border border-zinc-700 px-2 py-0.5">
-                            Draft
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Date */}
-                      <p className="text-xs font-mono text-zinc-400 tracking-wider uppercase mb-3">
-                        {paper.date}
-                      </p>
-
-                      {/* Title */}
-                      <h3 className="text-lg sm:text-xl font-mono font-semibold text-white mb-4 leading-snug tracking-wide group-hover:text-white/90 transition-colors">
-                        {paper.title}
-                      </h3>
-                    </div>
+                <div className="p-5 md:p-6 border border-white/10 group-hover:border-cyan-500/50 bg-gradient-to-br from-white/5 to-white/[0.02] hover:from-white/[0.08] hover:to-white/[0.04] transition-all duration-300 rounded-lg backdrop-blur-sm">
+                  {/* Category & Status */}
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    <span className="text-xs font-mono text-cyan-400/80 tracking-widest uppercase px-2 py-1 border border-cyan-500/30 rounded-sm bg-cyan-500/10">
+                      {paper.category}
+                    </span>
+                    {paper.status === 'draft' && (
+                      <span className="text-xs font-mono text-amber-400/80 tracking-wider uppercase px-2 py-1 border border-amber-500/30 rounded-sm bg-amber-500/10">
+                        In Progress
+                      </span>
+                    )}
+                    {paper.status === 'published' && (
+                      <span className="text-xs font-mono text-emerald-400/80 tracking-wider uppercase px-2 py-1 border border-emerald-500/30 rounded-sm bg-emerald-500/10">
+                        Published
+                      </span>
+                    )}
                   </div>
 
+                  {/* Date */}
+                  <p className="text-xs font-mono text-white/50 tracking-wider uppercase mb-3">
+                    {paper.date}
+                  </p>
+
+                  {/* Title */}
+                  <h3 className="text-base md:text-lg font-bold text-white mb-4 leading-snug group-hover:text-cyan-300 transition-colors">
+                    {paper.title}
+                  </h3>
+
                   {/* Abstract */}
-                  <p className="text-sm text-zinc-400 leading-relaxed mb-6 group-hover:text-zinc-300 transition-colors">
+                  <p className="text-sm text-white/70 leading-relaxed mb-4 group-hover:text-white/80 transition-colors">
                     {paper.abstract}
                   </p>
 
                   {/* Tags */}
-                  <div className="mb-6 flex flex-wrap gap-2">
+                  <div className="mb-5 flex flex-wrap gap-2">
                     {paper.tags.map((tag, tagIdx) => (
-                      <span key={tagIdx} className="text-xs text-zinc-500 font-mono">
+                      <span key={tagIdx} className="text-xs text-white/50 font-mono hover:text-cyan-400 transition-colors">
                         {tag}
                       </span>
                     ))}
                   </div>
 
                   {/* Actions */}
-                  <div className="flex flex-wrap gap-3 pt-6 border-t border-zinc-800/50">
-                    <button
+                  <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
+                    <motion.button
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
                       onClick={() => handleOpenPaper(paper)}
-                      className="border border-zinc-700 hover:border-white text-xs font-mono py-1.5 px-3 uppercase tracking-widest text-zinc-300 hover:text-white transition-all duration-200"
+                      className="flex-1 sm:flex-none border border-cyan-500/50 hover:border-cyan-400 text-xs font-mono py-2 px-4 uppercase tracking-widest text-cyan-300 hover:text-white hover:bg-cyan-500/10 transition-all duration-200 rounded"
                     >
-                      {paper.status === 'published' ? 'Read Paper (PDF)' : 'Read Draft (PDF)'}
-                    </button>
-                    <button className="border border-zinc-700 hover:border-white text-xs font-mono py-1.5 px-3 uppercase tracking-widest text-zinc-300 hover:text-white transition-all duration-200">
-                      Summary
-                    </button>
+                      {paper.status === 'published' ? 'View Paper' : 'View Draft'}
+                    </motion.button>
+                    <motion.a
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      href={paper.pdfUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 sm:flex-none border border-white/30 hover:border-white text-xs font-mono py-2 px-4 uppercase tracking-widest text-white/70 hover:text-white hover:bg-white/10 transition-all duration-200 rounded text-center"
+                    >
+                      Download PDF
+                    </motion.a>
                   </div>
                 </div>
               </motion.div>

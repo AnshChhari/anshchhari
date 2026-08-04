@@ -41,13 +41,13 @@ export function TickerFooter() {
               Navigation
             </h4>
             <nav className="space-y-2 text-sm">
-              {['About', 'Interests', 'Cinema', 'Projects'].map((item) => (
+              {[{ label: 'Research', href: '#research' }, { label: 'Home', href: '#' }].map((item) => (
                 <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  className="text-white/60 hover:text-white transition-colors duration-300"
+                  key={item.label}
+                  href={item.href}
+                  className="text-white/60 hover:text-cyan-400 transition-colors duration-300"
                 >
-                  {item}
+                  {item.label}
                 </a>
               ))}
             </nav>
