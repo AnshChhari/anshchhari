@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Ansh Chhari |',
-  description: 'Exploring AI, space systems, robotics, and thoughtful technology.',
-  generator: 'myself',
+  title: 'Ansh Chhari | Medical Student • AI • Robotics • Space',
+  description: 'Exploring AI, space systems, robotics, and thoughtful technology. A futuristic personal universe.',
+  generator: 'v0.app',
   keywords: ['medical student', 'AI', 'space systems', 'robotics', 'aerospace', 'technology', 'portfolio', 'cinematic'],
   authors: [{ name: 'Ansh Chhari' }],
   icons: {

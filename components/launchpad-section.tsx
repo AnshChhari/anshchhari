@@ -14,7 +14,7 @@ interface Launch {
   mission?: { description?: string | null }
 }
 
-const API_URL = 'https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=15&mode=detailed'
+const API_URL = 'https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=9&mode=detailed'
 
 function formatIst(date: string) {
   return new Intl.DateTimeFormat('en-IN', {
@@ -66,13 +66,7 @@ export function LaunchpadSection() {
       const response = await fetch(API_URL)
       if (!response.ok) throw new Error('Telemetry request was rate-limited or unavailable.')
       const data = await response.json()
-      const now = new Date()
-      const futureLaunches = (data.results || []).filter((launch: Launch) => {
-        const isPast = new Date(launch.net) < now
-        const isSuccessful = launch.status?.name?.toLowerCase().includes('successful')
-        return !isPast && !isSuccessful
-      })
-      setLaunches(futureLaunches.slice(0, 9))
+      setLaunches(data.results || [])
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Telemetry unavailable. Try again shortly.')
     } finally {
