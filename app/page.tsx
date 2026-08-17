@@ -1,6 +1,8 @@
 import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { ResearchSection } from "@/components/research-section"
+import { LaunchpadSection } from "@/components/launchpad-section"
+import { StarlinkTracker } from "@/components/starlink-tracker"
 import { TickerFooter } from "@/components/ticker-footer"
 
 export default function Home() {
@@ -21,6 +23,8 @@ export default function Home() {
         <section className="border-t border-white/10">
           <ResearchSection />
         </section>
+        <LaunchpadSection />
+        <StarlinkTracker />
       </div>
 
       {/* Footer */}
