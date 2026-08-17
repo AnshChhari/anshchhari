@@ -40,6 +40,7 @@ export function Header() {
         {/* Right side - Launchpad, Time and Connect */}
         <div className="flex items-center gap-4 md:gap-8">
           <a href="#launchpad" className="hidden font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400 transition-colors hover:text-emerald-400 sm:block">Launchpad</a>
+          <a href="#starlink" className="hidden font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400 transition-colors hover:text-emerald-400 lg:block">Starlink</a>
           {/* Live time indicator */}
           <div className="hidden sm:flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-emerald-500/70 animate-pulse" />
