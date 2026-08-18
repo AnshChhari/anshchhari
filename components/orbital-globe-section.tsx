@@ -33,7 +33,7 @@ function orbitalPoint(record: SatelliteRecord, index: number) {
 }
 
 function EarthScene({ records, selected, onSelect, rotating }: { records: SatelliteRecord[]; selected: number | null; onSelect: (record: SatelliteRecord, index: number) => void; rotating: boolean }) {
-  const earthTexture = useTexture('/assets/3d/texture_earth.jpg')
+  const earthTexture = useTexture('/assets/3d/texture_earth.png')
   const points = useMemo(() => records.slice(0, POINT_LIMIT).map((record, index) => orbitalPoint(record, index)), [records])
   return (
     <>
