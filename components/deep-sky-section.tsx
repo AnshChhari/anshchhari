@@ -51,7 +51,7 @@ export function DeepSkySection() {
   }, [])
 
   return (
-    <section id="deep-sky" className="border-t border-zinc-900 bg-black px-4 py-16 md:px-6 md:py-24">
+    <section id="deep-sky" className="border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
           <Telescope className="h-4 w-4" aria-hidden="true" />
@@ -91,7 +91,7 @@ export function DeepSkySection() {
                   href={observation.hdurl || observation.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500 hover:text-emerald-400"
+                  className="inline-flex min-h-11 items-center border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500 hover:text-emerald-400"
                 >
                   OPEN HIGH RES
                 </a>
