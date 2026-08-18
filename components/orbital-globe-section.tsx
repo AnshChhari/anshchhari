@@ -10,7 +10,7 @@ type SatelliteRecord = { OBJECT_NAME?: string; NORAD_CAT_ID?: number; INCLINATIO
 type Selected = { name: string; id: number; altitude: number; velocity: number; orbit: string }
 
 const EARTH_RADIUS = 2.2
-const POINT_LIMIT = 240
+const POINT_LIMIT = 120
 
 function satelliteColor(record: SatelliteRecord) {
   const name = (record.OBJECT_NAME || '').toUpperCase()
@@ -50,11 +50,11 @@ function EarthScene({ records, selected, onSelect, rotating }: { records: Satell
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[new Float32Array(points.flatMap((point) => point.toArray())), 3]} count={points.length} array={new Float32Array(points.flatMap((point) => point.toArray()))} itemSize={3} />
         </bufferGeometry>
-        <pointsMaterial color="#b9ffd3" size={0.01} sizeAttenuation transparent opacity={0.65} />
+        <pointsMaterial color="#b9ffd3" size={0.014} sizeAttenuation transparent opacity={0.8} />
       </points>
       {points.map((point, index) => (
         <mesh key={`${records[index]?.NORAD_CAT_ID || index}`} position={point} onClick={() => onSelect(records[index], index)}>
-          <sphereGeometry args={[selected === index ? 0.045 : 0.018, 6, 6]} />
+          <sphereGeometry args={[selected === index ? 0.055 : 0.028, 6, 6]} />
           <meshBasicMaterial color={selected === index ? '#ffffff' : satelliteColor(records[index])} />
         </mesh>
       ))}

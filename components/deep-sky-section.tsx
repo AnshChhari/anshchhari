@@ -33,7 +33,7 @@ export function DeepSkySection() {
 
     async function loadObservation() {
       try {
-        const response = await fetch("https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY")
+        const response = await fetch("/api/nasa-apod")
         if (!response.ok) throw new Error("NASA API unavailable")
         const data = (await response.json()) as Apod
         if (!cancelled) setObservation(data)
