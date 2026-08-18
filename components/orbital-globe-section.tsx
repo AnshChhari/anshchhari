@@ -50,11 +50,11 @@ function EarthScene({ records, selected, onSelect, rotating }: { records: Satell
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[new Float32Array(points.flatMap((point) => point.toArray())), 3]} count={points.length} array={new Float32Array(points.flatMap((point) => point.toArray()))} itemSize={3} />
         </bufferGeometry>
-        <pointsMaterial color="#b9ffd3" size={0.022} sizeAttenuation transparent opacity={0.65} />
+        <pointsMaterial color="#b9ffd3" size={0.01} sizeAttenuation transparent opacity={0.65} />
       </points>
       {points.map((point, index) => (
         <mesh key={`${records[index]?.NORAD_CAT_ID || index}`} position={point} onClick={() => onSelect(records[index], index)}>
-          <sphereGeometry args={[selected === index ? 0.075 : 0.035, 8, 8]} />
+          <sphereGeometry args={[selected === index ? 0.045 : 0.018, 6, 6]} />
           <meshBasicMaterial color={selected === index ? '#ffffff' : satelliteColor(records[index])} />
         </mesh>
       ))}
