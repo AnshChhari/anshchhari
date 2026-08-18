@@ -82,7 +82,7 @@ export function LaunchpadSection() {
 
   useEffect(() => { loadLaunches() }, [loadLaunches])
 
-  return <section id="launchpad" className="border-t border-white/10 bg-black px-4 py-20 md:px-6 md:py-28">
+  return <section id="launchpad" className="border-t border-white/10 bg-black px-4 py-16 sm:px-6 sm:py-20 md:py-28">
     <div className="mx-auto max-w-6xl">
       <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
@@ -90,7 +90,7 @@ export function LaunchpadSection() {
           <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">Launchpad</h2>
           <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-500">Upcoming missions, launch windows, and orbital hardware in motion.</p>
         </div>
-        <button onClick={loadLaunches} disabled={loading} className="inline-flex items-center gap-2 self-start border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-400 disabled:cursor-wait disabled:opacity-60"><Loader2 className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />Refresh_Data</button>
+        <button onClick={loadLaunches} disabled={loading} className="inline-flex min-h-11 items-center gap-2 self-start border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-400 disabled:cursor-wait disabled:opacity-60"><Loader2 className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />Refresh_Data</button>
       </div>
       {error && <div role="alert" className="mb-6 border border-zinc-700 bg-zinc-950 px-4 py-3 font-mono text-xs text-zinc-400">[ERROR] {error}</div>}
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">{loading ? Array.from({ length: 9 }, (_, index) => <LaunchSkeleton key={index} />) : launches.map((launch) => <LaunchCard key={launch.id} launch={launch} />)}</div>
