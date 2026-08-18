@@ -2,7 +2,7 @@ import { Header } from "@/components/header"
 import { Hero } from "@/components/hero"
 import { ResearchSection } from "@/components/research-section"
 import { LaunchpadSection } from "@/components/launchpad-section"
-import { StarlinkTracker } from "@/components/starlink-tracker"
+import { DeepSkySection } from "@/components/deep-sky-section"
 import { TickerFooter } from "@/components/ticker-footer"
 
 export default function Home() {
@@ -24,7 +24,7 @@ export default function Home() {
           <ResearchSection />
         </section>
         <LaunchpadSection />
-        <StarlinkTracker />
+        <DeepSkySection />
       </div>
 
       {/* Footer */}
