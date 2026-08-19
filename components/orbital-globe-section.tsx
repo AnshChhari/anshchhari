@@ -1,16 +1,17 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
-import { OrbitControls, useTexture } from '@react-three/drei'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { Line, OrbitControls, useTexture } from '@react-three/drei'
 import { Globe2, Pause, Play, Rotate3D, Satellite as SatelliteIcon } from 'lucide-react'
 import * as THREE from 'three'
+import * as satellite from 'satellite.js'
 
-type SatelliteRecord = { OBJECT_NAME?: string; NORAD_CAT_ID?: number; INCLINATION?: number; RA_OF_ASC_NODE?: number; ARG_OF_PERICENTER?: number; MEAN_MOTION?: number }
+type SatelliteRecord = { OBJECT_NAME?: string; NORAD_CAT_ID?: number; INCLINATION?: number; RA_OF_ASC_NODE?: number; ARG_OF_PERICENTER?: number; MEAN_MOTION?: number; TLE_LINE1?: string; TLE_LINE2?: string }
 type Selected = { name: string; id: number; altitude: number; velocity: number; orbit: string }
 
 const EARTH_RADIUS = 2.2
-const POINT_LIMIT = 120
+const POINT_LIMIT = 5000
 
 function satelliteColor(record: SatelliteRecord) {
   const name = (record.OBJECT_NAME || '').toUpperCase()
@@ -22,43 +23,87 @@ function satelliteColor(record: SatelliteRecord) {
   return '#8affc1'
 }
 
-function orbitalPoint(record: SatelliteRecord, index: number) {
+function orbitalPoint(record: SatelliteRecord, index: number, time = new Date()) {
+  const r = EARTH_RADIUS + 0.08
+  if (record.TLE_LINE1 && record.TLE_LINE2) {
+    try {
+      const satrec = satellite.twoline2satrec(record.TLE_LINE1, record.TLE_LINE2)
+      const propagated = satellite.propagate(satrec, time)
+      if (propagated && propagated.position && typeof propagated.position !== 'boolean') {
+        const gmst = satellite.gstime(time)
+        const geodetic = satellite.eciToGeodetic(propagated.position, gmst)
+        const latitude = geodetic.latitude
+        const longitude = geodetic.longitude
+        const altitude = Math.max(0.04, Math.min(0.7, geodetic.height / 6371))
+        const radius = EARTH_RADIUS + altitude
+        return new THREE.Vector3(radius * Math.cos(latitude) * Math.cos(longitude), radius * Math.sin(latitude), radius * Math.cos(latitude) * Math.sin(longitude))
+      }
+    } catch {
+      // Fall back to a deterministic orbital distribution for incomplete records.
+    }
+  }
   const inclination = THREE.MathUtils.degToRad(Number(record.INCLINATION || 51.6))
-  const node = THREE.MathUtils.degToRad(Number(record.RA_OF_ASC_NODE || (index * 47) % 360))
   const phase = (index * 137.5) % 360
   const latitude = Math.sin(THREE.MathUtils.degToRad(phase)) * (inclination * 0.8)
-  const longitude = node + THREE.MathUtils.degToRad(phase * 1.7)
-  const r = EARTH_RADIUS + 0.08
+  const longitude = THREE.MathUtils.degToRad((index * 47 + phase * 1.7) % 360)
   return new THREE.Vector3(r * Math.cos(latitude) * Math.cos(longitude), r * Math.sin(latitude), r * Math.cos(latitude) * Math.sin(longitude))
+}
+
+function OrbitTrails({ records }: { records: SatelliteRecord[] }) {
+  const trails = useMemo(() => records.slice(0, 240).map((record, index) => {
+    const points = Array.from({ length: 33 }, (_, step) => orbitalPoint(record, index, new Date(Date.now() + (step - 16) * 90 * 1000)))
+    return { points, color: satelliteColor(record) }
+  }), [records])
+  return <group>{trails.map((trail, index) => <Line key={index} points={trail.points} color={trail.color} transparent opacity={0.28} lineWidth={0.7} />)}</group>
 }
 
 function EarthScene({ records, selected, onSelect, rotating }: { records: SatelliteRecord[]; selected: number | null; onSelect: (record: SatelliteRecord, index: number) => void; rotating: boolean }) {
   const earthTexture = useTexture('/assets/3d/texture_earth.png')
-  const points = useMemo(() => records.slice(0, POINT_LIMIT).map((record, index) => orbitalPoint(record, index)), [records])
+  const pointRef = useRef<THREE.Points>(null)
+  const lastUpdateRef = useRef(0)
+  const geometry = useMemo(() => {
+    const positionArray = new Float32Array(POINT_LIMIT * 3)
+    const colorArray = new Float32Array(POINT_LIMIT * 3)
+    const positions = records.slice(0, POINT_LIMIT).map((record, index) => orbitalPoint(record, index))
+    positions.forEach((point, index) => point.toArray(positionArray, index * 3))
+    records.slice(0, POINT_LIMIT).forEach((record, index) => {
+      const color = new THREE.Color(satelliteColor(record))
+      color.toArray(colorArray, index * 3)
+    })
+    const buffer = new THREE.BufferGeometry()
+    buffer.setAttribute('position', new THREE.BufferAttribute(positionArray, 3))
+    buffer.setAttribute('color', new THREE.BufferAttribute(colorArray, 3))
+    return buffer
+  }, [records])
+
+  useEffect(() => {
+    geometry.setDrawRange(0, Math.min(records.length, POINT_LIMIT))
+    return () => geometry.dispose()
+  }, [geometry, records.length])
+
+  useFrame((state) => {
+    if (state.clock.elapsedTime - lastUpdateRef.current < 0.1) return
+    lastUpdateRef.current = state.clock.elapsedTime
+    const position = geometry.getAttribute('position') as THREE.BufferAttribute
+    const now = new Date(Date.now() - state.clock.elapsedTime * 350)
+    records.slice(0, POINT_LIMIT).forEach((record, index) => {
+      const point = orbitalPoint(record, index, now)
+      position.setXYZ(index, point.x, point.y, point.z)
+    })
+    position.needsUpdate = true
+    if (pointRef.current) pointRef.current.rotation.y = rotating ? state.clock.elapsedTime * 0.012 : 0
+  })
+
   return (
     <>
       <ambientLight intensity={1.5} />
-      <mesh>
-        <sphereGeometry args={[EARTH_RADIUS, 64, 48]} />
-        <meshBasicMaterial map={earthTexture} color="#b7d9c1" />
-      </mesh>
-      <mesh scale={1.012}>
-        <sphereGeometry args={[EARTH_RADIUS, 48, 32]} />
-        <meshBasicMaterial color="#53ff9b" wireframe transparent opacity={0.12} />
-      </mesh>
-      <points>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[new Float32Array(points.flatMap((point) => point.toArray())), 3]} count={points.length} array={new Float32Array(points.flatMap((point) => point.toArray()))} itemSize={3} />
-        </bufferGeometry>
-        <pointsMaterial color="#b9ffd3" size={0.014} sizeAttenuation transparent opacity={0.8} />
+      <mesh><sphereGeometry args={[EARTH_RADIUS, 64, 48]} /><meshBasicMaterial map={earthTexture} color="#b7d9c1" /></mesh>
+      <mesh scale={1.012}><sphereGeometry args={[EARTH_RADIUS, 48, 32]} /><meshBasicMaterial color="#53ff9b" wireframe transparent opacity={0.12} /></mesh>
+      <OrbitTrails records={records} />
+      <points ref={pointRef} geometry={geometry} onClick={(event) => { if (event.index !== undefined && records[event.index]) onSelect(records[event.index], event.index) }}>
+        <pointsMaterial vertexColors size={0.018} sizeAttenuation transparent opacity={0.9} depthWrite={false} />
       </points>
-      {points.map((point, index) => (
-        <mesh key={`${records[index]?.NORAD_CAT_ID || index}`} position={point} onClick={() => onSelect(records[index], index)}>
-          <sphereGeometry args={[selected === index ? 0.055 : 0.028, 6, 6]} />
-          <meshBasicMaterial color={selected === index ? '#ffffff' : satelliteColor(records[index])} />
-        </mesh>
-      ))}
-      <OrbitControls enablePan={false} enableZoom={true} autoRotate={rotating} autoRotateSpeed={0.6} minDistance={3.4} maxDistance={7} />
+      <OrbitControls enablePan={false} enableZoom autoRotate={rotating} autoRotateSpeed={0.35} minDistance={3.4} maxDistance={7} />
     </>
   )
 }
@@ -73,12 +118,21 @@ export function OrbitalGlobeSection() {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/satellites')
-      .then((response) => { if (!response.ok) throw new Error('CelesTrak unavailable'); return response.json() })
-      .then((data: SatelliteRecord[]) => { if (!cancelled) setRecords(data.filter((item) => item.OBJECT_NAME).slice(0, POINT_LIMIT)) })
-      .catch(() => { if (!cancelled) setError('CelesTrak feed unavailable. Try again later.') })
-      .finally(() => { if (!cancelled) setLoading(false) })
-    return () => { cancelled = true }
+    const loadSatellites = async () => {
+      try {
+        const response = await fetch(`/api/satellites?refresh=${Date.now()}`, { cache: 'no-store' })
+        if (!response.ok) throw new Error('CelesTrak unavailable')
+        const data = (await response.json()) as SatelliteRecord[]
+        if (!cancelled) { setRecords(data.filter((item) => item.OBJECT_NAME).slice(0, POINT_LIMIT)); setError('') }
+      } catch {
+        if (!cancelled) setError('CelesTrak feed unavailable. Try again later.')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+    loadSatellites()
+    const refresh = window.setInterval(loadSatellites, 5 * 60 * 1000)
+    return () => { cancelled = true; window.clearInterval(refresh) }
   }, [])
 
   function selectSatellite(record: SatelliteRecord, index: number) {
@@ -88,7 +142,7 @@ export function OrbitalGlobeSection() {
   }
 
   return (
-    <section id="orbital-globe" className="border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 md:py-24">
+    <section id="orbital-globe" className="scroll-mt-24 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400"><Globe2 className="size-4" aria-hidden="true" /><span>[LIVE 3D VECTOR GLOBE]</span></div>
         <div className="mb-8 flex flex-col gap-5 border-b border-zinc-800 pb-6 md:flex-row md:items-end md:justify-between"><div><p className="mb-3 font-mono text-xs uppercase tracking-widest text-zinc-600">ACTIVE OBJECT CATALOG // {records.length || '---'} POINTS</p><h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">ORBITAL 3D</h2></div><button type="button" onClick={() => setRotating((value) => !value)} className="inline-flex min-h-11 items-center gap-2 border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500 hover:text-emerald-400">{rotating ? <Pause className="size-4" /> : <Play className="size-4" />} TOGGLE ROTATE</button></div>
