@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server'
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const response = await fetch('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY', {
+    const date = new URL(request.url).searchParams.get('date')
+    const query = new URLSearchParams({ api_key: 'DEMO_KEY' })
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) query.set('date', date)
+    const response = await fetch(`https://api.nasa.gov/planetary/apod?${query.toString()}`, {
       headers: { Accept: 'application/json', 'User-Agent': 'Ansh-Space-Observatory/1.0' },
       next: { revalidate: 1800 },
     })

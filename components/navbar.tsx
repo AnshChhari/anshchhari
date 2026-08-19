@@ -26,6 +26,14 @@ export function Navbar() {
     return () => clearInterval(interval)
   }, [])
 
+  function navigateTo(href: string) {
+    setMenuOpen(false)
+    const target = document.querySelector(href)
+    if (target) {
+      window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50)
+    }
+  }
+
   useEffect(() => {
     if (!menuOpen) return
     const onKeyDown = (event: KeyboardEvent) => {
@@ -44,8 +52,8 @@ export function Navbar() {
       <div className="flex items-center justify-between">
         <a href="#" aria-label="Return to homepage" suppressHydrationWarning className="font-mono text-sm font-bold tracking-[0.12em] text-white transition-colors hover:text-green-400 sm:text-base">A.C</a>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
-          {navItems.map((item) => <a key={item.href} href={item.href} className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400 transition-colors hover:text-green-400">{item.label}</a>)}
+        <nav aria-label="Primary navigation" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex">
+          {navItems.map((item) => <a key={item.href} href={item.href} onClick={(event) => { event.preventDefault(); navigateTo(item.href) }} className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400 transition-colors hover:text-green-400">{item.label}</a>)}
         </nav>
 
         <div className="flex items-center gap-3 md:gap-8">
@@ -66,7 +74,7 @@ export function Navbar() {
             <motion.button type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 top-[73px] -z-10 bg-black/70 md:hidden" />
             <motion.nav id="mobile-navigation" aria-label="Mobile navigation" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-white/10 md:hidden">
               <div className="flex flex-col gap-2 py-4">
-                {navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center border border-transparent px-3 font-mono text-sm uppercase tracking-widest text-zinc-300 transition-colors hover:border-green-500/40 hover:text-green-400">{item.label}</a>)}
+                {navItems.map((item) => <a key={item.href} href={item.href} onClick={(event) => { event.preventDefault(); navigateTo(item.href) }} className="flex min-h-11 items-center border border-transparent px-3 font-mono text-sm uppercase tracking-widest text-zinc-300 transition-colors hover:border-green-500/40 hover:text-green-400">{item.label}</a>)}
                 <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center border border-green-500/50 bg-green-500/10 px-3 font-mono text-sm uppercase tracking-widest text-green-300">Instagram</a>
               </div>
             </motion.nav>

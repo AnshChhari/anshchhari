@@ -82,7 +82,7 @@ export function LaunchpadSection() {
 
   useEffect(() => { loadLaunches() }, [loadLaunches])
 
-  return <section id="launchpad" className="border-t border-white/10 bg-black px-4 py-16 sm:px-6 sm:py-20 md:py-28">
+  return <section id="launchpad" className="scroll-mt-24 border-t border-white/10 bg-black px-4 py-16 sm:px-6 sm:py-20 md:py-28">
     <div className="mx-auto max-w-6xl">
       <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>

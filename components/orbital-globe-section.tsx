@@ -5,8 +5,9 @@ import { Canvas } from '@react-three/fiber'
 import { OrbitControls, useTexture } from '@react-three/drei'
 import { Globe2, Pause, Play, Rotate3D, Satellite as SatelliteIcon } from 'lucide-react'
 import * as THREE from 'three'
+import * as satellite from 'satellite.js'
 
-type SatelliteRecord = { OBJECT_NAME?: string; NORAD_CAT_ID?: number; INCLINATION?: number; RA_OF_ASC_NODE?: number; ARG_OF_PERICENTER?: number; MEAN_MOTION?: number }
+type SatelliteRecord = { OBJECT_NAME?: string; NORAD_CAT_ID?: number; INCLINATION?: number; RA_OF_ASC_NODE?: number; ARG_OF_PERICENTER?: number; MEAN_MOTION?: number; TLE_LINE1?: string; TLE_LINE2?: string }
 type Selected = { name: string; id: number; altitude: number; velocity: number; orbit: string }
 
 const EARTH_RADIUS = 2.2
@@ -23,12 +24,28 @@ function satelliteColor(record: SatelliteRecord) {
 }
 
 function orbitalPoint(record: SatelliteRecord, index: number) {
+  const r = EARTH_RADIUS + 0.08
+  if (record.TLE_LINE1 && record.TLE_LINE2) {
+    try {
+      const satrec = satellite.twoline2satrec(record.TLE_LINE1, record.TLE_LINE2)
+      const propagated = satellite.propagate(satrec, new Date())
+      if (propagated.position && typeof propagated.position !== 'boolean') {
+        const gmst = satellite.gstime(new Date())
+        const geodetic = satellite.eciToGeodetic(propagated.position, gmst)
+        const latitude = geodetic.latitude
+        const longitude = geodetic.longitude
+        const altitude = Math.max(0.04, Math.min(0.7, geodetic.height / 6371))
+        const radius = EARTH_RADIUS + altitude
+        return new THREE.Vector3(radius * Math.cos(latitude) * Math.cos(longitude), radius * Math.sin(latitude), radius * Math.cos(latitude) * Math.sin(longitude))
+      }
+    } catch {
+      // Fall back to a deterministic orbital distribution for incomplete records.
+    }
+  }
   const inclination = THREE.MathUtils.degToRad(Number(record.INCLINATION || 51.6))
-  const node = THREE.MathUtils.degToRad(Number(record.RA_OF_ASC_NODE || (index * 47) % 360))
   const phase = (index * 137.5) % 360
   const latitude = Math.sin(THREE.MathUtils.degToRad(phase)) * (inclination * 0.8)
-  const longitude = node + THREE.MathUtils.degToRad(phase * 1.7)
-  const r = EARTH_RADIUS + 0.08
+  const longitude = THREE.MathUtils.degToRad((index * 47 + phase * 1.7) % 360)
   return new THREE.Vector3(r * Math.cos(latitude) * Math.cos(longitude), r * Math.sin(latitude), r * Math.cos(latitude) * Math.sin(longitude))
 }
 
@@ -73,12 +90,21 @@ export function OrbitalGlobeSection() {
 
   useEffect(() => {
     let cancelled = false
-    fetch('/api/satellites')
-      .then((response) => { if (!response.ok) throw new Error('CelesTrak unavailable'); return response.json() })
-      .then((data: SatelliteRecord[]) => { if (!cancelled) setRecords(data.filter((item) => item.OBJECT_NAME).slice(0, POINT_LIMIT)) })
-      .catch(() => { if (!cancelled) setError('CelesTrak feed unavailable. Try again later.') })
-      .finally(() => { if (!cancelled) setLoading(false) })
-    return () => { cancelled = true }
+    const loadSatellites = async () => {
+      try {
+        const response = await fetch(`/api/satellites?refresh=${Date.now()}`, { cache: 'no-store' })
+        if (!response.ok) throw new Error('CelesTrak unavailable')
+        const data = (await response.json()) as SatelliteRecord[]
+        if (!cancelled) { setRecords(data.filter((item) => item.OBJECT_NAME).slice(0, POINT_LIMIT)); setError('') }
+      } catch {
+        if (!cancelled) setError('CelesTrak feed unavailable. Try again later.')
+      } finally {
+        if (!cancelled) setLoading(false)
+      }
+    }
+    loadSatellites()
+    const refresh = window.setInterval(loadSatellites, 5 * 60 * 1000)
+    return () => { cancelled = true; window.clearInterval(refresh) }
   }, [])
 
   function selectSatellite(record: SatelliteRecord, index: number) {
@@ -88,7 +114,7 @@ export function OrbitalGlobeSection() {
   }
 
   return (
-    <section id="orbital-globe" className="border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 md:py-24">
+    <section id="orbital-globe" className="scroll-mt-24 border-t border-zinc-900 bg-black px-4 py-16 sm:px-6 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400"><Globe2 className="size-4" aria-hidden="true" /><span>[LIVE 3D VECTOR GLOBE]</span></div>
         <div className="mb-8 flex flex-col gap-5 border-b border-zinc-800 pb-6 md:flex-row md:items-end md:justify-between"><div><p className="mb-3 font-mono text-xs uppercase tracking-widest text-zinc-600">ACTIVE OBJECT CATALOG // {records.length || '---'} POINTS</p><h2 className="text-3xl font-bold tracking-tight text-white md:text-5xl">ORBITAL 3D</h2></div><button type="button" onClick={() => setRotating((value) => !value)} className="inline-flex min-h-11 items-center gap-2 border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500 hover:text-emerald-400">{rotating ? <Pause className="size-4" /> : <Play className="size-4" />} TOGGLE ROTATE</button></div>
