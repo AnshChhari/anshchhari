@@ -85,13 +85,13 @@ function EarthScene({ records, selected, onSelect, rotating }: { records: Satell
     if (state.clock.elapsedTime - lastUpdateRef.current < 0.1) return
     lastUpdateRef.current = state.clock.elapsedTime
     const position = geometry.getAttribute('position') as THREE.BufferAttribute
-    const now = new Date()
+    const now = new Date(Date.now() - state.clock.elapsedTime * 350)
     records.slice(0, POINT_LIMIT).forEach((record, index) => {
       const point = orbitalPoint(record, index, now)
       position.setXYZ(index, point.x, point.y, point.z)
     })
     position.needsUpdate = true
-    if (pointRef.current) pointRef.current.rotation.y = rotating ? state.clock.elapsedTime * 0.02 : 0
+    if (pointRef.current) pointRef.current.rotation.y = rotating ? state.clock.elapsedTime * 0.012 : 0
   })
 
   return (
@@ -101,9 +101,9 @@ function EarthScene({ records, selected, onSelect, rotating }: { records: Satell
       <mesh scale={1.012}><sphereGeometry args={[EARTH_RADIUS, 48, 32]} /><meshBasicMaterial color="#53ff9b" wireframe transparent opacity={0.12} /></mesh>
       <OrbitTrails records={records} />
       <points ref={pointRef} geometry={geometry} onClick={(event) => { if (event.index !== undefined && records[event.index]) onSelect(records[event.index], event.index) }}>
-        <pointsMaterial vertexColors size={0.016} sizeAttenuation transparent opacity={0.9} depthWrite={false} />
+        <pointsMaterial vertexColors size={0.018} sizeAttenuation transparent opacity={0.9} depthWrite={false} />
       </points>
-      <OrbitControls enablePan={false} enableZoom autoRotate={rotating} autoRotateSpeed={0.6} minDistance={3.4} maxDistance={7} />
+      <OrbitControls enablePan={false} enableZoom autoRotate={rotating} autoRotateSpeed={0.35} minDistance={3.4} maxDistance={7} />
     </>
   )
 }
