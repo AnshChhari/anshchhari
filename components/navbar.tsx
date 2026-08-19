@@ -7,7 +7,7 @@ import { Menu, X } from 'lucide-react'
 const navItems = [
   { label: 'Research', href: '#research' },
   { label: 'Launchpad', href: '#launchpad' },
-  { label: 'Deep Sky', href: '#deep-sky' },
+  { label: 'Constellations', href: '#constellations' },
   { label: 'Orbital 3D', href: '#orbital-globe' },
 ]
 

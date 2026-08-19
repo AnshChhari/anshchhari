@@ -25,7 +25,15 @@ export async function GET() {
         next: { revalidate: 900 },
       })
       if (!response.ok) throw new Error(`CelesTrak ${group} returned ${response.status}`)
-      return response.json()
+      const json = await response.json()
+      const tleResponse = await fetch(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`, { headers: { Accept: 'text/plain', 'User-Agent': 'Ansh-Chhari-Space-Telemetry/1.0' }, next: { revalidate: 900 } })
+      const tleText = tleResponse.ok ? await tleResponse.text() : ''
+      const tleMap = new Map<string, { TLE_LINE1: string; TLE_LINE2: string }>()
+      const lines = tleText.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
+      for (let index = 0; index + 2 < lines.length; index += 3) {
+        if (lines[index + 1]?.startsWith('1 ') && lines[index + 2]?.startsWith('2 ')) tleMap.set(lines[index].toUpperCase(), { TLE_LINE1: lines[index + 1], TLE_LINE2: lines[index + 2] })
+      }
+      return Array.isArray(json) ? json.map((record) => ({ ...record, ...(tleMap.get(String(record.OBJECT_NAME || '').toUpperCase()) || {}) })) : []
     }),
   )
 

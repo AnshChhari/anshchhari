@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, useTexture } from '@react-three/drei'
+import { Line, OrbitControls, useTexture } from '@react-three/drei'
 import { Globe2, Pause, Play, Rotate3D, Satellite as SatelliteIcon } from 'lucide-react'
 import * as THREE from 'three'
 import * as satellite from 'satellite.js'
@@ -49,6 +49,14 @@ function orbitalPoint(record: SatelliteRecord, index: number, time = new Date())
   return new THREE.Vector3(r * Math.cos(latitude) * Math.cos(longitude), r * Math.sin(latitude), r * Math.cos(latitude) * Math.sin(longitude))
 }
 
+function OrbitTrails({ records }: { records: SatelliteRecord[] }) {
+  const trails = useMemo(() => records.slice(0, 240).map((record, index) => {
+    const points = Array.from({ length: 33 }, (_, step) => orbitalPoint(record, index, new Date(Date.now() + (step - 16) * 90 * 1000)))
+    return { points, color: satelliteColor(record) }
+  }), [records])
+  return <group>{trails.map((trail, index) => <Line key={index} points={trail.points} color={trail.color} transparent opacity={0.28} lineWidth={0.7} />)}</group>
+}
+
 function EarthScene({ records, selected, onSelect, rotating }: { records: SatelliteRecord[]; selected: number | null; onSelect: (record: SatelliteRecord, index: number) => void; rotating: boolean }) {
   const earthTexture = useTexture('/assets/3d/texture_earth.png')
   const pointRef = useRef<THREE.Points>(null)
@@ -91,6 +99,7 @@ function EarthScene({ records, selected, onSelect, rotating }: { records: Satell
       <ambientLight intensity={1.5} />
       <mesh><sphereGeometry args={[EARTH_RADIUS, 64, 48]} /><meshBasicMaterial map={earthTexture} color="#b7d9c1" /></mesh>
       <mesh scale={1.012}><sphereGeometry args={[EARTH_RADIUS, 48, 32]} /><meshBasicMaterial color="#53ff9b" wireframe transparent opacity={0.12} /></mesh>
+      <OrbitTrails records={records} />
       <points ref={pointRef} geometry={geometry} onClick={(event) => { if (event.index !== undefined && records[event.index]) onSelect(records[event.index], event.index) }}>
         <pointsMaterial vertexColors size={0.012} sizeAttenuation transparent opacity={0.9} depthWrite={false} />
       </points>
