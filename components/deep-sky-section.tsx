@@ -10,6 +10,7 @@ type Apod = {
   media_type: "image" | "video"
   url: string
   hdurl?: string
+  thumbnail_url?: string
   copyright?: string
 }
 
@@ -95,11 +96,7 @@ export function DeepSkySection() {
             </div>
 
             <div className="aspect-video border-b border-zinc-800 bg-zinc-950">
-              {observation.media_type === "image" ? (
-                <img src={observation.url} alt={observation.title} className="h-full w-full object-cover" />
-              ) : (
-                <iframe src={observation.url} title={observation.title} className="h-full w-full" allowFullScreen />
-              )}
+              <img src={observation.media_type === "image" ? observation.url : (observation.thumbnail_url || observation.hdurl || observation.url)} alt={observation.title} className="h-full w-full object-cover" />
             </div>
 
             <div className="space-y-5 p-5 md:p-8">
@@ -114,7 +111,7 @@ export function DeepSkySection() {
                   className="inline-flex min-h-11 items-center border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500 hover:text-emerald-400"
                 >
                   OPEN HIGH RES
-                </a>
+                </a>{observation.media_type === "video" && <a href={observation.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500 hover:text-emerald-400">WATCH VIDEO</a>}
               </div>
             </div>
           </article>

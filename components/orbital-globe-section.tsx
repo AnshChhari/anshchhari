@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
 import { OrbitControls, useTexture } from '@react-three/drei'
 import { Globe2, Pause, Play, Rotate3D, Satellite as SatelliteIcon } from 'lucide-react'
 import * as THREE from 'three'
@@ -11,7 +11,7 @@ type SatelliteRecord = { OBJECT_NAME?: string; NORAD_CAT_ID?: number; INCLINATIO
 type Selected = { name: string; id: number; altitude: number; velocity: number; orbit: string }
 
 const EARTH_RADIUS = 2.2
-const POINT_LIMIT = 120
+const POINT_LIMIT = 5000
 
 function satelliteColor(record: SatelliteRecord) {
   const name = (record.OBJECT_NAME || '').toUpperCase()
@@ -23,14 +23,14 @@ function satelliteColor(record: SatelliteRecord) {
   return '#8affc1'
 }
 
-function orbitalPoint(record: SatelliteRecord, index: number) {
+function orbitalPoint(record: SatelliteRecord, index: number, time = new Date()) {
   const r = EARTH_RADIUS + 0.08
   if (record.TLE_LINE1 && record.TLE_LINE2) {
     try {
       const satrec = satellite.twoline2satrec(record.TLE_LINE1, record.TLE_LINE2)
-      const propagated = satellite.propagate(satrec, new Date())
-      if (propagated.position && typeof propagated.position !== 'boolean') {
-        const gmst = satellite.gstime(new Date())
+      const propagated = satellite.propagate(satrec, time)
+      if (propagated && propagated.position && typeof propagated.position !== 'boolean') {
+        const gmst = satellite.gstime(time)
         const geodetic = satellite.eciToGeodetic(propagated.position, gmst)
         const latitude = geodetic.latitude
         const longitude = geodetic.longitude
@@ -51,31 +51,43 @@ function orbitalPoint(record: SatelliteRecord, index: number) {
 
 function EarthScene({ records, selected, onSelect, rotating }: { records: SatelliteRecord[]; selected: number | null; onSelect: (record: SatelliteRecord, index: number) => void; rotating: boolean }) {
   const earthTexture = useTexture('/assets/3d/texture_earth.png')
-  const points = useMemo(() => records.slice(0, POINT_LIMIT).map((record, index) => orbitalPoint(record, index)), [records])
+  const pointRef = useRef<THREE.Points>(null)
+  const lastUpdateRef = useRef(0)
+  const geometry = useMemo(() => {
+    const positionArray = new Float32Array(POINT_LIMIT * 3)
+    const colorArray = new Float32Array(POINT_LIMIT * 3)
+    const positions = records.slice(0, POINT_LIMIT).map((record, index) => orbitalPoint(record, index))
+    positions.forEach((point, index) => point.toArray(positionArray, index * 3))
+    records.slice(0, POINT_LIMIT).forEach((record, index) => {
+      const color = new THREE.Color(satelliteColor(record))
+      color.toArray(colorArray, index * 3)
+    })
+    const buffer = new THREE.BufferGeometry()
+    buffer.setAttribute('position', new THREE.BufferAttribute(positionArray, 3))
+    buffer.setAttribute('color', new THREE.BufferAttribute(colorArray, 3))
+    return buffer
+  }, [records])
+
+  useFrame((state) => {
+    const position = geometry.getAttribute('position') as THREE.BufferAttribute
+    const now = new Date(Date.now() + state.clock.elapsedTime * 1000)
+    records.slice(0, POINT_LIMIT).forEach((record, index) => {
+      const point = orbitalPoint(record, index, now)
+      position.setXYZ(index, point.x, point.y, point.z)
+    })
+    position.needsUpdate = true
+    if (pointRef.current) pointRef.current.rotation.y = rotating ? state.clock.elapsedTime * 0.02 : 0
+  })
+
   return (
     <>
       <ambientLight intensity={1.5} />
-      <mesh>
-        <sphereGeometry args={[EARTH_RADIUS, 64, 48]} />
-        <meshBasicMaterial map={earthTexture} color="#b7d9c1" />
-      </mesh>
-      <mesh scale={1.012}>
-        <sphereGeometry args={[EARTH_RADIUS, 48, 32]} />
-        <meshBasicMaterial color="#53ff9b" wireframe transparent opacity={0.12} />
-      </mesh>
-      <points>
-        <bufferGeometry>
-          <bufferAttribute attach="attributes-position" args={[new Float32Array(points.flatMap((point) => point.toArray())), 3]} count={points.length} array={new Float32Array(points.flatMap((point) => point.toArray()))} itemSize={3} />
-        </bufferGeometry>
-        <pointsMaterial color="#b9ffd3" size={0.014} sizeAttenuation transparent opacity={0.8} />
+      <mesh><sphereGeometry args={[EARTH_RADIUS, 64, 48]} /><meshBasicMaterial map={earthTexture} color="#b7d9c1" /></mesh>
+      <mesh scale={1.012}><sphereGeometry args={[EARTH_RADIUS, 48, 32]} /><meshBasicMaterial color="#53ff9b" wireframe transparent opacity={0.12} /></mesh>
+      <points ref={pointRef} geometry={geometry} onClick={(event) => { if (event.index !== undefined && records[event.index]) onSelect(records[event.index], event.index) }}>
+        <pointsMaterial vertexColors size={0.012} sizeAttenuation transparent opacity={0.9} depthWrite={false} />
       </points>
-      {points.map((point, index) => (
-        <mesh key={`${records[index]?.NORAD_CAT_ID || index}`} position={point} onClick={() => onSelect(records[index], index)}>
-          <sphereGeometry args={[selected === index ? 0.055 : 0.028, 6, 6]} />
-          <meshBasicMaterial color={selected === index ? '#ffffff' : satelliteColor(records[index])} />
-        </mesh>
-      ))}
-      <OrbitControls enablePan={false} enableZoom={true} autoRotate={rotating} autoRotateSpeed={0.6} minDistance={3.4} maxDistance={7} />
+      <OrbitControls enablePan={false} enableZoom autoRotate={rotating} autoRotateSpeed={0.6} minDistance={3.4} maxDistance={7} />
     </>
   )
 }
