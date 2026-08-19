@@ -38,8 +38,8 @@ export async function GET() {
   )
 
   const satellites = results
-    .filter((result): result is PromiseFulfilledResult<unknown> => result.status === 'fulfilled')
-    .flatMap((result) => (Array.isArray(result.value) ? result.value : []))
+    .filter((result) => result.status === 'fulfilled')
+    .flatMap((result) => result.status === 'fulfilled' && Array.isArray(result.value) ? result.value : [])
     .filter((satellite): satellite is Record<string, unknown> => Boolean(satellite && typeof satellite === 'object'))
 
   const deduped = new Map<string, Record<string, unknown>>()

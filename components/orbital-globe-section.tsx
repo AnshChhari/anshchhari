@@ -101,7 +101,7 @@ function EarthScene({ records, selected, onSelect, rotating }: { records: Satell
       <mesh scale={1.012}><sphereGeometry args={[EARTH_RADIUS, 48, 32]} /><meshBasicMaterial color="#53ff9b" wireframe transparent opacity={0.12} /></mesh>
       <OrbitTrails records={records} />
       <points ref={pointRef} geometry={geometry} onClick={(event) => { if (event.index !== undefined && records[event.index]) onSelect(records[event.index], event.index) }}>
-        <pointsMaterial vertexColors size={0.012} sizeAttenuation transparent opacity={0.9} depthWrite={false} />
+        <pointsMaterial vertexColors size={0.016} sizeAttenuation transparent opacity={0.9} depthWrite={false} />
       </points>
       <OrbitControls enablePan={false} enableZoom autoRotate={rotating} autoRotateSpeed={0.6} minDistance={3.4} maxDistance={7} />
     </>

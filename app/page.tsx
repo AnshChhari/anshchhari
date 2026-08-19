@@ -2,7 +2,7 @@ import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { ResearchSection } from "@/components/research-section"
 import { LaunchpadSection } from "@/components/launchpad-section"
-import { ConstellationCatalog } from "@/components/constellation-catalog"
+import { CosmosExplorer } from "@/components/cosmos-explorer"
 import { OrbitalGlobeSection } from "@/components/orbital-globe-section"
 import { TickerFooter } from "@/components/ticker-footer"
 
@@ -25,7 +25,7 @@ export default function Home() {
           <ResearchSection />
         </section>
         <LaunchpadSection />
-        <ConstellationCatalog />
+        <CosmosExplorer />
         <OrbitalGlobeSection />
       </div>
 
