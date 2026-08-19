@@ -30,6 +30,11 @@ export function DeepSkySection() {
   const [error, setError] = useState("")
   const [refreshing, setRefreshing] = useState(false)
 
+  function imageSource(item: Apod) {
+    if (item.media_type === "image") return item.hdurl || item.url
+    return item.thumbnail_url || item.url
+  }
+
   async function loadObservation() {
       setRefreshing(true)
       setError("")
@@ -96,7 +101,7 @@ export function DeepSkySection() {
             </div>
 
             <div className="aspect-video border-b border-zinc-800 bg-zinc-950">
-              <img src={observation.media_type === "image" ? observation.url : (observation.thumbnail_url || observation.hdurl || observation.url)} alt={observation.title} className="h-full w-full object-cover" />
+              <img src={imageSource(observation)} alt={observation.title} className="h-full w-full object-cover" />
             </div>
 
             <div className="space-y-5 p-5 md:p-8">

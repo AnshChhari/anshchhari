@@ -68,9 +68,16 @@ function EarthScene({ records, selected, onSelect, rotating }: { records: Satell
     return buffer
   }, [records])
 
+  useEffect(() => {
+    geometry.setDrawRange(0, Math.min(records.length, POINT_LIMIT))
+    return () => geometry.dispose()
+  }, [geometry, records.length])
+
   useFrame((state) => {
+    if (state.clock.elapsedTime - lastUpdateRef.current < 0.1) return
+    lastUpdateRef.current = state.clock.elapsedTime
     const position = geometry.getAttribute('position') as THREE.BufferAttribute
-    const now = new Date(Date.now() + state.clock.elapsedTime * 1000)
+    const now = new Date()
     records.slice(0, POINT_LIMIT).forEach((record, index) => {
       const point = orbitalPoint(record, index, now)
       position.setXYZ(index, point.x, point.y, point.z)

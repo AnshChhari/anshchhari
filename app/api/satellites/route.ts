@@ -2,6 +2,10 @@ import { NextResponse } from 'next/server'
 
 const GROUPS = ['starlink', 'oneweb', 'iridium', 'gps-ops', 'weather', 'stations', 'science', 'geo', 'amateur', 'military', 'resource', 'education']
 
+function normalizeRecord(record: Record<string, unknown>) {
+  return { ...record, TLE_LINE1: record.TLE_LINE1 ?? record.TLE_LINE_1, TLE_LINE2: record.TLE_LINE2 ?? record.TLE_LINE_2 }
+}
+
 const FALLBACK_SATELLITES = [
   ['STARLINK-1001', 44713, 53.05, 15.2], ['STARLINK-1002', 44714, 53.05, 15.2], ['STARLINK-1003', 44715, 53.05, 15.2],
   ['ONEWEB-0012', 44057, 87.9, 13.4], ['ONEWEB-0013', 44058, 87.9, 13.4],
@@ -33,7 +37,7 @@ export async function GET() {
   const deduped = new Map<string, Record<string, unknown>>()
   for (const record of satellites) {
     const id = String(record.NORAD_CAT_ID ?? record.OBJECT_ID ?? record.OBJECT_NAME ?? deduped.size)
-    if (!deduped.has(id)) deduped.set(id, record)
+    if (!deduped.has(id)) deduped.set(id, normalizeRecord(record))
   }
   const data = deduped.size > 0 ? Array.from(deduped.values()).slice(0, 5000) : FALLBACK_SATELLITES
   return NextResponse.json(data, { headers: { 'Cache-Control': 's-maxage=900, stale-while-revalidate=3600' } })
