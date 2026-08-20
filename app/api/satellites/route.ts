@@ -1,8 +1,11 @@
 import { NextResponse } from 'next/server'
 
+export const dynamic = 'force-dynamic'
+export const revalidate = 0
+
 const GROUPS = ['starlink', 'oneweb', 'iridium', 'gps-ops', 'weather', 'stations', 'science', 'geo', 'amateur', 'military', 'resource', 'education']
 
-function normalizeRecord(record: Record<string, unknown>) {
+function normalizeRecord(record: Record<string, unknown>): Record<string, unknown> {
   return { ...record, TLE_LINE1: record.TLE_LINE1 ?? record.TLE_LINE_1, TLE_LINE2: record.TLE_LINE2 ?? record.TLE_LINE_2 }
 }
 
@@ -22,18 +25,11 @@ export async function GET() {
           Accept: 'application/json',
           'User-Agent': 'Ansh-Chhari-Space-Telemetry/1.0',
         },
-        next: { revalidate: 900 },
+        cache: 'no-store',
       })
       if (!response.ok) throw new Error(`CelesTrak ${group} returned ${response.status}`)
       const json = await response.json()
-      const tleResponse = await fetch(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=tle`, { headers: { Accept: 'text/plain', 'User-Agent': 'Ansh-Chhari-Space-Telemetry/1.0' }, next: { revalidate: 900 } })
-      const tleText = tleResponse.ok ? await tleResponse.text() : ''
-      const tleMap = new Map<string, { TLE_LINE1: string; TLE_LINE2: string }>()
-      const lines = tleText.split(/\r?\n/).map((line) => line.trim()).filter(Boolean)
-      for (let index = 0; index + 2 < lines.length; index += 3) {
-        if (lines[index + 1]?.startsWith('1 ') && lines[index + 2]?.startsWith('2 ')) tleMap.set(lines[index].toUpperCase(), { TLE_LINE1: lines[index + 1], TLE_LINE2: lines[index + 2] })
-      }
-      return Array.isArray(json) ? json.map((record) => ({ ...record, ...(tleMap.get(String(record.OBJECT_NAME || '').toUpperCase()) || {}) })) : []
+      return Array.isArray(json) ? json.map(normalizeRecord) : []
     }),
   )
 
