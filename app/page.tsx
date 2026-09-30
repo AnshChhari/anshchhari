@@ -1,9 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
-import { ResearchSection } from "@/components/research-section"
-import { LaunchpadSection } from "@/components/launchpad-section"
-import { CosmosExplorer } from "@/components/cosmos-explorer"
-import { OrbitalGlobeSection } from "@/components/orbital-globe-section"
+import { TopicHub } from "@/components/topic-hub"
 import { TickerFooter } from "@/components/ticker-footer"
 
 export default function Home() {
@@ -20,13 +17,7 @@ export default function Home() {
         {/* Hero Section */}
         <Hero />
 
-        {/* Research Section */}
-        <section className="border-t border-white/10">
-          <ResearchSection />
-        </section>
-        <LaunchpadSection />
-        <CosmosExplorer />
-        <OrbitalGlobeSection />
+        <TopicHub />
       </div>
 
       {/* Footer */}
