@@ -9,6 +9,7 @@ const PLAYLISTS: Playlist[] = [
   { title: 'Philosophy', subject: 'Ideas and meaning', description: 'A clear way into big questions about life, truth, and how we should live.', url: 'https://www.youtube.com/playlist?list=PL6A08EB4EEFF3E91F', school: 'Yale', logo: '/images/yale-logo.png' },
   { title: 'The Human Brain', subject: 'Mind and behavior', description: 'Lectures about the brain, how it works, and why people think and act as they do.', url: 'https://www.youtube.com/playlist?list=PLUl4u3cNGP60IKRN_pFptIBxeiMc0MCJP', school: 'MIT', logo: '/images/mit-logo.png' },
   { title: 'Blockchain and Money', subject: 'Technology and finance', description: 'A practical introduction to digital money, blockchains, and the systems around them.', url: 'https://www.youtube.com/playlist?list=PLUl4u3cNGP63UUkfL0onkxF6MYgVa04Fn', school: 'MIT', logo: '/images/mit-logo.png' },
+  { title: 'Algorithms and Computation', subject: 'Computer science', description: 'A structured look at algorithms, problem solving, and the ideas behind computation.', url: 'https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY', school: 'MIT', logo: '/images/mit-logo.png' },
 ]
 
 function playlistId(url: string) {

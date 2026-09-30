@@ -30,28 +30,6 @@ const papers: Paper[] = [
     pdfUrl: 'https://drive.google.com/file/d/1sblkauILH9eMorbZq_56Ry6tOW8HFf_s/view?usp=sharing',
     status: 'published',
   },
-  {
-    id: 'ffsc-engine-dynamics',
-    category: 'AEROSPACE PROPULSION',
-    date: 'In Progress',
-    title: 'Transient Gas-Gas Dynamics in Full-Flow Staged Combustion (FFSC) Methane/LOX Architectures',
-    abstract:
-      'Investigating fluid-thermal dynamics during transient throttling in dual-preburner Full-Flow Staged Combustion (FFSC) rocket engines. Analyzes oxygen and fuel turbopump spin-up stability, autogenous tank pressurization, and gas-gas injector mixing efficiency under sub-critical to super-critical pressure transitions.',
-    tags: ['#FullFlowStagedCombustion', '#DualPreburner', '#AutogenousPressurization', '#RaptorArchitecture', '#LOX-CH4'],
-    pdfUrl: 'https://example.com/papers/ffsc.pdf',
-    status: 'draft',
-  },
-  {
-    id: 'starlink-direct-to-cell',
-    category: 'SATELLITE SYSTEMS',
-    date: 'In Progress',
-    title: 'Direct-to-Cell Ephemeris Routing & Phased Array Spatial Beamforming in LEO Constellations',
-    abstract:
-      'An inquiry into low-latency packet routing across Optical Inter-Satellite Links (OISL) within Low-Earth Orbit (LEO) satellite constellations. Benchmarks Doppler compensation algorithms and dynamic eNodeB payload spatial beamforming for direct broadband connectivity to unmodified mobile handsets.',
-    tags: ['#StarlinkDtC', '#OpticalISL', '#PhasedArray', '#eNodeB', '#DopplerCompensation', '#LEOMesh'],
-    pdfUrl: 'https://example.com/papers/leo.pdf',
-    status: 'draft',
-  },
 ]
 
 export function ResearchSection() {
