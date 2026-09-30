@@ -106,9 +106,7 @@ export function ResearchSection() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-mono text-white mb-3 tracking-tight">
               RESEARCH PAPERS
             </h2>
-            <p className="text-sm md:text-base text-white/60 font-light tracking-wide">
-              Technical investigations and peer-reviewed publications.
-            </p>
+            
           </motion.div>
 
           {/* Papers grid */}
@@ -123,49 +121,13 @@ export function ResearchSection() {
               <motion.div key={idx} variants={cardVariants} className="group">
                 {/* Paper card */}
                 <div className="p-5 md:p-6 border border-white/10 group-hover:border-green-500/50 bg-gradient-to-br from-white/5 to-white/[0.02] hover:from-white/[0.08] hover:to-white/[0.04] transition-all duration-300 rounded-lg backdrop-blur-sm">
-                  {/* Category & Status */}
-                  <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className="text-xs font-mono text-green-400/80 tracking-widest uppercase px-2 py-1 border border-green-500/30 rounded-sm bg-green-500/10">
-                      {paper.category}
-                    </span>
-                    {paper.status === 'draft' && (
-                      <span className="text-xs font-mono text-amber-400/80 tracking-wider uppercase px-2 py-1 border border-amber-500/30 rounded-sm bg-amber-500/10">
-                        In Progress
-                      </span>
-                    )}
-                    {paper.status === 'published' && (
-                      <span className="text-xs font-mono text-emerald-400/80 tracking-wider uppercase px-2 py-1 border border-emerald-500/30 rounded-sm bg-emerald-500/10">
-                        Published
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Date */}
-                  <p className="text-xs font-mono text-white/50 tracking-wider uppercase mb-3">
-                    {paper.date}
-                  </p>
-
                   {/* Title */}
                   <h3 className="text-base md:text-lg font-bold text-white mb-4 leading-snug group-hover:text-green-300 transition-colors">
                     {paper.title}
                   </h3>
 
-                  {/* Abstract */}
-                  <p className="text-sm text-white/70 leading-relaxed mb-4 group-hover:text-white/80 transition-colors">
-                    {paper.abstract}
-                  </p>
-
-                  {/* Tags */}
-                  <div className="mb-5 flex flex-wrap gap-2">
-                    {paper.tags.map((tag, tagIdx) => (
-                      <span key={tagIdx} className="text-xs text-white/50 font-mono hover:text-green-400 transition-colors">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-
                   {/* Actions */}
-                  <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-white/10">
+                  <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
                     {paper.status === 'published' ? (
                       <>
                         <motion.a
