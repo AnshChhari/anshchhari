@@ -7,8 +7,7 @@ import { Menu, X } from 'lucide-react'
 const navItems = [
   { label: 'Research', href: '#research' },
   { label: 'Launchpad', href: '#launchpad' },
-  { label: 'Cosmos Explorer', href: '#cosmos-explorer' },
-  { label: 'Orbital 3D', href: '#orbital-globe' },
+  { label: 'Playlists', href: '#playlists' },
 ]
 
 export function Navbar() {
