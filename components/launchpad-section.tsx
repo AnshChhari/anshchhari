@@ -45,16 +45,16 @@ function LaunchCard({ launch, onOpen }: { launch: Launch; onOpen: (launch: Launc
 
   return (
     <button type="button" onClick={() => onOpen(launch)} className="group block w-full overflow-hidden rounded-sm border border-zinc-800 bg-zinc-950 text-left transition-colors hover:border-emerald-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
-      <div className="relative flex h-48 items-center justify-center overflow-hidden bg-black">
+      <div className="relative flex h-32 items-center justify-center overflow-hidden bg-black sm:h-48">
         {launch.image ? <img src={launch.image} alt={`${launch.name} mission`} className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" /> : <Satellite aria-hidden="true" className="h-12 w-12 text-zinc-800" />}
         <div className="absolute right-3 top-3 flex items-center gap-2 border border-zinc-700 bg-black/90 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{status}</div>
       </div>
-      <div className="space-y-4 p-5">
+<div className="space-y-3 p-4 sm:space-y-4 sm:p-5">
         <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">{provider}</p>
         <h3 className="line-clamp-2 min-h-12 text-lg font-semibold leading-6 text-white">{launch.name}</h3>
         <div className="border border-emerald-500/50 bg-emerald-500/5 px-3 py-2 font-mono text-xs uppercase tracking-wide text-emerald-400">{formatIst(launch.net)}</div>
         <div className="flex gap-2 text-xs leading-5 text-zinc-400"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600" aria-hidden="true" /><span>{launch.pad?.name || 'Launch pad pending'}{launch.pad?.location?.name ? ` · ${launch.pad.location.name}` : ''}</span></div>
-        <p className="line-clamp-3 text-sm leading-6 text-zinc-500">{description}</p>
+        <p className="hidden line-clamp-3 text-sm leading-6 text-zinc-500 sm:block">{description}</p>
       </div>
     </button>
   )
@@ -89,9 +89,9 @@ export function LaunchpadSection() {
 
   useEffect(() => { loadLaunches() }, [loadLaunches])
 
-  return <section id="launchpad" className="scroll-mt-24 border-t border-white/10 bg-black px-4 py-16 sm:px-6 sm:py-20 md:py-28">
+  return <section id="launchpad" className="scroll-mt-24 border-t border-white/10 bg-black px-4 py-12 sm:px-6 sm:py-20 md:py-28">
     <div className="mx-auto max-w-6xl">
-      <div className="mb-10 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div className="mb-7 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
         <div>
           <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400"><Radio className="h-4 w-4" aria-hidden="true" />[Live Telemetry]</div>
           <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">Launchpad</h2>
