@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google'
+import { Archivo, Archivo_Black, Geist_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
@@ -11,6 +11,18 @@ const plusJakarta = Plus_Jakarta_Sans({
 const geistMono = Geist_Mono({ 
   subsets: ["latin"],
   variable: '--font-geist-mono'
+});
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-archivo'
+});
+
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: '400',
+  variable: '--font-archivo-black'
 });
 
 export const metadata: Metadata = {
@@ -39,7 +51,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f8f0e5',
+  themeColor: '#121212',
   width: 'device-width',
   initialScale: 1,
 }
@@ -50,8 +62,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${plusJakarta.variable} ${geistMono.variable} font-sans antialiased bg-[#f8f0e5] text-[#171513]`}>
+    <html lang="en" className="dark">
+      <body className={`${plusJakarta.variable} ${geistMono.variable} ${archivo.variable} ${archivoBlack.variable} font-sans antialiased bg-black text-foreground`}>
         {children}
         <Analytics />
       </body>

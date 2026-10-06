@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { GlobeIcon } from '@/components/brutal/ui'
 
 const navItems = [
   { label: 'Research', href: '/research' },
   { label: 'Launchpad', href: '/launchpad' },
   { label: 'Playlists', href: '/playlists' },
+  { label: 'Network', href: '/network' },
+  { label: 'Brain', href: '/brain' },
 ]
 
 export function Navbar() {
@@ -43,21 +46,24 @@ export function Navbar() {
   }, [menuOpen])
 
   return (
-    <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} className="fixed inset-x-0 top-0 z-50 border-b-[3px] border-[#171513] bg-[#f8f0e5]/95 px-4 py-4 backdrop-blur-md sm:px-6 md:px-8 md:py-5">
-      <div className="flex items-center justify-between">
-        <a href="#" aria-label="Return to homepage" suppressHydrationWarning className="font-mono text-sm font-bold tracking-[0.12em] text-[#171513] transition-colors hover:text-[#ef5b5b] sm:text-base">A.C</a>
+    <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="nb-card sticky top-2 z-50 overflow-visible sm:top-3">
+      <div className="flex min-h-14 items-center gap-3 px-3 sm:px-5 lg:min-h-16">
+        <a href="#" aria-label="Return to homepage" suppressHydrationWarning className="nb-focus flex items-center gap-2 rounded-full">
+          <GlobeIcon className="size-7" />
+          <span className="nb-display text-lg tracking-tight sm:text-xl">A.C</span>
+        </a>
 
-        <nav aria-label="Primary navigation" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex">
-          {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="font-mono text-xs font-semibold uppercase tracking-widest text-[#171513]/70 transition-colors hover:text-green-400">{item.label}</a>)}
+        <nav aria-label="Primary navigation" className="hidden flex-1 items-center justify-center gap-5 md:flex lg:gap-8 xl:gap-10">
+          {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="nb-navlink">{item.label}</a>)}
         </nav>
 
-        <div className="flex items-center gap-3 md:gap-8">
-          <div className="hidden items-center gap-2 sm:flex" aria-label={`Current time ${time} IST`}>
-            <span className="size-2 rounded-full bg-emerald-500/70 animate-pulse" aria-hidden="true" />
-            <span className="font-mono text-xs tracking-wider text-white/60">{time} IST</span>
+        <div className="ml-auto flex items-center gap-3 md:ml-0">
+          <div className="hidden items-center gap-2 sm:flex md:hidden xl:flex" aria-label={`Current time ${time} IST`}>
+            <span className="size-2.5 animate-pulse rounded-full border-2 border-[var(--nb-ink)] bg-[var(--nb-teal)]" aria-hidden="true" />
+            <span className="nb-kicker tabular-nums">{time} IST</span>
           </div>
-          <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="neo-button hidden bg-[#ffe66d] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-[#171513] sm:block">Connect</a>
-          <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="neo-button inline-flex size-11 items-center justify-center bg-[#ff8d8d] text-[#171513] md:hidden">
+          <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill hidden min-h-10 py-1.5 sm:inline-flex">Connect <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+          <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="nb-focus inline-flex size-11 items-center justify-center rounded-full border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-orange)] transition-transform hover:rotate-90 md:hidden">
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
@@ -65,15 +71,12 @@ export function Navbar() {
 
       <AnimatePresence>
         {menuOpen && (
-          <>
-            <motion.button type="button" aria-label="Close navigation menu" onClick={() => setMenuOpen(false)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 top-[73px] -z-10 bg-black/70 md:hidden" />
-            <motion.nav id="mobile-navigation" aria-label="Mobile navigation" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="overflow-hidden border-t border-white/10 md:hidden">
-              <div className="flex flex-col gap-2 py-4">
-                {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="flex min-h-11 items-center border border-transparent px-3 font-mono text-sm uppercase tracking-widest text-zinc-300 transition-colors hover:border-green-500/40 hover:text-green-400">{item.label}</a>)}
-                <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="flex min-h-11 items-center border border-green-500/50 bg-green-500/10 px-3 font-mono text-sm uppercase tracking-widest text-green-300">Instagram</a>
-              </div>
-            </motion.nav>
-          </>
+          <motion.nav id="mobile-navigation" aria-label="Mobile navigation" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="nb-line-t overflow-hidden md:hidden">
+            <div className="flex flex-col gap-2 p-3">
+              {navItems.map((item, index) => <a key={item.href} href={item.href} onClick={closeMenu} className={`nb-pill justify-between ${['nb-pink', 'nb-teal', 'nb-yellow', 'nb-blue', 'nb-paper'][index]}`}>{item.label}<ArrowUpRight className="size-4" aria-hidden="true" /></a>)}
+              <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="nb-pill nb-orange justify-between">Instagram<ArrowUpRight className="size-4" aria-hidden="true" /></a>
+            </div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </motion.header>

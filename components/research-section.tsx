@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { motion, AnimatePresence, type Variants } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import { BounceLetters, Pop, Smiley, Sparkle, Stagger, StaggerItem, Starburst, StickerPop } from '@/components/brutal/ui'
 
 interface Paper {
   id: string
@@ -46,111 +47,65 @@ export function ResearchSection() {
     setTimeout(() => setSelectedPaper(null), 300)
   }
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.15,
-      },
-    },
-  }
-
-  const cardVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-        ease: 'easeOut',
-      },
-    },
-  }
-
   return (
     <>
-      <section id="research" className="relative overflow-hidden border-t-[3px] border-[#171513] bg-[#f8f0e5] px-4 py-16 md:px-6 md:py-24">
-        <div className="max-w-5xl mx-auto">
-          {/* Section heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="mb-12 md:mb-20"
-          >
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold font-mono text-white mb-3 tracking-tight">
-              RESEARCH PAPERS
-            </h2>
-            
-          </motion.div>
+      <section id="research" className="flex flex-col gap-4 lg:gap-6">
+        {/* Section heading */}
+        <Pop className="nb-card nb-blue nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-center">
+          <h2 className="nb-display text-4xl sm:text-5xl md:text-7xl"><BounceLetters text="RESEARCH PAPERS" delay={0.15} /></h2>
+          <StickerPop className="hidden md:block" rotate={10} delay={0.5}>
+            <Starburst fill="var(--nb-yellow)" className="size-28"><Smiley className="mx-auto size-9" /></Starburst>
+          </StickerPop>
+        </Pop>
 
-          {/* Papers grid */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="space-y-6"
-          >
-            {papers.map((paper, idx) => (
-              <motion.div key={idx} variants={cardVariants} className="group">
-                {/* Paper card */}
-                <div className="p-5 md:p-6 border border-white/10 group-hover:border-green-500/50 bg-gradient-to-br from-white/5 to-white/[0.02] hover:from-white/[0.08] hover:to-white/[0.04] transition-all duration-300 rounded-lg backdrop-blur-sm">
-                  {/* Title */}
-                  <h3 className="text-base md:text-lg font-bold text-white mb-4 leading-snug group-hover:text-green-300 transition-colors">
-                    {paper.title}
-                  </h3>
+        {/* Papers grid */}
+        <Stagger className="space-y-6">
+          {papers.map((paper, idx) => (
+            <StaggerItem key={idx} className="group">
+              {/* Paper card */}
+              <div className="nb-card nb-shadow">
+                <div className="nb-line-b nb-pink flex items-center gap-2 px-5 py-2 md:px-7"><Sparkle className="size-4" fill="var(--nb-yellow)" /><Sparkle className="size-3" fill="var(--nb-paper)" /><Sparkle className="size-4" fill="var(--nb-teal)" /></div>
+                {/* Title */}
+                <h3 className="nb-display p-5 text-2xl leading-[1.05] md:p-7 md:text-4xl">
+                  {paper.title}
+                </h3>
 
-                  {/* Actions */}
-                  <div className="flex flex-col gap-3 pt-4 border-t border-white/10">
-                    {paper.status === 'published' ? (
-                      <>
-                        <motion.a
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          href={paper.pdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 sm:flex-none border border-green-500/50 hover:border-green-400 text-xs font-mono py-2 px-4 uppercase tracking-widest text-green-300 hover:text-white hover:bg-green-500/10 transition-all duration-200 rounded"
-                        >
-                          View Paper
-                        </motion.a>
-                        <motion.a
-                          whileHover={{ scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                          href={paper.pdfUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 sm:flex-none border border-green-500/50 hover:border-green-400 text-xs font-mono py-2 px-4 uppercase tracking-widest text-green-300 hover:text-white hover:bg-green-500/10 transition-all duration-200 rounded text-center"
-                        >
-                          Download PDF
-                        </motion.a>
-                      </>
-                    ) : (
-                      <>
-                        <button
-                          disabled
-                          className="flex-1 sm:flex-none border border-white/20 text-xs font-mono py-2 px-4 uppercase tracking-widest text-white/30 bg-white/[0.02] cursor-not-allowed rounded opacity-50"
-                        >
-                          View Paper
-                        </button>
-                        <button
-                          disabled
-                          className="flex-1 sm:flex-none border border-white/20 text-xs font-mono py-2 px-4 uppercase tracking-widest text-white/30 bg-white/[0.02] cursor-not-allowed rounded opacity-50 text-center"
-                        >
-                          Download PDF
-                        </button>
-                      </>
-                    )}
-                  </div>
+                {/* Actions */}
+                <div className="nb-line-t flex flex-col gap-3 p-5 sm:flex-row md:px-7">
+                  {paper.status === 'published' ? (
+                    <>
+                      <motion.a
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        href={paper.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nb-pill nb-yellow flex-1 sm:flex-none"
+                      >
+                        View Paper
+                      </motion.a>
+                      <motion.a
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        href={paper.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="nb-pill flex-1 text-center sm:flex-none"
+                      >
+                        Download PDF
+                      </motion.a>
+                    </>
+                  ) : (
+                    <>
+                      <button disabled className="nb-pill flex-1 cursor-not-allowed opacity-50 sm:flex-none">View Paper</button>
+                      <button disabled className="nb-pill flex-1 cursor-not-allowed text-center opacity-50 sm:flex-none">Download PDF</button>
+                    </>
+                  )}
                 </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
+              </div>
+            </StaggerItem>
+          ))}
+        </Stagger>
       </section>
 
       {/* PDF Modal */}
@@ -161,7 +116,7 @@ export function ResearchSection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-50 flex items-center justify-center px-4 py-8 bg-black/80 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 px-4 py-8 backdrop-blur-sm"
             onClick={handleClosePaper}
           >
             <motion.div
@@ -169,40 +124,23 @@ export function ResearchSection() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-black border border-zinc-800/80 rounded-sm w-full max-w-4xl h-[80vh] flex flex-col overflow-hidden"
+              className="nb-card flex h-[80vh] w-full max-w-4xl flex-col shadow-[8px_8px_0_var(--nb-ink)]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal header */}
-              <div className="border-b border-zinc-800/80 px-6 py-4 flex items-center justify-between bg-zinc-950/40">
+              <div className="nb-line-b nb-teal flex items-center justify-between px-6 py-4">
                 <div className="flex-1">
-                  <h2 className="text-sm font-mono text-white tracking-wide truncate">{selectedPaper.title}</h2>
+                  <h2 className="nb-kicker truncate">{selectedPaper.title}</h2>
                 </div>
-                <div className="flex items-center gap-3 ml-4">
-                  <a
-                    href={selectedPaper.pdfUrl}
-                    download
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-                  >
-                    Download
-                  </a>
-                  <button
-                    onClick={handleClosePaper}
-                    className="text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-                  >
-                    [Close]
-                  </button>
+                <div className="ml-4 flex items-center gap-3">
+                  <a href={selectedPaper.pdfUrl} download target="_blank" rel="noopener noreferrer" className="nb-kicker underline underline-offset-4">Download</a>
+                  <button onClick={handleClosePaper} className="nb-kicker underline underline-offset-4">[Close]</button>
                 </div>
               </div>
 
               {/* PDF Viewer */}
               <div className="flex-1 overflow-auto">
-                <iframe
-                  src={selectedPaper.pdfUrl}
-                  className="w-full h-full border-none"
-                  title={selectedPaper.title}
-                />
+                <iframe src={selectedPaper.pdfUrl} className="h-full w-full border-none" title={selectedPaper.title} />
               </div>
             </motion.div>
           </motion.div>

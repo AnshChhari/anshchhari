@@ -2,26 +2,21 @@ import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { TopicHub } from "@/components/topic-hub"
 import { TickerFooter } from "@/components/ticker-footer"
+import { Frame } from "@/components/brutal/ui"
 
 export default function Home() {
   return (
-    <main className="neo-shell min-h-screen overflow-x-hidden">
-      {/* Film grain overlay */}
-      <div className="film-grain" />
-
+    <Frame>
       {/* Navigation */}
       <Navbar />
 
-      {/* Content */}
-      <div className="relative z-10 pt-0">
-        {/* Hero Section */}
-        <Hero />
+      {/* Hero Section */}
+      <Hero />
 
-        <TopicHub />
-      </div>
+      <TopicHub />
 
       {/* Footer */}
       <TickerFooter />
-    </main>
+    </Frame>
   )
 }

@@ -2,10 +2,13 @@
 
 import { motion, type Variants } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
+import Link from 'next/link'
+import { Bolt, BounceLetters, Parallax, RingSticker, Sparkle, StickerPop } from '@/components/brutal/ui'
 
 export function Hero() {
   const mainText = 'Ansh Chhari'
   const subText = 'A 17yr old guy who likes to tinker stuff and is currently interested in Artificial Intelligence, Satellite Mesh Networks, BCIs, Philosophy and Psychology.'
+  const highlights = ['Artificial Intelligence.', 'Satellite Mesh Networks.', 'BCIs.']
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -28,110 +31,49 @@ export function Hero() {
   }
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-32 sm:px-6">
-      {/* Animated background glows */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        {/* Primary green glow */}
-        <motion.div
-          animate={{
-            y: [0, 50, 0],
-            opacity: [0.2, 0.35, 0.2],
-          }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-radial from-green-500/20 via-green-500/5 to-transparent blur-3xl pointer-events-none"
-        />
-        
-        {/* Secondary emerald glow */}
-        <motion.div
-          animate={{
-            y: [50, 0, 50],
-            opacity: [0.15, 0.3, 0.15],
-          }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-gradient-radial from-emerald-500/15 via-emerald-500/5 to-transparent blur-3xl pointer-events-none"
-        />
+    <motion.section variants={containerVariants} initial="hidden" animate="visible" className="grid gap-4 lg:grid-cols-[1fr_340px] lg:gap-6">
+      {/* Name block */}
+      <div className="relative flex flex-col justify-center pt-2 lg:pt-4">
+        <motion.p variants={itemVariants} className="mb-3 self-start">
+          <span className="nb-pill nb-yellow min-h-0 -rotate-2 py-1.5">Hey, I am</span>
+        </motion.p>
+
+        <Parallax distance={36}>
+          <h1 className="nb-display text-[clamp(64px,15vw,176px)]">
+            {mainText.split(' ').map((word, index) => (
+              <BounceLetters key={word} text={word} delay={0.35 + index * 0.2} className="block pb-[0.04em]" />
+            ))}
+          </h1>
+          <motion.div variants={itemVariants} className="mt-4 flex flex-wrap items-center gap-3">
+            <span className="inline-flex items-center gap-2 rounded-lg border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-yellow)] px-3 py-1.5 nb-kicker">
+              <span className="nb-shake inline-block"><Bolt className="size-4" /></span> Scroll to explore
+              <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 2.5, repeat: Infinity }}><ArrowDown className="size-4" aria-hidden="true" /></motion.span>
+            </span>
+          </motion.div>
+        </Parallax>
+
+        {/* "Have a good day" style ring sticker */}
+        <StickerPop className="absolute right-0 top-0 hidden sm:block lg:right-2 lg:top-4" rotate={10} delay={0.7}>
+          <RingSticker text="HEY, I AM • ANSH CHHARI • " className="size-28 lg:size-36" />
+        </StickerPop>
       </div>
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="neo-panel relative max-w-4xl bg-[#fffdf8] px-5 py-10 text-center sm:px-12 sm:py-14"
-      >
-        {/* Prefix text */}
-        <motion.p
-          variants={itemVariants}
-          className="text-xs md:text-sm font-mono text-[#ef5b5b] tracking-[0.2em] uppercase mb-6 opacity-80"
-        >
-          Hey, I am
-        </motion.p>
-
-        {/* Main title */}
-        <motion.h1
-          variants={itemVariants}
-          className="mb-6 text-5xl font-black leading-none tracking-tighter text-[#171513] sm:text-7xl md:text-8xl"
-        >
-          {mainText}
-        </motion.h1>
-
-        {/* Divider */}
-        <motion.div
-          variants={itemVariants}
-          className="w-24 h-1 bg-gradient-to-r from-green-500/50 via-green-400 to-green-500/50 mx-auto mb-8 rounded-full"
-        />
-
-        {/* Sub-heading */}
-        <motion.p
-          variants={itemVariants}
-          className="text-base md:text-lg lg:text-xl text-[#171513]/70 font-light tracking-wide mb-12 leading-relaxed max-w-2xl mx-auto"
-        >
-          {subText}
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div
-          variants={itemVariants}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center"
-        >
-          <motion.a
-            href="#research"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            className="neo-button bg-[#ff6b6b] px-8 py-3 font-mono text-sm font-bold uppercase tracking-wider text-[#171513]"
-          >
-            View Research
-          </motion.a>
-          <motion.a
-            href="https://www.instagram.com/anshchhari1/"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            className="neo-button bg-[#8fe3d5] px-8 py-3 font-mono text-sm font-bold uppercase tracking-wider text-[#171513]"
-          >
-            Connect
-          </motion.a>
-        </motion.div>
+      {/* Side card: bio + CTAs */}
+      <motion.div variants={itemVariants}>
+        <div className="nb-card nb-shadow flex h-full flex-col p-5 lg:p-6">
+            <p className="nb-display text-xl leading-[1.05] lg:text-2xl">
+              {highlights.map((line, index) => (
+                <motion.span key={line} className="block" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.6 + index * 0.12 }}>{line}</motion.span>
+              ))}
+            </p>
+            <motion.div className="my-4 h-[2.5px] origin-left bg-[var(--nb-ink)]" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 1, ease: [0.16, 1, 0.3, 1] }} />
+            <p className="nb-small">{subText}</p>
+            <div className="mt-5 flex flex-col gap-3">
+              <Link href="/research" className="nb-pill nb-yellow w-full"><span className="nb-spin-slow inline-block"><Sparkle className="size-4" /></span> View Research</Link>
+              <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill w-full">Connect</a>
+            </div>
+          </div>
       </motion.div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.5, duration: 0.8 }}
-        className="absolute bottom-12 left-1/2 -translate-x-1/2"
-      >
-        <motion.div
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2.5, repeat: Infinity }}
-          className="flex flex-col items-center gap-3"
-        >
-          <span className="text-xs font-mono text-[#171513]/60 tracking-widest uppercase">
-            Scroll to explore
-          </span>
-          <ArrowDown className="w-5 h-5 text-[#171513]/60" />
-        </motion.div>
-      </motion.div>
-    </section>
+    </motion.section>
   )
 }

@@ -3,24 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Loader2, MapPin, Radio, Satellite } from 'lucide-react'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-
-interface Launch {
-  id: string
-  name: string
-  status?: { name?: string }
-  image?: string | null
-  launch_service_provider?: { name?: string; type?: string }
-  net: string
-  pad?: { name?: string; location?: { name?: string } }
-  mission?: { description?: string | null; type?: string | null }
-  webcast_live?: boolean
-  webcast_live_url?: string | null
-  image_url?: string | null
-  vidURLs?: string[]
-  infoURLs?: string[]
-}
-
-const API_URL = 'https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=15&mode=detailed'
+import { BounceLetters, Bubble, Magnetic, Pop, Smiley, Sparkle, Stagger, StaggerItem, StickerPop, Tilt } from '@/components/brutal/ui'
+import { fetchLaunchData, type Launch } from '@/lib/launches'
 
 function formatIst(date: string) {
   return new Intl.DateTimeFormat('en-IN', {
@@ -35,26 +19,30 @@ function formatIst(date: string) {
 }
 
 function LaunchSkeleton() {
-  return <div className="animate-pulse overflow-hidden rounded-sm border border-zinc-800 bg-zinc-950"><div className="h-48 bg-zinc-900" /><div className="space-y-4 p-5"><div className="h-3 w-1/3 bg-zinc-800" /><div className="h-6 w-4/5 bg-zinc-800" /><div className="h-10 bg-zinc-900" /><div className="h-12 bg-zinc-900" /></div></div>
+  return <div className="nb-card animate-pulse"><div className="nb-line-b h-48 bg-black/10" /><div className="space-y-4 p-5"><div className="h-3 w-1/3 rounded bg-black/15" /><div className="h-6 w-4/5 rounded bg-black/15" /><div className="h-10 rounded-full bg-black/10" /><div className="h-12 rounded bg-black/10" /></div></div>
 }
 
-function LaunchCard({ launch, onOpen }: { launch: Launch; onOpen: (launch: Launch) => void }) {
+const CARD_COLORS = ['nb-pink', 'nb-teal', 'nb-yellow', 'nb-blue', 'nb-orange']
+
+function LaunchCard({ launch, onOpen, index }: { launch: Launch; onOpen: (launch: Launch) => void; index: number }) {
   const status = launch.status?.name || 'Go for Launch'
   const provider = launch.launch_service_provider?.name || 'Unknown Provider'
   const description = launch.mission?.description || 'Mission summary unavailable. Telemetry will update when details are published.'
 
   return (
-    <button type="button" onClick={() => onOpen(launch)} className="neo-card group block w-full overflow-hidden bg-[#fffdf8] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#171513]">
-      <div className="relative flex h-32 items-center justify-center overflow-hidden bg-black sm:h-48">
-        {launch.image ? <img src={launch.image} alt={`${launch.name} mission`} className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" /> : <Satellite aria-hidden="true" className="h-12 w-12 text-zinc-800" />}
-        <div className="absolute right-3 top-3 flex items-center gap-2 border border-zinc-700 bg-black/90 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{status}</div>
+    <button type="button" onClick={() => onOpen(launch)} className="nb-card nb-shadow nb-lift nb-focus group flex h-full w-full flex-col text-left">
+      <div className="nb-line-b relative flex h-32 w-full items-center justify-center overflow-hidden bg-[var(--nb-ink)] sm:h-48">
+        {launch.image ? <img src={launch.image} alt={`${launch.name} mission`} className="nb-photo h-full w-full object-cover" /> : <Satellite aria-hidden="true" className="h-12 w-12 text-[var(--nb-paper)]" />}
+        <div className="nb-kicker absolute right-3 top-3 flex items-center gap-2 rounded-full border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-yellow)] px-2.5 py-1 text-[10px]"><span className="h-2 w-2 animate-pulse rounded-full bg-[var(--nb-ink)]" />{status}</div>
       </div>
-<div className="space-y-3 p-4 sm:space-y-4 sm:p-5">
-        <p className="font-mono text-xs uppercase tracking-widest text-zinc-500">{provider}</p>
-        <h3 className="line-clamp-2 min-h-12 text-lg font-semibold leading-6 text-white">{launch.name}</h3>
-        <div className="border border-emerald-500/50 bg-emerald-500/5 px-3 py-2 font-mono text-xs uppercase tracking-wide text-emerald-400">{formatIst(launch.net)}</div>
-        <div className="flex gap-2 text-xs leading-5 text-zinc-400"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-zinc-600" aria-hidden="true" /><span>{launch.pad?.name || 'Launch pad pending'}{launch.pad?.location?.name ? ` · ${launch.pad.location.name}` : ''}</span></div>
-        <p className="hidden line-clamp-3 text-sm leading-6 text-zinc-500 sm:block">{description}</p>
+      <div className={`nb-line-b px-4 py-2 sm:px-5 ${CARD_COLORS[index % CARD_COLORS.length]}`}>
+        <p className="nb-kicker truncate">{provider}</p>
+      </div>
+      <div className="flex flex-1 flex-col gap-3 p-4 sm:gap-4 sm:p-5">
+        <h3 className="nb-display line-clamp-2 min-h-12 text-xl leading-[1.2]">{launch.name}</h3>
+        <div className="nb-kicker self-start rounded-full border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-paper)] px-3 py-1.5 transition-colors group-hover:bg-[var(--nb-yellow)]">{formatIst(launch.net)}</div>
+        <div className="nb-small flex gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /><span>{launch.pad?.name || 'Launch pad pending'}{launch.pad?.location?.name ? ` · ${launch.pad.location.name}` : ''}</span></div>
+        <p className="nb-small hidden line-clamp-3 opacity-80 sm:block">{description}</p>
       </div>
     </button>
   )
@@ -70,9 +58,7 @@ export function LaunchpadSection() {
     setLoading(true)
     setError('')
     try {
-      const response = await fetch(API_URL)
-      if (!response.ok) throw new Error('Telemetry request was rate-limited or unavailable.')
-      const data = await response.json()
+      const data = await fetchLaunchData()
       const now = new Date()
       const futureLaunches = (data.results || []).filter((launch: Launch) => {
         const isPast = new Date(launch.net) < now
@@ -89,20 +75,44 @@ export function LaunchpadSection() {
 
   useEffect(() => { loadLaunches() }, [loadLaunches])
 
-  return <section id="launchpad" className="scroll-mt-24 border-t-[3px] border-[#171513] bg-[#f8f0e5] px-4 py-12 sm:px-6 sm:py-20 md:py-28">
-    <div className="mx-auto max-w-6xl">
-      <div className="mb-7 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
-        <div>
-          <div className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400"><Radio className="h-4 w-4" aria-hidden="true" />[Live Telemetry]</div>
-          <h2 className="text-3xl font-semibold tracking-tight text-white md:text-5xl">Launchpad</h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-zinc-500">Upcoming missions, launch windows, and orbital hardware in motion.</p>
-        </div>
-        <button onClick={loadLaunches} disabled={loading} className="inline-flex min-h-11 items-center gap-2 self-start border border-zinc-700 px-4 py-2 font-mono text-xs uppercase tracking-widest text-zinc-300 transition-colors hover:border-emerald-500/50 hover:text-emerald-400 disabled:cursor-wait disabled:opacity-60"><Loader2 className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />Refresh_Data</button>
+  return <section id="launchpad" className="flex scroll-mt-24 flex-col gap-4 lg:gap-6">
+    <Pop className="nb-card nb-teal nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-end">
+      <div className="space-y-4">
+        <div className="nb-pill min-h-0 self-start py-1.5"><Radio className="h-4 w-4 animate-pulse" aria-hidden="true" />[Live Telemetry]</div>
+        <h2 className="nb-display text-5xl md:text-7xl lg:text-8xl"><BounceLetters text="Launchpad" delay={0.15} /></h2>
+        <p className="nb-small max-w-xl">Upcoming missions, launch windows, and orbital hardware in motion.</p>
       </div>
-      {error && <div role="alert" className="mb-6 border border-zinc-700 bg-zinc-950 px-4 py-3 font-mono text-xs text-zinc-400">[ERROR] {error}</div>}
-      <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">{loading ? Array.from({ length: 9 }, (_, index) => <LaunchSkeleton key={index} />) : launches.map((launch) => <LaunchCard key={launch.id} launch={launch} onOpen={setSelectedLaunch} />)}</div>
-      <Dialog open={Boolean(selectedLaunch)} onOpenChange={(open) => !open && setSelectedLaunch(null)}><DialogContent className="max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] overflow-y-auto border-zinc-800 bg-zinc-950 text-zinc-100 sm:max-h-[90vh]"><DialogHeader><DialogTitle className="pr-6 text-left text-2xl text-white">{selectedLaunch?.name}</DialogTitle><DialogDescription className="text-left font-mono text-xs uppercase tracking-widest text-emerald-400">{selectedLaunch?.launch_service_provider?.name || 'Unknown Provider'} // {selectedLaunch?.status?.name || 'Status unavailable'}</DialogDescription></DialogHeader>{selectedLaunch && <div className="space-y-5 text-sm"><dl className="grid gap-4 sm:grid-cols-2"><div><dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-600">Launch Window</dt><dd className="mt-1 text-zinc-300">{formatIst(selectedLaunch.net)}</dd></div><div><dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-600">Location</dt><dd className="mt-1 text-zinc-300">{selectedLaunch.pad?.name || 'Pad pending'}{selectedLaunch.pad?.location?.name ? ` · ${selectedLaunch.pad.location.name}` : ''}</dd></div></dl><div><h3 className="mb-2 font-mono text-[10px] uppercase tracking-widest text-zinc-600">Mission Brief</h3><p className="leading-6 text-zinc-400">{selectedLaunch.mission?.description || 'Mission details have not been published yet.'}</p></div></div>}</DialogContent></Dialog>
-    </div>
+      <div className="flex flex-col items-start gap-4 md:items-end">
+        <StickerPop className="hidden md:block" rotate={8} delay={0.5}><Bubble><Smiley className="size-7" /></Bubble></StickerPop>
+        <Magnetic strength={0.25}><button onClick={loadLaunches} disabled={loading} className="nb-pill nb-yellow"><Loader2 className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />Refresh_Data</button></Magnetic>
+      </div>
+    </Pop>
+
+    {error && <div role="alert" className="nb-card nb-pink nb-kicker px-4 py-3">[ERROR] {error}</div>}
+
+    {loading ? (
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">{Array.from({ length: 9 }, (_, index) => <LaunchSkeleton key={index} />)}</div>
+    ) : (
+      <Stagger key={launches.map((launch) => launch.id).join()} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        {launches.map((launch, index) => <StaggerItem key={launch.id} className="h-full"><Tilt className="h-full" max={6}><LaunchCard launch={launch} index={index} onOpen={setSelectedLaunch} /></Tilt></StaggerItem>)}
+      </Stagger>
+    )}
+
+    <Dialog open={Boolean(selectedLaunch)} onOpenChange={(open) => !open && setSelectedLaunch(null)}>
+      <DialogContent className="nb-dialog max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] gap-0 overflow-y-auto rounded-2xl border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-paper)] p-0 font-[family-name:var(--font-archivo)] text-[var(--nb-ink)] shadow-[8px_8px_0_var(--nb-ink)] sm:max-h-[90vh]">
+        <DialogHeader className="nb-line-b nb-orange p-5 pr-16">
+          <DialogTitle className="nb-display text-left text-2xl leading-[1.05]">{selectedLaunch?.name}</DialogTitle>
+          <DialogDescription className="nb-kicker text-left text-[var(--nb-ink)]">{selectedLaunch?.launch_service_provider?.name || 'Unknown Provider'} // {selectedLaunch?.status?.name || 'Status unavailable'}</DialogDescription>
+        </DialogHeader>
+        {selectedLaunch && <div className="space-y-4 p-5 text-sm">
+          <dl className="grid gap-3 sm:grid-cols-2">
+            <div className="nb-card nb-yellow p-4"><dt className="nb-kicker mb-1">Launch Window</dt><dd className="nb-small">{formatIst(selectedLaunch.net)}</dd></div>
+            <div className="nb-card nb-teal p-4"><dt className="nb-kicker mb-1">Location</dt><dd className="nb-small">{selectedLaunch.pad?.name || 'Pad pending'}{selectedLaunch.pad?.location?.name ? ` · ${selectedLaunch.pad.location.name}` : ''}</dd></div>
+          </dl>
+          <div className="nb-card p-4"><h3 className="nb-kicker mb-2 flex items-center gap-2"><Sparkle className="size-4" fill="var(--nb-pink)" />Mission Brief</h3><p className="nb-small">{selectedLaunch.mission?.description || 'Mission details have not been published yet.'}</p></div>
+        </div>}
+      </DialogContent>
+    </Dialog>
   </section>
 }
 

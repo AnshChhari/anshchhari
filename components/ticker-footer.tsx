@@ -1,6 +1,7 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
+import { GlobeIcon, Sparkle, Stagger, StaggerItem } from '@/components/brutal/ui'
 
 export function TickerFooter() {
   const currentYear = new Date().getFullYear()
@@ -10,100 +11,59 @@ export function TickerFooter() {
   ]
 
   return (
-    <footer id="contact" className="relative border-t-[3px] border-[#171513] bg-[#ffb6b6]">
-      <div className="max-w-7xl mx-auto px-6 py-20">
-        {/* Main footer content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-          {/* Left section - Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <h3 className="text-lg font-semibold text-white mb-4">Ansh Chhari</h3>
-            <p className="text-white/60 font-light leading-relaxed">
-              Exploring the intersection of medicine, technology, and the future.
-            </p>
-          </motion.div>
+    <footer id="contact">
+      {/* Four colour pills, like the reference's bottom row */}
+      <Stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
+        {/* Description */}
+        <StaggerItem className="nb-lift-host h-full">
+          <div className="nb-card nb-lift nb-orange flex h-full items-center gap-3 rounded-2xl px-4 py-3">
+            <span className="nb-spin-slow inline-block shrink-0"><GlobeIcon className="size-8" /></span>
+            <div>
+              <h3 className="nb-kicker text-sm">Ansh Chhari</h3>
+              <p className="nb-kicker font-semibold normal-case">Exploring the intersection of medicine, technology, and the future.</p>
+            </div>
+          </div>
+        </StaggerItem>
 
-          {/* Center section - Quick links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="text-sm font-semibold text-white/80 mb-4 uppercase tracking-wider">
-              Navigation
-            </h4>
-            <nav className="space-y-2 text-sm">
-              {[{ label: 'Research', href: '#research' }, { label: 'Home', href: '#' }].map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-white/60 hover:text-cyan-400 transition-colors duration-300"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-          </motion.div>
+        {/* Quick links */}
+        <StaggerItem className="nb-lift-host h-full">
+          <div className="nb-card nb-lift nb-blue flex h-full items-center gap-3 rounded-2xl px-4 py-3">
+            <span className="nb-twinkle inline-block shrink-0"><Sparkle className="size-7" fill="var(--nb-paper)" /></span>
+            <div>
+              <h4 className="nb-kicker text-sm">Navigation</h4>
+              <nav className="flex gap-4">
+                {[{ label: 'Research', href: '#research' }, { label: 'Home', href: '#' }].map((item) => (
+                  <a key={item.label} href={item.href} className="nb-navlink nb-focus">{item.label}</a>
+                ))}
+              </nav>
+            </div>
+          </div>
+        </StaggerItem>
 
-          {/* Right section - Social links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            viewport={{ once: true }}
-          >
-            <h4 className="text-sm font-semibold text-white/80 mb-4 uppercase tracking-wider">
-              Connect
-            </h4>
-            <div className="space-y-2 text-sm">
+        {/* Social links */}
+        <StaggerItem className="nb-lift-host h-full">
+          <div className="nb-card nb-lift nb-pink flex h-full items-center gap-3 rounded-2xl px-4 py-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-paper)]"><ArrowUpRight className="size-4" aria-hidden="true" /></span>
+            <div>
+              <h4 className="nb-kicker text-sm">Connect</h4>
               {socialLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-white/60 hover:text-white transition-colors duration-300 flex items-center gap-2"
-                >
-                  {link.label}
-                  <svg
-                    className="w-3 h-3"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4m-4-6l6-6m0 0V5m0-6h-6"
-                    />
-                  </svg>
-                </a>
+                <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="nb-navlink nb-focus">{link.label}</a>
               ))}
             </div>
-          </motion.div>
-        </div>
-
-        {/* Divider */}
-        <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent mb-8" />
+          </div>
+        </StaggerItem>
 
         {/* Bottom footer */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          viewport={{ once: true }}
-          className="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-white/50"
-        >
-          <p>Built with curiosity, caffeine and cinematic obsession.</p>
-          <p>&copy; {currentYear} Ansh Chhari. All rights reserved.</p>
-        </motion.div>
-      </div>
+        <StaggerItem className="nb-lift-host h-full">
+          <div className="nb-card nb-lift nb-yellow flex h-full items-center gap-3 rounded-2xl px-4 py-3">
+            <span className="nb-display grid h-9 shrink-0 place-items-center rounded-full bg-[var(--nb-ink)] px-2.5 text-sm text-[var(--nb-paper)]">AC</span>
+            <div className="nb-kicker font-semibold normal-case">
+              <p>Built with curiosity, caffeine and cinematic obsession.</p>
+              <p className="mt-0.5 font-extrabold">&copy; {currentYear} Ansh Chhari. All rights reserved.</p>
+            </div>
+          </div>
+        </StaggerItem>
+      </Stagger>
     </footer>
   )
 }
