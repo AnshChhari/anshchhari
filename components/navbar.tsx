@@ -43,12 +43,12 @@ export function Navbar() {
   }, [menuOpen])
 
   return (
-    <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-black/85 px-4 py-4 backdrop-blur-md sm:px-6 md:px-8 md:py-6">
+    <motion.header initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} className="fixed inset-x-0 top-0 z-50 border-b-[3px] border-[#171513] bg-[#f8f0e5]/95 px-4 py-4 backdrop-blur-md sm:px-6 md:px-8 md:py-5">
       <div className="flex items-center justify-between">
-        <a href="#" aria-label="Return to homepage" suppressHydrationWarning className="font-mono text-sm font-bold tracking-[0.12em] text-white transition-colors hover:text-green-400 sm:text-base">A.C</a>
+        <a href="#" aria-label="Return to homepage" suppressHydrationWarning className="font-mono text-sm font-bold tracking-[0.12em] text-[#171513] transition-colors hover:text-[#ef5b5b] sm:text-base">A.C</a>
 
         <nav aria-label="Primary navigation" className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex">
-          {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="font-mono text-xs font-semibold uppercase tracking-widest text-zinc-400 transition-colors hover:text-green-400">{item.label}</a>)}
+          {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="font-mono text-xs font-semibold uppercase tracking-widest text-[#171513]/70 transition-colors hover:text-green-400">{item.label}</a>)}
         </nav>
 
         <div className="flex items-center gap-3 md:gap-8">
@@ -56,8 +56,8 @@ export function Navbar() {
             <span className="size-2 rounded-full bg-emerald-500/70 animate-pulse" aria-hidden="true" />
             <span className="font-mono text-xs tracking-wider text-white/60">{time} IST</span>
           </div>
-          <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="hidden rounded border border-green-500/50 bg-green-500/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-white transition-all hover:border-green-400 hover:bg-green-500/20 sm:block">Connect</a>
-          <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="inline-flex size-11 items-center justify-center rounded border border-white/15 text-white transition-colors hover:border-green-500 hover:text-green-400 md:hidden">
+          <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="neo-button hidden bg-[#ffe66d] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-widest text-[#171513] sm:block">Connect</a>
+          <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="neo-button inline-flex size-11 items-center justify-center bg-[#ff8d8d] text-[#171513] md:hidden">
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>

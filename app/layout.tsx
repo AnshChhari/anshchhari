@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#f8f0e5',
   width: 'device-width',
   initialScale: 1,
 }
@@ -50,8 +50,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${plusJakarta.variable} ${geistMono.variable} font-sans antialiased bg-black text-foreground`}>
+    <html lang="en">
+      <body className={`${plusJakarta.variable} ${geistMono.variable} font-sans antialiased bg-[#f8f0e5] text-[#171513]`}>
         {children}
         <Analytics />
       </body>

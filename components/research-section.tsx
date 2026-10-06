@@ -71,7 +71,7 @@ export function ResearchSection() {
 
   return (
     <>
-      <section id="research" className="relative py-16 md:py-24 px-4 md:px-6 overflow-hidden">
+      <section id="research" className="relative overflow-hidden border-t-[3px] border-[#171513] bg-[#f8f0e5] px-4 py-16 md:px-6 md:py-24">
         <div className="max-w-5xl mx-auto">
           {/* Section heading */}
           <motion.div

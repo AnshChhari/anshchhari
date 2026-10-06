@@ -28,7 +28,7 @@ export function Hero() {
   }
 
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center px-6 pt-32 pb-20 overflow-hidden">
+    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-5 pb-20 pt-32 sm:px-6">
       {/* Animated background glows */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         {/* Primary green glow */}
@@ -56,12 +56,12 @@ export function Hero() {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="text-center max-w-4xl"
+        className="neo-panel relative max-w-4xl bg-[#fffdf8] px-5 py-10 text-center sm:px-12 sm:py-14"
       >
         {/* Prefix text */}
         <motion.p
           variants={itemVariants}
-          className="text-xs md:text-sm font-mono text-green-400 tracking-[0.2em] uppercase mb-6 opacity-80"
+          className="text-xs md:text-sm font-mono text-[#ef5b5b] tracking-[0.2em] uppercase mb-6 opacity-80"
         >
           Hey, I am
         </motion.p>
@@ -69,7 +69,7 @@ export function Hero() {
         {/* Main title */}
         <motion.h1
           variants={itemVariants}
-          className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-mono font-black tracking-tighter text-white mb-8 leading-none"
+          className="mb-6 text-5xl font-black leading-none tracking-tighter text-[#171513] sm:text-7xl md:text-8xl"
         >
           {mainText}
         </motion.h1>
@@ -83,7 +83,7 @@ export function Hero() {
         {/* Sub-heading */}
         <motion.p
           variants={itemVariants}
-          className="text-base md:text-lg lg:text-xl text-white/70 font-light tracking-wide mb-12 leading-relaxed max-w-2xl mx-auto"
+          className="text-base md:text-lg lg:text-xl text-[#171513]/70 font-light tracking-wide mb-12 leading-relaxed max-w-2xl mx-auto"
         >
           {subText}
         </motion.p>
@@ -97,7 +97,7 @@ export function Hero() {
             href="#research"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 bg-gradient-to-r from-green-500 to-green-600 text-black font-mono text-sm font-bold uppercase tracking-wider rounded hover:shadow-lg hover:shadow-green-500/50 transition-all duration-300"
+            className="neo-button bg-[#ff6b6b] px-8 py-3 font-mono text-sm font-bold uppercase tracking-wider text-[#171513]"
           >
             View Research
           </motion.a>
@@ -107,7 +107,7 @@ export function Hero() {
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="px-8 py-3 border border-white/30 text-white font-mono text-sm font-bold uppercase tracking-wider rounded hover:bg-white/5 hover:border-white/60 transition-all duration-300 backdrop-blur-sm"
+            className="neo-button bg-[#8fe3d5] px-8 py-3 font-mono text-sm font-bold uppercase tracking-wider text-[#171513]"
           >
             Connect
           </motion.a>
@@ -126,10 +126,10 @@ export function Hero() {
           transition={{ duration: 2.5, repeat: Infinity }}
           className="flex flex-col items-center gap-3"
         >
-          <span className="text-xs font-mono text-white/40 tracking-widest uppercase">
+          <span className="text-xs font-mono text-[#171513]/60 tracking-widest uppercase">
             Scroll to explore
           </span>
-          <ArrowDown className="w-5 h-5 text-white/40" />
+          <ArrowDown className="w-5 h-5 text-[#171513]/60" />
         </motion.div>
       </motion.div>
     </section>

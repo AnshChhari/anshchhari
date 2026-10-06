@@ -44,7 +44,7 @@ function LaunchCard({ launch, onOpen }: { launch: Launch; onOpen: (launch: Launc
   const description = launch.mission?.description || 'Mission summary unavailable. Telemetry will update when details are published.'
 
   return (
-    <button type="button" onClick={() => onOpen(launch)} className="group block w-full overflow-hidden rounded-sm border border-zinc-800 bg-zinc-950 text-left transition-colors hover:border-emerald-500/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+    <button type="button" onClick={() => onOpen(launch)} className="neo-card group block w-full overflow-hidden bg-[#fffdf8] text-left focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#171513]">
       <div className="relative flex h-32 items-center justify-center overflow-hidden bg-black sm:h-48">
         {launch.image ? <img src={launch.image} alt={`${launch.name} mission`} className="h-full w-full object-cover opacity-80 transition-opacity group-hover:opacity-100" /> : <Satellite aria-hidden="true" className="h-12 w-12 text-zinc-800" />}
         <div className="absolute right-3 top-3 flex items-center gap-2 border border-zinc-700 bg-black/90 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-zinc-300"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />{status}</div>
@@ -89,7 +89,7 @@ export function LaunchpadSection() {
 
   useEffect(() => { loadLaunches() }, [loadLaunches])
 
-  return <section id="launchpad" className="scroll-mt-24 border-t border-white/10 bg-black px-4 py-12 sm:px-6 sm:py-20 md:py-28">
+  return <section id="launchpad" className="scroll-mt-24 border-t-[3px] border-[#171513] bg-[#f8f0e5] px-4 py-12 sm:px-6 sm:py-20 md:py-28">
     <div className="mx-auto max-w-6xl">
       <div className="mb-7 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
         <div>

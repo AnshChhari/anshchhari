@@ -5,7 +5,7 @@ import { TickerFooter } from "@/components/ticker-footer"
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black overflow-x-hidden">
+    <main className="neo-shell min-h-screen overflow-x-hidden">
       {/* Film grain overlay */}
       <div className="film-grain" />
 
