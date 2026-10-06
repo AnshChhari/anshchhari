@@ -1,0 +1,570 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.08 0.02 280);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.05 0.01 280);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.72 0.16 155);
+  --primary-foreground: oklch(0.12 0.02 155);
+  --secondary: oklch(0.15 0.02 280);
+  --secondary-foreground: oklch(0.9 0 0);
+  --muted: oklch(0.2 0.01 280);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.68 0.15 155);
+  --accent-foreground: oklch(0.1 0.02 155);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(0.15 0.01 280);
+  --ring: oklch(0.72 0.16 155);
+  --chart-1: oklch(0.7 0.2 145);
+  --chart-2: oklch(0.6 0.22 25);
+  --chart-3: oklch(0.65 0.2 265);
+  --chart-4: oklch(0.7 0.15 200);
+  --chart-5: oklch(0.75 0.18 80);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.05 0.01 280);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.65 0.2 265);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.15 0.02 280);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.6 0.2 265);
+  
+  /* Custom deep space colors */
+  --glow-blue: oklch(0.65 0.2 265);
+  --glow-purple: oklch(0.55 0.25 300);
+  --glow-indigo: oklch(0.4 0.15 280);
+  --chart-green: oklch(0.7 0.2 145);
+  --chart-red: oklch(0.6 0.22 25);
+}
+
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.08 0.02 280);
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.05 0.01 280);
+  --popover-foreground: oklch(0.95 0 0);
+  --primary: oklch(0.72 0.16 155);
+  --primary-foreground: oklch(0.12 0.02 155);
+  --secondary: oklch(0.15 0.02 280);
+  --secondary-foreground: oklch(0.9 0 0);
+  --muted: oklch(0.2 0.01 280);
+  --muted-foreground: oklch(0.6 0 0);
+  --accent: oklch(0.68 0.15 155);
+  --accent-foreground: oklch(0.1 0.02 155);
+  --destructive: oklch(0.55 0.22 25);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(0.15 0.01 280);
+  --ring: oklch(0.72 0.16 155);
+  --chart-1: oklch(0.7 0.2 145);
+  --chart-2: oklch(0.6 0.22 25);
+  --chart-3: oklch(0.65 0.2 265);
+  --chart-4: oklch(0.7 0.15 200);
+  --chart-5: oklch(0.75 0.18 80);
+  --sidebar: oklch(0.05 0.01 280);
+  --sidebar-foreground: oklch(0.95 0 0);
+  --sidebar-primary: oklch(0.65 0.2 265);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.15 0.02 280);
+  --sidebar-accent-foreground: oklch(0.95 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.6 0.2 265);
+}
+
+@theme inline {
+  --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Starfield animation */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px oklch(0.65 0.2 265 / 20%), 
+                0 0 40px oklch(0.55 0.25 300 / 10%);
+  }
+  50% { 
+    box-shadow: 0 0 30px oklch(0.65 0.2 265 / 40%), 
+                0 0 60px oklch(0.55 0.25 300 / 20%);
+  }
+}
+
+@keyframes line-draw {
+  0% { stroke-dashoffset: 1000; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(60px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(60px) rotate(-360deg); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-twinkle {
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.animate-orbit {
+  animation: orbit 20s linear infinite;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+
+/* Glassmorphism card */
+.glass-card {
+  background: oklch(0.08 0.02 280 / 60%);
+  backdrop-filter: blur(20px);
+  border: 1px solid oklch(1 0 0 / 10%);
+}
+
+.glass-card:hover {
+  border-color: oklch(0.65 0.2 265 / 30%);
+  box-shadow: 0 0 30px oklch(0.65 0.2 265 / 15%),
+              0 0 60px oklch(0.55 0.25 300 / 10%);
+}
+
+/* Terminal styles */
+.terminal-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Kinetic reveal animation */
+@keyframes slideReveal {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kinetic-reveal {
+  overflow: hidden;
+}
+
+.kinetic-reveal > span {
+  display: inline-block;
+  animation: slideReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+/* Stagger delays for kinetic reveal */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+.stagger-9 { animation-delay: 0.45s; }
+.stagger-10 { animation-delay: 0.5s; }
+.stagger-11 { animation-delay: 0.55s; }
+.stagger-12 { animation-delay: 0.6s; }
+
+/* Neural pulse animation */
+@keyframes neuralPulse {
+  0%, 100% { 
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-neural-pulse {
+  animation: neuralPulse 2s ease-in-out infinite;
+}
+
+/* Nozzle rotation */
+@keyframes nozzleRotate {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.animate-nozzle-rotate {
+  animation: nozzleRotate 20s linear infinite;
+}
+
+/* Green pulse for status */
+@keyframes greenPulse {
+  0%, 100% { 
+    box-shadow: 0 0 4px #22c55e, 0 0 8px #22c55e;
+    opacity: 1;
+  }
+  50% { 
+    box-shadow: 0 0 8px #22c55e, 0 0 16px #22c55e, 0 0 24px #22c55e;
+    opacity: 0.8;
+  }
+}
+
+.animate-green-pulse {
+  animation: greenPulse 2s ease-in-out infinite;
+}
+
+/* Ticker scroll */
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: tickerScroll 40s linear infinite;
+}
+
+/* Kinetic border hover */
+.kinetic-border {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kinetic-border:hover {
+  border-color: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+}
+
+/* Cinematic movie card hover */
+@keyframes movieGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px oklch(0.65 0.2 265 / 20%),
+                0 0 40px oklch(0.55 0.25 300 / 10%);
+  }
+  50% {
+    box-shadow: 0 0 30px oklch(0.65 0.2 265 / 40%),
+                0 0 60px oklch(0.55 0.25 300 / 20%);
+  }
+}
+
+.movie-card {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.movie-card:hover {
+  animation: movieGlow 1.5s ease-in-out infinite;
+  transform: translateY(-8px) scale(1.02);
+}
+
+/* Glassmorphism enhanced */
+.glass {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-thick {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, rgba(101, 215, 255, 0.8), rgba(167, 139, 250, 0.8));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Ambient glow background */
+.ambient-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.ambient-glow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, oklch(0.65 0.2 265 / 0.1) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section transitions */
+.section-enter {
+  animation: sectionFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ───────────────────────── Neo-brutalist comic theme (ref: ansh.jpg) ───────────────────────── */
+:root {
+  --nb-page: #121212;
+  --nb-cream: #f4ead5;
+  --nb-paper: #fbf5e8;
+  --nb-ink: #111111;
+  --nb-pink: #f59ac0;
+  --nb-orange: #f47c2c;
+  --nb-teal: #5cc3b6;
+  --nb-blue: #8ea8e8;
+  --nb-yellow: #f7cd46;
+  --nb-red: #e5483b;
+  --nb-border: 2.5px;
+}
+
+@utility nb-line-t { border-top: var(--nb-border) solid var(--nb-ink); }
+@utility nb-line-b { border-bottom: var(--nb-border) solid var(--nb-ink); }
+@utility nb-line-l { border-left: var(--nb-border) solid var(--nb-ink); }
+@utility nb-line-r { border-right: var(--nb-border) solid var(--nb-ink); }
+@utility nb-pink { background-color: var(--nb-pink); }
+@utility nb-orange { background-color: var(--nb-orange); }
+@utility nb-teal { background-color: var(--nb-teal); }
+@utility nb-blue { background-color: var(--nb-blue); }
+@utility nb-yellow { background-color: var(--nb-yellow); }
+@utility nb-paper { background-color: var(--nb-paper); }
+
+@layer components {
+  .nb-page { min-height: 100dvh; background: var(--nb-page); padding: 12px; overflow-x: clip; font-family: var(--font-archivo), system-ui, sans-serif; color: var(--nb-ink); }
+  @media (min-width: 640px) { .nb-page { padding: 24px; } }
+  @media (min-width: 1024px) { .nb-page { padding: 40px 32px; } }
+
+  .nb-frame {
+    position: relative;
+    margin: 0 auto;
+    max-width: 1240px;
+    background: var(--nb-cream);
+    border-radius: 22px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-image: radial-gradient(rgba(17,17,17,.07) 1px, transparent 1.2px);
+    background-size: 5px 5px;
+  }
+  @media (min-width: 640px) { .nb-frame { padding: 18px; gap: 16px; border-radius: 26px; } }
+  @media (min-width: 1024px) { .nb-frame { padding: 24px; gap: 18px; border-radius: 30px; } }
+
+  .nb-card {
+    position: relative;
+    border: var(--nb-border) solid var(--nb-ink);
+    border-radius: 16px;
+    background: var(--nb-paper);
+    overflow: hidden;
+  }
+  .nb-shadow { box-shadow: 5px 5px 0 var(--nb-ink); }
+  /* Hover is detected on a wrapper that never moves (.nb-lift-host), so lifting the card
+     can't slide it out from under the cursor and cause hover flicker at the edges. */
+  .nb-lift { transition: transform .18s cubic-bezier(.3,1.6,.6,1), box-shadow .18s; }
+  .nb-lift-host:hover .nb-lift { transform: translate(-3px, -3px) rotate(-.4deg); box-shadow: 8px 8px 0 var(--nb-ink); }
+  .nb-lift-host:active .nb-lift { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--nb-ink); }
+
+
+  .nb-display { font-family: var(--font-archivo-black), var(--font-archivo), sans-serif; text-transform: uppercase; line-height: .86; letter-spacing: -.01em; }
+  .nb-kicker { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .nb-small { font-size: 13px; line-height: 1.45; font-weight: 500; }
+  @media (min-width: 1024px) { .nb-small { font-size: 14px; } }
+
+  .nb-pill {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 44px; padding: 8px 18px;
+    border: var(--nb-border) solid var(--nb-ink); border-radius: 999px;
+    font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .03em;
+    background: var(--nb-paper); color: var(--nb-ink);
+    box-shadow: 3px 3px 0 var(--nb-ink);
+    transition: transform .15s cubic-bezier(.3,1.6,.6,1), box-shadow .15s, background .15s;
+    cursor: pointer;
+  }
+  /* invisible hit-area margin so the 2px hover shift can't flicker at the edges */
+  .nb-pill::after { content: ''; position: absolute; inset: -5px; border-radius: inherit; }
+  .nb-pill:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--nb-ink); }
+  .nb-pill:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--nb-ink); }
+  .nb-pill:disabled { opacity: .55; cursor: wait; }
+  .nb-pill:focus-visible, .nb-focus:focus-visible { outline: 3px solid var(--nb-ink); outline-offset: 3px; }
+
+  .nb-navlink { font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; position: relative; padding: 6px 2px; }
+  .nb-navlink::after { content: ''; position: absolute; left: 0; right: 100%; bottom: 0; height: 2.5px; background: var(--nb-ink); transition: right .25s cubic-bezier(.16,1,.3,1); }
+  .nb-navlink:hover::after { right: 0; }
+
+  .nb-spin { animation: nb-spin 14s linear infinite; }
+  .nb-spin-slow { animation: nb-spin 30s linear infinite; }
+  .nb-wobble:hover { animation: nb-wobble .5s ease-in-out; }
+  .nb-bob { animation: nb-bob 3s ease-in-out infinite; }
+  .nb-flicker { animation: nb-flicker .18s steps(2) infinite; transform-origin: top center; }
+  .nb-blink { animation: blink 1s step-end infinite; }
+  @keyframes nb-spin { to { transform: rotate(360deg); } }
+  @keyframes nb-wobble { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg) scale(1.05); } 75% { transform: rotate(8deg) scale(1.05); } }
+  @keyframes nb-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-8px) rotate(-2deg); } }
+  @keyframes nb-flicker { 0% { transform: scaleY(1); } 100% { transform: scaleY(.82); } }
+
+  .nb-halftone { background-image: radial-gradient(rgba(17,17,17,.18) 1.4px, transparent 1.6px); background-size: 9px 9px; }
+  .nb-photo { transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .group:hover .nb-photo { transform: scale(1.05); }
+
+  .nb-dialog [data-slot="dialog-close"] { border: var(--nb-border) solid var(--nb-ink); border-radius: 999px; background: var(--nb-yellow); color: var(--nb-ink); opacity: 1; --tw-ring-color: var(--nb-ink); --tw-ring-offset-color: var(--nb-paper); }
+  .nb-dialog [data-slot="dialog-close"]:hover { background: var(--nb-orange); }
+
+  .nb-frame-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: inherit; }
+
+  .nb-progress {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 80; height: 7px; transform-origin: 0 50%;
+    border-bottom: 2px solid var(--nb-ink);
+    background: repeating-linear-gradient(-45deg, var(--nb-yellow) 0 10px, var(--nb-pink) 10px 20px, var(--nb-teal) 20px 30px);
+    background-size: 200% 100%;
+    animation: nb-stripes 1.2s linear infinite;
+  }
+  @keyframes nb-stripes { to { background-position: -42px 0; } }
+
+  .nb-twinkle { animation: nb-twinkle 2.6s ease-in-out infinite; }
+  .nb-twinkle-svg { animation: nb-twinkle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes nb-twinkle { 0%, 100% { transform: scale(.4) rotate(0); opacity: .3; } 50% { transform: scale(1.15) rotate(45deg); opacity: 1; } }
+
+  .nb-dash { animation: nb-dash .6s linear infinite; }
+  @keyframes nb-dash { to { stroke-dashoffset: 28; } }
+
+  .nb-puff { animation: nb-puff 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes nb-puff { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+
+  .nb-sway { animation: nb-sway 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes nb-sway { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-6px); } }
+
+  .nb-eyes { animation: nb-eyes 4.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes nb-eyes { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(.1); } 96% { transform: scaleY(1); } }
+
+  .nb-letter { cursor: default; will-change: transform; }
+
+  .nb-jiggle:hover { animation: nb-wobble .45s ease-in-out; }
+  .nb-shake { animation: nb-shake 3s ease-in-out infinite; transform-origin: 50% 50%; }
+  @keyframes nb-shake { 0%, 86%, 100% { transform: rotate(0); } 88% { transform: rotate(-14deg); } 91% { transform: rotate(12deg); } 94% { transform: rotate(-8deg); } 97% { transform: rotate(4deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nb-progress, .nb-twinkle, .nb-twinkle-svg, .nb-dash, .nb-puff, .nb-sway, .nb-eyes, .nb-shake, .nb-jiggle:hover { animation: none !important; }
+    .nb-spin, .nb-spin-slow, .nb-bob, .nb-flicker, .nb-blink, .nb-wobble:hover { animation: none !important; }
+    .nb-lift-host:hover .nb-lift, .nb-pill:hover:not(:disabled) { transform: none; }
+  }
+}

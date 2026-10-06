@@ -1,0 +1,548 @@
+{
+  "source": "PhysioNet EEG Motor Movement/Imagery Dataset v1.0.0 (eegmmidb), subject S001",
+  "sourceUrl": "https://physionet.org/content/eegmmidb/1.0.0/",
+  "license": "Open Data Commons Attribution License v1.0",
+  "citations": [
+    "Schalk, G., McFarland, D.J., Hinterberger, T., Birbaumer, N., Wolpaw, J.R. BCI2000: A General-Purpose Brain-Computer Interface (BCI) System. IEEE Transactions on Biomedical Engineering 51(6):1034-1043, 2004.",
+    "Goldberger, A., et al. PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation 101(23):e215-e220, 2000."
+  ],
+  "processing": "Zero-phase 4th-order Butterworth band-pass 0.5–40 Hz (forward-backward), stored as Int16 at 0.1 µV per unit.",
+  "channels": [
+    "Fp1",
+    "Fz",
+    "C3",
+    "Cz",
+    "C4",
+    "Pz",
+    "O1",
+    "O2"
+  ],
+  "scaleMicrovolts": 0.1,
+  "recordings": [
+    {
+      "id": "S001R01",
+      "run": 1,
+      "title": "Eyes open, resting",
+      "task": "baseline-open",
+      "fs": 160,
+      "samples": 9760,
+      "seconds": 61,
+      "file": "/data/eeg/S001R01.bin",
+      "annotations": [
+        {
+          "onset": 0,
+          "duration": 60.2,
+          "label": "T0"
+        }
+      ],
+      "clippedSamples": 0
+    },
+    {
+      "id": "S001R02",
+      "run": 2,
+      "title": "Eyes closed, resting",
+      "task": "baseline-closed",
+      "fs": 160,
+      "samples": 9760,
+      "seconds": 61,
+      "file": "/data/eeg/S001R02.bin",
+      "annotations": [
+        {
+          "onset": 0,
+          "duration": 60.2,
+          "label": "T0"
+        }
+      ],
+      "clippedSamples": 0
+    },
+    {
+      "id": "S001R03",
+      "run": 3,
+      "title": "Open & close left or right fist",
+      "task": "motor",
+      "fs": 160,
+      "samples": 20000,
+      "seconds": 125,
+      "file": "/data/eeg/S001R03.bin",
+      "annotations": [
+        {
+          "onset": 0,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 4.2,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 8.3,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 12.5,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 16.6,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 20.8,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 24.9,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 29.1,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 33.2,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 37.4,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 41.5,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 45.7,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 49.8,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 54,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 58.1,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 62.3,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 66.4,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 70.6,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 74.7,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 78.9,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 83,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 87.2,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 91.3,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 95.5,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 99.6,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 103.8,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 107.9,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 112.1,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 116.2,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 120.4,
+          "duration": 4.1,
+          "label": "T1"
+        }
+      ],
+      "clippedSamples": 0
+    },
+    {
+      "id": "S001R07",
+      "run": 7,
+      "title": "Open & close left or right fist",
+      "task": "motor",
+      "fs": 160,
+      "samples": 20000,
+      "seconds": 125,
+      "file": "/data/eeg/S001R07.bin",
+      "annotations": [
+        {
+          "onset": 0,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 4.2,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 8.3,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 12.5,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 16.6,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 20.8,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 24.9,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 29.1,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 33.2,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 37.4,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 41.5,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 45.7,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 49.8,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 54,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 58.1,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 62.3,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 66.4,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 70.6,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 74.7,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 78.9,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 83,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 87.2,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 91.3,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 95.5,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 99.6,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 103.8,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 107.9,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 112.1,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 116.2,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 120.4,
+          "duration": 4.1,
+          "label": "T1"
+        }
+      ],
+      "clippedSamples": 0
+    },
+    {
+      "id": "S001R11",
+      "run": 11,
+      "title": "Open & close left or right fist",
+      "task": "motor",
+      "fs": 160,
+      "samples": 20000,
+      "seconds": 125,
+      "file": "/data/eeg/S001R11.bin",
+      "annotations": [
+        {
+          "onset": 0,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 4.2,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 8.3,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 12.5,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 16.6,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 20.8,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 24.9,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 29.1,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 33.2,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 37.4,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 41.5,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 45.7,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 49.8,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 54,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 58.1,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 62.3,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 66.4,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 70.6,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 74.7,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 78.9,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 83,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 87.2,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 91.3,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 95.5,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 99.6,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 103.8,
+          "duration": 4.1,
+          "label": "T2"
+        },
+        {
+          "onset": 107.9,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 112.1,
+          "duration": 4.1,
+          "label": "T1"
+        },
+        {
+          "onset": 116.2,
+          "duration": 4.2,
+          "label": "T0"
+        },
+        {
+          "onset": 120.4,
+          "duration": 4.1,
+          "label": "T2"
+        }
+      ],
+      "clippedSamples": 0
+    }
+  ]
+}
