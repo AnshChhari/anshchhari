@@ -10,6 +10,7 @@ interface Paper {
   date: string
   title: string
   abstract: string
+  author?: string
   tags: string[]
   pdfUrl: string
   status?: 'published' | 'draft'
@@ -29,6 +30,18 @@ const papers: Paper[] = [
       'A comprehensive empirical benchmarking of Post-Training Quantization (PTQ) techniques—specifically Activation-Aware Weight Quantization (AWQ) and GPTQ—applied to Meta-Llama-3-8B-Instruct on NVIDIA RTX 4090. Results demonstrate that 4-bit AWQ reduces VRAM footprint from 16.1 GB to 5.7 GB (saving 10.4 GB), boosting decode throughput by 124% (to 121.5 tok/s) with only a 1.8% degradation in zero-shot coding accuracy (HumanEval).',
     tags: ['#AWQ', '#GPTQ', '#PostTrainingQuantization', '#vLLM', '#RTX4090', '#HumanEval', '#MMLU'],
     pdfUrl: 'https://drive.google.com/file/d/1sblkauILH9eMorbZq_56Ry6tOW8HFf_s/view?usp=sharing',
+    status: 'published',
+  },
+  {
+    id: 'ternary-relational-networks',
+    category: 'AI / ML & Architecture',
+    date: 'November 30, 2026',
+    title: 'Ternary Relational Networks (TRN) & Context-Gated Signed Evidence Units',
+    abstract:
+      'A neural network primitive and architecture modeling higher-order ternary relationships and context-gated signed evidence units in PyTorch.',
+    author: 'Ansh Chhari',
+    tags: ['#TRN', '#TernaryRelationalNetworks', '#PyTorch'],
+    pdfUrl: 'https://drive.google.com/file/d/1s1ILKt99YiFknpOYXNuV0xLY4pU-zD9K/view?usp=sharing',
     status: 'published',
   },
 ]
@@ -69,6 +82,12 @@ export function ResearchSection() {
                 <h3 className="nb-display p-5 text-2xl leading-[1.05] md:p-7 md:text-4xl">
                   {paper.title}
                 </h3>
+                {paper.author && (
+                  <div className="px-5 pb-5 md:px-7">
+                    <p className="nb-kicker">{paper.author}</p>
+                    <p className="mt-2">{paper.abstract}</p>
+                  </div>
+                )}
 
                 {/* Actions */}
                 <div className="nb-line-t flex flex-col gap-3 p-5 sm:flex-row md:px-7">
