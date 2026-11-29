@@ -25,6 +25,15 @@ const archivoBlack = Archivo_Black({
   variable: '--font-archivo-black'
 });
 
+const personStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': 'https://anshchhari.vercel.app/#person',
+  name: 'Ansh Chhari',
+  url: 'https://anshchhari.vercel.app',
+  sameAs: ['https://github.com/AnshChhari'],
+}
+
 export const metadata: Metadata = {
   title: 'Ansh Chhari | Medical Student • AI • Robotics • Space',
   description: 'Exploring AI, space systems, robotics, and thoughtful technology. A futuristic personal universe.',
@@ -64,6 +73,12 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body className={`${plusJakarta.variable} ${geistMono.variable} ${archivo.variable} ${archivoBlack.variable} font-sans antialiased bg-black text-foreground`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personStructuredData).replace(/</g, '\\u003c'),
+          }}
+        />
         {children}
         <Analytics />
       </body>
