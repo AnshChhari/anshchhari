@@ -20,7 +20,7 @@ export function ThemeToggle() {
       aria-label={label}
       title={label}
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
-      className="nb-focus fixed bottom-4 right-3 top-auto z-[60] grid size-12 translate-y-0 place-items-center rounded-full border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] text-[var(--nb-ink)] shadow-[3px_3px_0_var(--nb-shadow)] transition-colors hover:bg-[var(--nb-yellow)] motion-reduce:transition-none sm:bottom-auto sm:right-5 sm:top-1/2 sm:-translate-y-1/2"
+      className="nb-focus inline-flex size-11 shrink-0 items-center justify-center rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] text-[var(--nb-ink)] shadow-[2px_2px_0_var(--nb-shadow)] transition-colors hover:bg-[var(--nb-yellow)] motion-reduce:transition-none"
     >
       {mounted && isDark ? <Sun aria-hidden="true" className="size-5" /> : <Moon aria-hidden="true" className="size-5" />}
       <span className="sr-only">{label}</span>

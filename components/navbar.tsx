@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import Link from 'next/link'
+import { ThemeToggle } from '@/components/theme-toggle'
 
 const navItems = [
   { label: 'Research', href: '/research' },
@@ -60,12 +61,13 @@ export function Navbar() {
           {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="nb-navlink">{item.label}</a>)}
         </nav>
 
-        <div className="ml-auto flex items-center gap-3 md:ml-0">
+        <div className="ml-auto flex items-center gap-2 md:ml-0 sm:gap-3">
           <div className="hidden items-center gap-2 sm:flex md:hidden xl:flex" aria-label={`Current time ${time} IST`}>
             <span className="size-2.5 animate-pulse rounded-full border-2 border-[var(--nb-ink)] bg-[var(--nb-teal)]" aria-hidden="true" />
             <span className="nb-kicker tabular-nums">{time} IST</span>
           </div>
           <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill hidden min-h-10 py-1.5 sm:inline-flex">Connect <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+          <ThemeToggle />
           <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="nb-focus inline-flex size-11 items-center justify-center rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] transition-colors hover:bg-[var(--nb-yellow)] md:hidden">
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
