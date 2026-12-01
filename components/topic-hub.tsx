@@ -46,7 +46,7 @@ export function TopicHub() {
           <Stagger className="flex h-full flex-col gap-2">
             {topics.map(({ href, label, description, icon: Icon, color }, index) => (
               <StaggerItem key={href} className="flex-1">
-                <Link href={href} className="nb-card nb-lift nb-focus group flex h-full items-center gap-3 p-3 shadow-[2px_2px_0_var(--nb-ink)] transition-colors hover:bg-[var(--nb-cream)] sm:gap-4 sm:p-4">
+                <Link href={href} className="nb-card nb-lift nb-focus group flex h-full items-center gap-3 p-3 shadow-[2px_2px_0_var(--nb-shadow)] transition-colors hover:bg-[var(--nb-cream)] sm:gap-4 sm:p-4">
                   <span className={`grid size-11 shrink-0 place-items-center border-2 border-[var(--nb-ink)] ${color}`}>
                     <Icon className="size-5" aria-hidden="true" />
                   </span>

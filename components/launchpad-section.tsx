@@ -99,7 +99,7 @@ export function LaunchpadSection() {
     )}
 
     <Dialog open={Boolean(selectedLaunch)} onOpenChange={(open) => !open && setSelectedLaunch(null)}>
-      <DialogContent className="nb-dialog max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] gap-0 overflow-y-auto rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] p-0 text-[var(--nb-ink)] shadow-[3px_3px_0_var(--nb-ink)] sm:max-h-[90vh]">
+      <DialogContent className="nb-dialog max-h-[calc(100dvh-1rem)] w-[calc(100%-1rem)] gap-0 overflow-y-auto rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] p-0 text-[var(--nb-ink)] shadow-[3px_3px_0_var(--nb-shadow)] sm:max-h-[90vh]">
         <DialogHeader className="nb-line-b nb-orange p-5 pr-16">
           <DialogTitle className="nb-display text-left text-2xl leading-[1.05]">{selectedLaunch?.name}</DialogTitle>
           <DialogDescription className="nb-kicker text-left text-[var(--nb-ink)]">{selectedLaunch?.launch_service_provider?.name || 'Unknown Provider'} // {selectedLaunch?.status?.name || 'Status unavailable'}</DialogDescription>
