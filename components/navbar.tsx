@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
-import { GlobeIcon } from '@/components/brutal/ui'
+import Link from 'next/link'
 
 const navItems = [
   { label: 'Research', href: '/research' },
@@ -48,10 +48,13 @@ export function Navbar() {
   return (
     <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="nb-card sticky top-2 z-50 overflow-visible sm:top-3">
       <div className="flex min-h-14 items-center gap-3 px-3 sm:px-5 lg:min-h-16">
-        <a href="#" aria-label="Return to homepage" suppressHydrationWarning className="nb-focus flex items-center gap-2 rounded-full">
-          <GlobeIcon className="size-7" />
-          <span className="nb-display text-lg tracking-tight sm:text-xl">A.C</span>
-        </a>
+        <Link href="/" aria-label="Ansh Chhari — home" className="nb-focus flex items-center gap-2">
+          <span className="nb-display grid size-9 place-items-center border-2 border-[var(--nb-ink)] bg-[var(--nb-ink)] text-lg text-[var(--nb-paper)]">AC</span>
+          <span className="flex flex-col leading-none">
+            <span className="nb-display text-lg tracking-tight sm:text-xl">Ansh Chhari</span>
+            <span className="nb-kicker mt-1 text-[9px] tracking-[.14em]">Science · Field notes</span>
+          </span>
+        </Link>
 
         <nav aria-label="Primary navigation" className="hidden flex-1 items-center justify-center gap-5 md:flex lg:gap-8 xl:gap-10">
           {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="nb-navlink">{item.label}</a>)}
@@ -63,7 +66,7 @@ export function Navbar() {
             <span className="nb-kicker tabular-nums">{time} IST</span>
           </div>
           <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill hidden min-h-10 py-1.5 sm:inline-flex">Connect <ArrowUpRight className="size-4" aria-hidden="true" /></a>
-          <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="nb-focus inline-flex size-11 items-center justify-center rounded-full border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-orange)] transition-transform hover:rotate-90 md:hidden">
+          <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="nb-focus inline-flex size-11 items-center justify-center rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] transition-colors hover:bg-[var(--nb-yellow)] md:hidden">
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>

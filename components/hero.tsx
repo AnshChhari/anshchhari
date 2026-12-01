@@ -1,79 +1,65 @@
 'use client'
 
-import { motion, type Variants } from 'framer-motion'
-import { ArrowDown } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
-import { Bolt, BounceLetters, Parallax, RingSticker, Sparkle, StickerPop } from '@/components/brutal/ui'
+import { motion, type Variants } from 'framer-motion'
+import { ArrowUpRight, BookOpen } from 'lucide-react'
+
+const portraitUrl = 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image.png-0adouLgYN0n7yq6gTNl5CUfl9vH1QE.webp'
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.12, delayChildren: 0.1 } },
+}
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
+}
 
 export function Hero() {
-  const mainText = 'Ansh Chhari'
-  const subText = 'A 17yr old guy who likes to tinker stuff and is currently interested in Artificial Intelligence, Satellite Mesh Networks, BCIs, Philosophy and Psychology.'
-  const highlights = ['Artificial Intelligence.', 'Satellite Mesh Networks.', 'BCIs.']
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.3,
-      },
-    },
-  }
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: 'easeOut' },
-    },
-  }
-
   return (
-    <motion.section variants={containerVariants} initial="hidden" animate="visible" className="grid gap-4 lg:grid-cols-[1fr_340px] lg:gap-6">
-      {/* Name block */}
-      <div className="relative flex flex-col justify-center pt-2 lg:pt-4">
-        <motion.p variants={itemVariants} className="mb-3 self-start">
-          <span className="nb-pill nb-yellow min-h-0 -rotate-2 py-1.5">Hey, I am</span>
-        </motion.p>
+    <motion.section variants={containerVariants} initial="hidden" animate="visible" className="grid gap-5 lg:grid-cols-[1.15fr_.85fr] lg:gap-6">
+      <motion.article variants={itemVariants} className="nb-card nb-paper nb-shadow flex min-h-[440px] flex-col p-5 sm:p-8 lg:min-h-[560px] lg:p-10">
+        <div className="flex items-center justify-between gap-3 border-b-2 border-[var(--nb-ink)] pb-3">
+          <p className="nb-kicker">Field notes · Vol. 01</p>
+          <p className="nb-kicker text-right text-[var(--nb-red)]">Independent studies</p>
+        </div>
 
-        <Parallax distance={36}>
-          <h1 className="nb-display text-[clamp(64px,15vw,176px)]">
-            {mainText.split(' ').map((word, index) => (
-              <BounceLetters key={word} text={word} delay={0.35 + index * 0.2} className="block pb-[0.04em]" />
-            ))}
-          </h1>
-          <motion.div variants={itemVariants} className="mt-4 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-lg border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-yellow)] px-3 py-1.5 nb-kicker">
-              <span className="nb-shake inline-block"><Bolt className="size-4" /></span> Scroll to explore
-              <motion.span animate={{ y: [0, 4, 0] }} transition={{ duration: 2.5, repeat: Infinity }}><ArrowDown className="size-4" aria-hidden="true" /></motion.span>
-            </span>
-          </motion.div>
-        </Parallax>
+        <div className="mt-auto pt-10">
+          <motion.p variants={itemVariants} className="nb-kicker mb-3 text-[var(--nb-red)]">AI · Space · Mind</motion.p>
+          <motion.h1 variants={itemVariants} className="nb-display text-[clamp(4.5rem,11vw,9rem)] leading-[.82] tracking-[-.065em]">
+            Ansh<br />Chhari
+          </motion.h1>
+          <motion.p variants={itemVariants} className="nb-display mt-6 max-w-xl text-2xl leading-tight sm:text-3xl">
+            Science, systems, and questions worth following.
+          </motion.p>
+          <motion.p variants={itemVariants} className="nb-small mt-4 max-w-xl text-base">
+            A 17-year-old tinkerer exploring artificial intelligence, satellite networks, brain–computer interfaces, philosophy, and psychology.
+          </motion.p>
+        </div>
 
-        {/* "Have a good day" style ring sticker */}
-        <StickerPop className="absolute right-0 top-0 hidden sm:block lg:right-2 lg:top-4" rotate={10} delay={0.7}>
-          <RingSticker text="HEY, I AM • ANSH CHHARI • " className="size-28 lg:size-36" />
-        </StickerPop>
-      </div>
+        <motion.div variants={itemVariants} className="mt-8 flex flex-wrap gap-3 border-t-2 border-[var(--nb-ink)] pt-5">
+          <Link href="/research" className="nb-pill nb-yellow"><BookOpen className="size-4" aria-hidden="true" /> Read the research</Link>
+          <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill">Connect <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+        </motion.div>
+      </motion.article>
 
-      {/* Side card: bio + CTAs */}
-      <motion.div variants={itemVariants}>
-        <div className="nb-card nb-shadow flex h-full flex-col p-5 lg:p-6">
-            <p className="nb-display text-xl leading-[1.05] lg:text-2xl">
-              {highlights.map((line, index) => (
-                <motion.span key={line} className="block" initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.6 + index * 0.12 }}>{line}</motion.span>
-              ))}
-            </p>
-            <motion.div className="my-4 h-[2.5px] origin-left bg-[var(--nb-ink)]" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 1, ease: [0.16, 1, 0.3, 1] }} />
-            <p className="nb-small">{subText}</p>
-            <div className="mt-5 flex flex-col gap-3">
-              <Link href="/research" className="nb-pill nb-yellow w-full"><span className="nb-spin-slow inline-block"><Sparkle className="size-4" /></span> View Research</Link>
-              <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill w-full">Connect</a>
-            </div>
-          </div>
-      </motion.div>
+      <motion.figure variants={itemVariants} className="nb-card nb-shadow relative min-h-[380px] overflow-hidden sm:min-h-[500px] lg:min-h-[560px]">
+        <Image
+          src={portraitUrl}
+          alt="Archival reproduction of a Renaissance study of human proportions, known as Vitruvian Man"
+          fill
+          unoptimized
+          sizes="(max-width: 1024px) 100vw, 42vw"
+          className="object-cover object-center contrast-[1.08]"
+          priority
+        />
+        <div className="absolute inset-x-0 bottom-0 bg-[var(--nb-ink)]/95 px-4 py-4 text-[var(--nb-paper)] sm:px-6">
+          <p className="nb-kicker text-[var(--nb-yellow)]">Archive plate · 01</p>
+          <figcaption className="nb-display mt-1 text-xl sm:text-2xl">Observation begins with the human form.</figcaption>
+        </div>
+      </motion.figure>
     </motion.section>
   )
 }
