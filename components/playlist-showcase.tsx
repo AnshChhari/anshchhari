@@ -8,6 +8,7 @@ type Playlist = { title: string; subject: string; description: string; url: stri
 
 const PLAYLISTS: Playlist[] = [
   { title: 'Philosophy', subject: 'Ideas and meaning', description: 'A clear way into big questions about life, truth, and how we should live.', url: 'https://www.youtube.com/playlist?list=PL6A08EB4EEFF3E91F', school: 'Yale', logo: '/images/yale-logo.png' },
+  { title: 'The Philosophy of Death', subject: 'Philosophy', description: 'Yale lectures exploring death and the philosophical questions surrounding it.', url: 'https://youtube.com/playlist?list=PLC0E24014E69980C7&si=hPOpf-xxnWY-SJES', school: 'Yale', logo: '/images/yale-logo.png' },
   { title: 'The Human Brain', subject: 'Mind and behavior', description: 'Lectures about the brain, how it works, and why people think and act as they do.', url: 'https://www.youtube.com/playlist?list=PLUl4u3cNGP60IKRN_pFptIBxeiMc0MCJP', school: 'MIT', logo: '/images/mit-logo.png' },
   { title: 'Blockchain and Money', subject: 'Technology and finance', description: 'A practical introduction to digital money, blockchains, and the systems around them.', url: 'https://www.youtube.com/playlist?list=PLUl4u3cNGP63UUkfL0onkxF6MYgVa04Fn', school: 'MIT', logo: '/images/mit-logo.png' },
   { title: 'Algorithms and Computation', subject: 'Computer science', description: 'A structured look at algorithms, problem solving, and the ideas behind computation.', url: 'https://www.youtube.com/playlist?list=PLUl4u3cNGP63EdVPNLG3ToM6LaEUuStEY', school: 'MIT', logo: '/images/mit-logo.png' },
@@ -29,7 +30,7 @@ export function PlaylistShowcase() {
   const colors = ['nb-pink', 'nb-teal', 'nb-yellow', 'nb-blue']
 
   return (
-    <section id="playlists" className="flex scroll-mt-24 flex-col gap-4 lg:gap-6">
+    <section id="playlists" className="playlist-newspaper flex scroll-mt-24 flex-col gap-4 lg:gap-6">
       <Pop className="nb-card nb-pink nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-end">
         <div className="space-y-4">
           <p className="nb-pill min-h-0 self-start py-1.5">WATCH</p>

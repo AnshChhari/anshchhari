@@ -567,4 +567,44 @@ html {
     .nb-spin, .nb-spin-slow, .nb-bob, .nb-flicker, .nb-blink, .nb-wobble:hover { animation: none !important; }
     .nb-lift-host:hover .nb-lift, .nb-pill:hover:not(:disabled) { transform: none; }
   }
+
+  .playlist-newspaper {
+    --nb-cream: #e9dec3;
+    --nb-paper: #f7f0df;
+    --nb-ink: #30291f;
+    --nb-pink: #d7c6a1;
+    --nb-orange: #b99667;
+    --nb-teal: #c9bea3;
+    --nb-blue: #d5cbb3;
+    --nb-yellow: #e6d49e;
+    background-color: var(--nb-cream);
+    background-image: repeating-linear-gradient(0deg, rgba(48, 41, 31, 0.025) 0, rgba(48, 41, 31, 0.025) 1px, transparent 1px, transparent 5px);
+    color: var(--nb-ink);
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .playlist-newspaper .nb-display {
+    font-family: 'Times New Roman', Georgia, serif;
+    text-transform: none;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  .playlist-newspaper .nb-kicker {
+    font-family: Georgia, 'Times New Roman', serif;
+    letter-spacing: 0.08em;
+  }
+
+  .playlist-newspaper .nb-small,
+  .playlist-newspaper .nb-pill {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+
+  .playlist-newspaper .nb-card {
+    border-radius: 4px;
+  }
+
+  .playlist-newspaper .nb-shadow {
+    box-shadow: 3px 3px 0 var(--nb-ink);
+  }
 }
