@@ -39,7 +39,7 @@ const fmt = (v: number) => (Math.abs(v) >= 1000 ? v.toLocaleString('en-US', { ma
 function Tooltip({ x, y, width, children }: { x: number; y: number; width: number; children: React.ReactNode }) {
   const left = Math.min(Math.max(x + 12, 4), width - 170)
   return (
-    <div className="pointer-events-none absolute z-10 w-[160px] rounded-lg border-[2px] border-[var(--nb-ink)] bg-[var(--nb-paper)] px-2.5 py-1.5 text-xs font-semibold shadow-[3px_3px_0_var(--nb-ink)]" style={{ left, top: Math.max(0, y - 10) }}>
+    <div className="pointer-events-none absolute z-10 w-[160px] rounded-lg border-[2px] border-[var(--nb-ink)] bg-[var(--nb-paper)] px-2.5 py-1.5 text-xs font-semibold shadow-[3px_3px_0_var(--nb-shadow)]" style={{ left, top: Math.max(0, y - 10) }}>
       {children}
     </div>
   )

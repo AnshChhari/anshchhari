@@ -144,7 +144,7 @@ export function ResearchSection() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="nb-card flex h-[80vh] w-full max-w-4xl flex-col shadow-[3px_3px_0_var(--nb-ink)]"
+              className="nb-card flex h-[80vh] w-full max-w-4xl flex-col shadow-[3px_3px_0_var(--nb-shadow)]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal header */}
