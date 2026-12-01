@@ -1,9 +1,10 @@
 'use client'
 
+import Image from 'next/image'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { ArrowLeftRight, LocateFixed, Pause, Play, RotateCcw } from 'lucide-react'
-import { BounceLetters, Pop, Sparkle, StickerPop, Starburst } from '@/components/brutal/ui'
+import { BounceLetters, Pop, Sparkle } from '@/components/brutal/ui'
 import { LineChart } from '@/components/charts/charts'
 import { expandOmm, type ConstellationPayload } from '@/lib/mesh/omm.ts'
 import { arrayFactor, FIBER_GROUP_INDEX, MAX_ALTITUDE_KM, MIN_ALTITUDE_KM } from '@/lib/mesh/physics.ts'
@@ -11,7 +12,7 @@ import type { AnalyzerParams, ComputeResult, GroundPoint, WorkerResponse } from 
 
 const Globe = dynamic(() => import('./globe'), {
   ssr: false,
-  loading: () => <div className="grid size-full place-items-center bg-[#111] text-sm font-bold text-[var(--nb-cream)]">Loading globe…</div>,
+  loading: () => <div className="grid size-full place-items-center bg-[var(--nb-paper)] text-sm font-bold text-[var(--nb-ink)]">Loading globe…</div>,
 })
 
 const CITIES: GroundPoint[] = [
@@ -200,18 +201,19 @@ export function MeshAnalyzer() {
   return (
     <section className="flex flex-col gap-4 lg:gap-6">
       {/* Header */}
-      <Pop className="nb-card nb-teal nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-end">
+      <Pop className="nb-card nb-title-panel nb-shadow relative grid gap-5 p-5 sm:p-7 md:grid-cols-[1fr_170px] md:items-center">
         <div className="space-y-3">
-          <p className="nb-pill min-h-0 self-start py-1.5">Live orbital data · real routing</p>
-          <h1 className="nb-display text-4xl sm:text-6xl lg:text-7xl"><BounceLetters text="Mesh Network Analyzer" delay={0.1} /></h1>
-          <p className="nb-small max-w-2xl">
+          <p className="nb-kicker text-[var(--nb-yellow)]">Live orbital data · Routing study</p>
+          <h1 className="nb-display text-4xl sm:text-6xl lg:text-7xl"><BounceLetters text="Mesh network analyzer" delay={0.1} /></h1>
+          <p className="nb-small max-w-2xl text-[var(--nb-paper)]">
             Real Starlink orbits propagated with SGP4, connected by line-of-sight laser links, routed for the lowest latency between two places on Earth,
             plus the Doppler and beam-steering a phone on the ground would see. Every number below is computed in your browser from the data.
           </p>
         </div>
-        <StickerPop className="hidden md:block" rotate={10} delay={0.5}>
-          <Starburst fill="var(--nb-yellow)" className="size-32" textClass="text-base">{result ? nf(result.valid) : '…'}<br />sats</Starburst>
-        </StickerPop>
+        <figure className="relative hidden aspect-[3/2] overflow-hidden border-2 border-[var(--nb-paper)]/70 md:block">
+          <Image src="/images/archive-satellite.png" alt="Archival photograph of an early communications satellite above Earth" fill loading="eager" sizes="170px" className="object-cover" />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-[var(--nb-ink)]/85 px-2 py-1 font-mono text-[9px] tracking-widest text-[var(--nb-paper)]">ORBITAL SYSTEMS · PLATE 03</figcaption>
+        </figure>
       </Pop>
 
       {/* Data provenance */}
@@ -265,17 +267,17 @@ export function MeshAnalyzer() {
       <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr] lg:gap-6">
         <Pop className="nb-card nb-shadow relative h-[380px] sm:h-[480px] lg:h-[600px]">
           <Globe data={globeData} src={src} dst={dst} showLinks={showLinks} autoRotate={false} />
-          <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1 text-xs font-bold text-[var(--nb-cream)]">
-            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[#f7cd46]" />Satellite</span>
-            <span className="flex items-center gap-2"><span className="inline-block h-0.5 w-4 bg-[#f59ac0]" />Laser link</span>
-            <span className="flex items-center gap-2"><span className="inline-block h-1 w-4 bg-[#f47c2c]" />Lowest-latency route</span>
-            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[#f47c2c]" />{src.label} <span className="inline-block size-2.5 rounded-full bg-[#5cc3b6]" />{dst.label}</span>
+          <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1 text-xs font-bold text-[var(--nb-ink)]">
+            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[var(--nb-yellow)]" />Satellite</span>
+            <span className="flex items-center gap-2"><span className="inline-block h-0.5 w-4 bg-[var(--nb-pink)]" />Laser link</span>
+            <span className="flex items-center gap-2"><span className="inline-block h-1 w-4 bg-[var(--nb-orange)]" />Lowest-latency route</span>
+            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[var(--nb-orange)]" />{src.label} <span className="inline-block size-2.5 rounded-full bg-[var(--nb-teal)]" />{dst.label}</span>
           </div>
           <label className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] px-3 py-1.5 text-xs font-bold">
             <input type="checkbox" checked={showLinks} onChange={(e) => setShowLinks(e.target.checked)} className="accent-[var(--nb-ink)]" /> Show all links
           </label>
-          <span className="pointer-events-none absolute bottom-3 right-3 text-[11px] font-semibold text-[var(--nb-cream)] opacity-80">Drag to rotate · scroll to zoom</span>
-          {status !== 'ready' && status !== 'error' && <div className="absolute inset-0 grid place-items-center bg-black/60 text-sm font-bold text-[var(--nb-cream)]">{message}</div>}
+          <span className="pointer-events-none absolute bottom-3 right-3 text-[11px] font-semibold text-[var(--nb-ink)] opacity-80">Drag to rotate · scroll to zoom</span>
+          {status !== 'ready' && status !== 'error' && <div className="absolute inset-0 grid place-items-center bg-[var(--nb-paper)]/90 text-sm font-bold text-[var(--nb-ink)]">{message}</div>}
         </Pop>
 
         <Pop className="nb-card nb-paper flex flex-col p-4 lg:h-[600px]" delay={0.05}>

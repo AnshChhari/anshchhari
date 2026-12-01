@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { BounceLetters, Pop, Smiley, Sparkle, Stagger, StaggerItem, Starburst, StickerPop } from '@/components/brutal/ui'
+import { BounceLetters, Pop, Sparkle, Stagger, StaggerItem } from '@/components/brutal/ui'
 
 interface Paper {
   id: string
@@ -64,11 +64,12 @@ export function ResearchSection() {
     <>
       <section id="research" className="flex flex-col gap-4 lg:gap-6">
         {/* Section heading */}
-        <Pop className="nb-card nb-blue nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-center">
-          <h2 className="nb-display text-4xl sm:text-5xl md:text-7xl"><BounceLetters text="RESEARCH PAPERS" delay={0.15} /></h2>
-          <StickerPop className="hidden md:block" rotate={10} delay={0.5}>
-            <Starburst fill="var(--nb-yellow)" className="size-28"><Smiley className="mx-auto size-9" /></Starburst>
-          </StickerPop>
+        <Pop className="nb-card nb-title-panel nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-center">
+          <div>
+            <p className="nb-kicker text-[var(--nb-yellow)]">Research archive · Field notes</p>
+            <h2 className="nb-display mt-2 text-4xl sm:text-5xl md:text-7xl"><BounceLetters text="Research papers" delay={0.15} /></h2>
+          </div>
+          <p className="nb-kicker hidden border-l border-white/50 pl-5 text-right md:block">Studies<br />&amp; experiments</p>
         </Pop>
 
         {/* Papers grid */}
@@ -77,7 +78,7 @@ export function ResearchSection() {
             <StaggerItem key={idx} className="group">
               {/* Paper card */}
               <div className="nb-card nb-shadow">
-                <div className="nb-line-b nb-pink flex items-center gap-2 px-5 py-2 md:px-7"><Sparkle className="size-4" fill="var(--nb-yellow)" /><Sparkle className="size-3" fill="var(--nb-paper)" /><Sparkle className="size-4" fill="var(--nb-teal)" /></div>
+                <div className="nb-line-b nb-pink flex flex-wrap items-center gap-x-2 gap-y-1 px-5 py-2 md:px-7"><span className="nb-kicker text-[var(--nb-red)]">Research record</span><span aria-hidden="true">/</span><span className="nb-kicker">{paper.category}</span><span aria-hidden="true">/</span><span className="nb-kicker">{paper.date}</span></div>
                 {/* Title */}
                 <h3 className="nb-display p-5 text-2xl leading-[1.05] md:p-7 md:text-4xl">
                   {paper.title}
@@ -143,7 +144,7 @@ export function ResearchSection() {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="nb-card flex h-[80vh] w-full max-w-4xl flex-col shadow-[8px_8px_0_var(--nb-ink)]"
+              className="nb-card flex h-[80vh] w-full max-w-4xl flex-col shadow-[3px_3px_0_var(--nb-ink)]"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal header */}

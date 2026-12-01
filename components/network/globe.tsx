@@ -72,7 +72,7 @@ function Satellites({ data }: { data: GlobeData }) {
   useEffect(() => () => geometry.dispose(), [geometry]) // free the previous frame's GPU buffer
   return (
     <points geometry={geometry}>
-      <pointsMaterial color="#f7cd46" size={0.055} sizeAttenuation />
+      <pointsMaterial color="#b99667" size={0.055} sizeAttenuation />
     </points>
   )
 }
@@ -91,7 +91,7 @@ function Links({ data }: { data: GlobeData }) {
   useEffect(() => () => geometry.dispose(), [geometry])
   return (
     <lineSegments geometry={geometry}>
-      <lineBasicMaterial color="#f59ac0" transparent opacity={0.28} />
+      <lineBasicMaterial color="#95624b" transparent opacity={0.28} />
     </lineSegments>
   )
 }
@@ -118,11 +118,11 @@ function Route({ data, src, dst }: { data: GlobeData; src: GroundPoint; dst: Gro
   ]
   return (
     <>
-      <Line points={points} color="#f47c2c" lineWidth={3.5} />
+      <Line points={points} color="#95624b" lineWidth={3.5} />
       {data.routeNodes.map((i) => (
         <mesh key={i} position={toScene(data.positions[3 * i], data.positions[3 * i + 1], data.positions[3 * i + 2])}>
           <sphereGeometry args={[0.06, 10, 10]} />
-          <meshBasicMaterial color="#fbf5e8" />
+          <meshBasicMaterial color="#f7f0df" />
         </mesh>
       ))}
     </>
@@ -134,22 +134,22 @@ export default function Globe({ data, src, dst, showLinks, autoRotate }: { data:
   const graticule = useGraticule()
   return (
     <Canvas camera={{ position: [0, 9, 19], fov: 45, near: 0.1, far: 200 }} dpr={[1, 2]} gl={{ antialias: true }}>
-      <color attach="background" args={['#111111']} />
+      <color attach="background" args={['#f7f0df']} />
       <mesh>
         <sphereGeometry args={[EARTH_R, 64, 64]} />
-        <meshBasicMaterial color="#2c7a73" />
+        <meshBasicMaterial color="#e9dec3" />
       </mesh>
       <lineSegments geometry={graticule}>
-        <lineBasicMaterial color="#3f948c" />
+        <lineBasicMaterial color="#b99667" />
       </lineSegments>
       <lineSegments geometry={coast}>
-        <lineBasicMaterial color="#f4ead5" />
+        <lineBasicMaterial color="#30291f" />
       </lineSegments>
       {data && <Satellites data={data} />}
       {data && showLinks && <Links data={data} />}
       {data && <Route data={data} src={src} dst={dst} />}
-      <GroundMarker point={src} color="#f47c2c" />
-      <GroundMarker point={dst} color="#5cc3b6" />
+      <GroundMarker point={src} color="#95624b" />
+      <GroundMarker point={dst} color="#9f8c6f" />
       <OrbitControls enablePan={false} minDistance={8} maxDistance={45} autoRotate={autoRotate} autoRotateSpeed={0.35} enableDamping />
     </Canvas>
   )

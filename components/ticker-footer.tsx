@@ -1,7 +1,7 @@
 'use client'
 
 import { ArrowUpRight } from 'lucide-react'
-import { GlobeIcon, Sparkle, Stagger, StaggerItem } from '@/components/brutal/ui'
+import { GlobeIcon, Stagger, StaggerItem } from '@/components/brutal/ui'
 
 export function TickerFooter() {
   const currentYear = new Date().getFullYear()
@@ -16,7 +16,7 @@ export function TickerFooter() {
       <Stagger className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
         {/* Description */}
         <StaggerItem className="nb-lift-host h-full">
-          <div className="nb-card nb-lift nb-orange flex h-full items-center gap-3 rounded-2xl px-4 py-3">
+          <div className="nb-card nb-lift nb-orange flex h-full items-center gap-3 rounded-sm px-4 py-3">
             <span className="nb-spin-slow inline-block shrink-0"><GlobeIcon className="size-8" /></span>
             <div>
               <h3 className="nb-kicker text-sm">Ansh Chhari</h3>
@@ -27,8 +27,8 @@ export function TickerFooter() {
 
         {/* Quick links */}
         <StaggerItem className="nb-lift-host h-full">
-          <div className="nb-card nb-lift nb-blue flex h-full items-center gap-3 rounded-2xl px-4 py-3">
-            <span className="nb-twinkle inline-block shrink-0"><Sparkle className="size-7" fill="var(--nb-paper)" /></span>
+          <div className="nb-card nb-lift nb-blue flex h-full items-center gap-3 rounded-sm px-4 py-3">
+            <span className="nb-display inline-block shrink-0 border-r-2 border-[var(--nb-ink)] pr-3 text-2xl">02</span>
             <div>
               <h4 className="nb-kicker text-sm">Navigation</h4>
               <nav className="flex gap-4">
@@ -42,8 +42,8 @@ export function TickerFooter() {
 
         {/* Social links */}
         <StaggerItem className="nb-lift-host h-full">
-          <div className="nb-card nb-lift nb-pink flex h-full items-center gap-3 rounded-2xl px-4 py-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-paper)]"><ArrowUpRight className="size-4" aria-hidden="true" /></span>
+          <div className="nb-card nb-lift nb-pink flex h-full items-center gap-3 rounded-sm px-4 py-3">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)]"><ArrowUpRight className="size-4" aria-hidden="true" /></span>
             <div>
               <h4 className="nb-kicker text-sm">Connect</h4>
               {socialLinks.map((link) => (
@@ -55,7 +55,7 @@ export function TickerFooter() {
 
         {/* Bottom footer */}
         <StaggerItem className="nb-lift-host h-full">
-          <div className="nb-card nb-lift nb-yellow flex h-full items-center gap-3 rounded-2xl px-4 py-3">
+          <div className="nb-card nb-lift nb-yellow flex h-full items-center gap-3 rounded-sm px-4 py-3">
             <span className="nb-display grid h-9 shrink-0 place-items-center rounded-full bg-[var(--nb-ink)] px-2.5 text-sm text-[var(--nb-paper)]">AC</span>
             <div className="nb-kicker font-semibold normal-case">
               <p>Built with curiosity, caffeine and cinematic obsession.</p>

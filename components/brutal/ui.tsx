@@ -1,17 +1,16 @@
 'use client'
 
-import { Fragment, useId, useRef } from 'react'
+import { useId, useRef } from 'react'
 import { motion, MotionConfig, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'framer-motion'
 
-/* ───────── Page frame: dark page, cream comic card ───────── */
+/* ───────── Shared newspaper-style page frame ───────── */
 
 export function Frame({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
       <main className="nb-page">
         <ScrollProgress />
-        <motion.div className="nb-frame" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}>
-          <Twinkles />
+        <motion.div className="nb-frame" initial={{ opacity: 0, scale: 0.995 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
           <div className="nb-frame-inner">{children}</div>
         </motion.div>
       </main>
@@ -26,27 +25,6 @@ function ScrollProgress() {
   return <motion.div aria-hidden="true" className="nb-progress" style={{ scaleX }} />
 }
 
-/** Sparkles that twinkle in the cream background behind the content */
-const TWINKLES = [
-  { top: '7%', left: '46%', size: 18, color: 'var(--nb-yellow)', delay: 0 },
-  { top: '22%', left: '3%', size: 14, color: 'var(--nb-pink)', delay: 1.1 },
-  { top: '41%', left: '97%', size: 16, color: 'var(--nb-teal)', delay: 0.6 },
-  { top: '58%', left: '1.5%', size: 12, color: 'var(--nb-orange)', delay: 1.8 },
-  { top: '76%', left: '98%', size: 18, color: 'var(--nb-blue)', delay: 0.3 },
-  { top: '92%', left: '50%', size: 13, color: 'var(--nb-yellow)', delay: 1.4 },
-]
-
-function Twinkles() {
-  return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
-      {TWINKLES.map((t, i) => (
-        <span key={i} className="nb-twinkle absolute" style={{ top: t.top, left: t.left, animationDelay: `${t.delay}s` }}>
-          <Sparkle className="" fill={t.color} style={{ width: t.size, height: t.size }} />
-        </span>
-      ))}
-    </div>
-  )
-}
 
 /** Card tilts in 3D toward the cursor */
 export function Tilt({ children, className = '', max = 8 }: { children: React.ReactNode; className?: string; max?: number }) {
@@ -98,39 +76,9 @@ export function Magnetic({ children, className = '', strength = 0.3 }: { childre
   )
 }
 
-/** Letters spring in one by one; each letter hops and changes colour on hover */
-const HOP_COLORS = ['var(--nb-pink)', 'var(--nb-teal)', 'var(--nb-orange)', 'var(--nb-blue)', 'var(--nb-yellow)']
-
-export function BounceLetters({ text, delay = 0, className = '', wordClassName = '' }: { text: string; delay?: number; className?: string; wordClassName?: string }) {
-  let index = 0
-  return (
-    <span className={className}>
-      <span className="sr-only">{text}</span>
-      {text.split(' ').map((word, w) => (
-        <Fragment key={w}>
-        {w > 0 && ' '}
-        <span aria-hidden="true" className={`inline-block whitespace-nowrap ${wordClassName}`}>
-          {word.split('').map((letter) => {
-            const i = index++
-            return (
-              <motion.span
-                key={i}
-                className="nb-letter inline-block"
-                initial={{ opacity: 0, y: '60%', rotate: i % 2 ? 14 : -14, scale: 0.6 }}
-                whileInView={{ opacity: 1, y: 0, rotate: 0, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ type: 'spring', stiffness: 420, damping: 16, delay: delay + i * 0.04 }}
-                whileHover={{ y: '-14%', rotate: i % 2 ? 6 : -6, color: HOP_COLORS[i % HOP_COLORS.length], transition: { type: 'spring', stiffness: 500, damping: 10 } }}
-              >
-                {letter}
-              </motion.span>
-            )
-          })}
-        </span>
-        </Fragment>
-      ))}
-    </span>
-  )
+/** Keeps legacy call sites while rendering publication-style, non-animated headings. */
+export function BounceLetters({ text, className = '' }: { text: string; delay?: number; className?: string; wordClassName?: string }) {
+  return <span className={className}>{text}</span>
 }
 
 /** Moves children with the page scroll at a different speed (parallax) */
@@ -253,7 +201,7 @@ export function RingSticker({ text, className = 'size-32', ring = 'var(--nb-teal
       <svg aria-hidden="true" viewBox="0 0 120 120" className="nb-spin absolute inset-0 size-full">
         <defs><path id={`ring-${id}`} d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0" /></defs>
         <circle cx="60" cy="60" r="57" fill={ring} stroke="var(--nb-ink)" strokeWidth="3" />
-        <text fontFamily="var(--font-archivo-black)" fontSize="13" letterSpacing="2" fill="var(--nb-ink)"><textPath href={`#ring-${id}`}>{text}</textPath></text>
+        <text fontFamily="Georgia, 'Times New Roman', serif" fontSize="13" letterSpacing="2" fill="var(--nb-ink)"><textPath href={`#ring-${id}`}>{text}</textPath></text>
       </svg>
       <div className="absolute inset-[24%]"><SmileyFlower className="size-full" /></div>
     </div>
@@ -264,7 +212,7 @@ export function RingSticker({ text, className = 'size-32', ring = 'var(--nb-teal
 export function Bubble({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
     <div className={`relative inline-block ${className}`}>
-      <span className="nb-display relative z-10 block rounded-[999px] border-[2.5px] border-[var(--nb-ink)] bg-[var(--nb-blue)] px-4 py-2 text-lg text-white [-webkit-text-stroke:1px_var(--nb-ink)]">{children}</span>
+      <span className="nb-display relative z-10 block rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-blue)] px-4 py-2 text-lg text-[var(--nb-ink)]">{children}</span>
       <svg aria-hidden="true" viewBox="0 0 20 14" className="absolute -bottom-[9px] left-6 z-20 h-3.5 w-5"><path d="M0 0 L8 14 L16 0" fill="var(--nb-blue)" stroke="var(--nb-ink)" strokeWidth="2.5" strokeLinejoin="round" /><path d="M1.5 0 H14.5" stroke="var(--nb-blue)" strokeWidth="4" /></svg>
     </div>
   )

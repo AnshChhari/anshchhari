@@ -1,8 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pause, Play, RotateCcw } from 'lucide-react'
-import { BounceLetters, Pop, Smiley, StickerPop, Starburst } from '@/components/brutal/ui'
+import { BounceLetters, Pop } from '@/components/brutal/ui'
 import { BarChart, LineChart, SERIES, StripPlot } from '@/components/charts/charts'
 import { EegTraces, type TraceFrame } from './eeg-traces'
 import { EEG_BANDS } from '@/lib/dsp.ts'
@@ -374,18 +375,19 @@ export function EegDashboard() {
 
   return (
     <section className="flex flex-col gap-4 lg:gap-6">
-      <Pop className="nb-card nb-pink nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-end">
+      <Pop className="nb-card nb-title-panel nb-shadow relative grid gap-5 p-5 sm:p-7 md:grid-cols-[1fr_150px] md:items-center">
         <div className="space-y-3">
-          <p className="nb-pill min-h-0 self-start py-1.5">BCI · EEG · real recordings</p>
-          <h1 className="nb-display text-4xl sm:text-6xl lg:text-7xl"><BounceLetters text="Brain Signal Lab" delay={0.1} /></h1>
-          <p className="nb-small max-w-2xl">
+          <p className="nb-kicker text-[var(--nb-yellow)]">Neurology · BCI · Real recordings</p>
+          <h1 className="nb-display text-4xl sm:text-6xl lg:text-7xl"><BounceLetters text="Brain signal lab" delay={0.1} /></h1>
+          <p className="nb-small max-w-2xl text-[var(--nb-paper)]">
             Real scalp EEG from a public brain–computer-interface dataset, played back and analysed live in your browser: brainwave bands, the eyes-closed alpha effect,
             and a tiny decoder that reads left- vs right-hand movement from motor-cortex rhythms.
           </p>
         </div>
-        <StickerPop className="hidden md:block" rotate={-8} delay={0.5}>
-          <Starburst fill="var(--nb-teal)" className="size-32" textClass="text-base">EEG<Smiley className="mx-auto mt-1 size-6" /></Starburst>
-        </StickerPop>
+        <figure className="relative hidden aspect-[4/5] overflow-hidden border-2 border-[var(--nb-paper)]/70 md:block">
+          <Image src="/images/archive-brain-plate.png" alt="Archival anatomical engraving of the brain with a printed EEG waveform" fill loading="eager" sizes="150px" className="object-cover" />
+          <figcaption className="absolute inset-x-0 bottom-0 bg-[var(--nb-ink)]/85 px-2 py-1 font-mono text-[9px] tracking-widest text-[var(--nb-paper)]">PLATE 02 · NEUROLOGY</figcaption>
+        </figure>
       </Pop>
 
       <div role="tablist" aria-label="Data source" className="flex flex-wrap gap-2">
