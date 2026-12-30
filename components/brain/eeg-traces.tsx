@@ -13,13 +13,14 @@ export type TraceFrame = {
  * Scrolling multi-channel EEG plot on a canvas, redrawn every animation frame from getFrame().
  * Fixed vertical scale so amplitudes are comparable between channels and recordings.
  */
-export function EegTraces({ names, getFrame, windowSec, microvoltsPerRow = 100, height = 360, ariaLabel }: {
+export function EegTraces({ names, getFrame, windowSec, microvoltsPerRow = 100, height = 360, ariaLabel, className = '' }: {
   names: string[]
   getFrame: () => TraceFrame | null
   windowSec: number
   microvoltsPerRow?: number // ± this many µV fills half a row
   height?: number
   ariaLabel: string
+  className?: string
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const frameRef = useRef(getFrame)
@@ -39,7 +40,14 @@ export function EegTraces({ names, getFrame, windowSec, microvoltsPerRow = 100, 
         canvas.height = Math.round(h * dpr)
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      ctx.fillStyle = '#fbf5e8'
+      // Follow the console theme: near-black phosphor scope at night, printed paper log by day.
+      const dark = document.documentElement.classList.contains('dark')
+      const bg = dark ? '#08100c' : '#f6f3e6'
+      const ink = dark ? '#d6e5d0' : '#10160f'
+      const grid = dark ? 'rgba(214, 229, 208, 0.10)' : 'rgba(16, 22, 15, 0.10)'
+      const muted = dark ? '#86a08f' : '#4d5a4f'
+      const mono = 'ui-monospace, SFMono-Regular, Menlo, monospace'
+      ctx.fillStyle = bg
       ctx.fillRect(0, 0, w, h)
 
       const frame = frameRef.current()
@@ -57,15 +65,15 @@ export function EegTraces({ names, getFrame, windowSec, microvoltsPerRow = 100, 
           if (b <= a) continue
           ctx.fillStyle = ev.color
           ctx.fillRect(x(a), 0, x(b) - x(a), h - bottom)
-          ctx.fillStyle = '#111'
-          ctx.font = '700 11px system-ui, sans-serif'
+          ctx.fillStyle = ink
+          ctx.font = `700 11px ${mono}`
           ctx.fillText(ev.label, x(a) + 4, 12)
         }
         // time grid: one line per second
-        ctx.strokeStyle = '#e3dccb'
+        ctx.strokeStyle = grid
         ctx.lineWidth = 1
-        ctx.fillStyle = '#5c574c'
-        ctx.font = '11px system-ui, sans-serif'
+        ctx.fillStyle = muted
+        ctx.font = `11px ${mono}`
         const firstSecond = Math.ceil(frame.windowStart)
         for (let s = firstSecond; s <= frame.windowStart + windowSec; s++) {
           const px = x(s - frame.windowStart)
@@ -77,7 +85,7 @@ export function EegTraces({ names, getFrame, windowSec, microvoltsPerRow = 100, 
         }
         // traces
         ctx.lineWidth = 1.25
-        ctx.strokeStyle = '#111'
+        ctx.strokeStyle = ink
         frame.channels.forEach((data, c) => {
           const mid = 4 + rowH * c + rowH / 2
           const scale = rowH / 2 / microvoltsPerRow
@@ -94,18 +102,18 @@ export function EegTraces({ names, getFrame, windowSec, microvoltsPerRow = 100, 
         })
       }
       // channel labels
-      ctx.fillStyle = '#111'
-      ctx.font = '800 12px system-ui, sans-serif'
+      ctx.fillStyle = ink
+      ctx.font = `600 12px ${mono}`
       names.forEach((name, c) => ctx.fillText(name, 6, 4 + rowH * c + rowH / 2 + 4))
       // scale bar
       const barH = rowH / 2
-      ctx.strokeStyle = '#111'
+      ctx.strokeStyle = ink
       ctx.lineWidth = 2
       ctx.beginPath()
       ctx.moveTo(w - 12, h - bottom - 6)
       ctx.lineTo(w - 12, h - bottom - 6 - barH)
       ctx.stroke()
-      ctx.font = '700 10px system-ui, sans-serif'
+      ctx.font = `600 10px ${mono}`
       ctx.fillText(`${microvoltsPerRow} µV`, w - 58, h - bottom - 8 - barH / 2)
       raf = requestAnimationFrame(draw)
     }
@@ -113,5 +121,5 @@ export function EegTraces({ names, getFrame, windowSec, microvoltsPerRow = 100, 
     return () => cancelAnimationFrame(raf)
   }, [names, windowSec, microvoltsPerRow])
 
-  return <canvas ref={canvasRef} role="img" aria-label={ariaLabel} className="block w-full rounded-lg border-2 border-[var(--nb-ink)]" style={{ height }} />
+  return <canvas ref={canvasRef} role="img" aria-label={ariaLabel} className={`block w-full rounded-sm border border-[var(--nb-edge)] ${className}`} style={{ height }} />
 }

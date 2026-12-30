@@ -1,24 +1,138 @@
 'use client'
 
-import { useId, useRef } from 'react'
-import { motion, MotionConfig, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'framer-motion'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { AnimatePresence, motion, MotionConfig, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'framer-motion'
+import { CursorHud } from '@/components/cursor-hud'
 
-/* ───────── Shared newspaper-style page frame ───────── */
+/* ───────── Shared field-console page frame ───────── */
 
 export function Frame({ children }: { children: React.ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <main className="nb-page">
+      <main className="nb-page" id="main-content">
+        <ConsoleBackdrop />
         <ScrollProgress />
-        <motion.div className="nb-frame" initial={{ opacity: 0, scale: 0.995 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}>
-          <div className="nb-frame-inner">{children}</div>
-        </motion.div>
+        <CursorHud />
+        <a href="#content" className="skip-link">Skip to content</a>
+        <ConsoleBoot />
+        <div className="nb-frame">
+          <div className="nb-frame-inner" id="content">{children}</div>
+        </div>
       </main>
     </MotionConfig>
   )
 }
 
-/** Chunky striped reading-progress bar pinned to the top of the viewport */
+/** Deterministic star field so server and client markup match. */
+const STARS = (() => {
+  let seed = 20261231
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296
+    return seed / 4294967296
+  }
+  return Array.from({ length: 54 }, () => ({
+    x: +(rand() * 100).toFixed(2),
+    y: +(rand() * 100).toFixed(2),
+    size: +(rand() * 1.6 + 0.7).toFixed(2),
+    o: +(rand() * 0.55 + 0.25).toFixed(2),
+    delay: +(rand() * 5).toFixed(2),
+    dur: +(rand() * 3.5 + 2.6).toFixed(2),
+  }))
+})()
+
+/** Fixed deep-space layer that sits behind every page. */
+function ConsoleBackdrop() {
+  return (
+    <div aria-hidden="true" className="console-backdrop">
+      <div className="cb-glow" />
+      <div className="cb-grid" />
+      <div className="cb-floor" />
+      {STARS.map((s, i) => (
+        <span
+          key={i}
+          className="cb-star"
+          style={{ left: `${s.x}%`, top: `${s.y}%`, width: s.size, height: s.size, animationDelay: `${s.delay}s`, animationDuration: `${s.dur}s`, ['--star-o' as string]: s.o }}
+        />
+      ))}
+      <div className="cb-beam" />
+      <div className="cb-scan" />
+      <div className="cb-noise" />
+      <div className="cb-vignette" />
+    </div>
+  )
+}
+
+const BOOT_LINES = [
+  'PIONEER FIELD CONSOLE // UNIT AC-01',
+  '> mounting neural map ............ ok',
+  '> calibrating orbital mesh ....... ok',
+  '> tuning brain-signal scope ...... ok',
+  '> opening channel ................ ok',
+]
+
+/** One-time CRT power-on. Skippable, never blocks content for long, skipped under reduced motion. */
+function ConsoleBoot() {
+  const [phase, setPhase] = useState<'idle' | 'show' | 'leaving' | 'gone'>('idle')
+  const timers = useRef<number[]>([])
+
+  const dismiss = useCallback(() => {
+    setPhase((p) => (p === 'show' ? 'leaving' : p))
+  }, [])
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let seen = false
+    try { seen = sessionStorage.getItem('pioneer-booted') === '1' } catch { /* private mode */ }
+    if (reduce || seen) { setPhase('gone'); return }
+    try { sessionStorage.setItem('pioneer-booted', '1') } catch { /* ignore */ }
+    setPhase('show')
+    timers.current.push(window.setTimeout(() => setPhase((p) => (p === 'show' ? 'leaving' : p)), 1500))
+    timers.current.push(window.setTimeout(() => setPhase('gone'), 1950))
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape' || event.key === 'Enter' || event.key === ' ') dismiss() }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      timers.current.forEach(clearTimeout)
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [dismiss])
+
+  useEffect(() => {
+    if (phase !== 'leaving') return
+    const t = window.setTimeout(() => setPhase('gone'), 420)
+    return () => clearTimeout(t)
+  }, [phase])
+
+  return (
+    <AnimatePresence>
+      {phase === 'show' && (
+        <motion.div
+          key="boot"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Field console starting"
+          className="boot-screen"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0, clipPath: 'inset(48% 0 48% 0)' }}
+          transition={{ duration: 0.4, ease: [0.7, 0, 0.84, 0] }}
+          onClick={dismiss}
+        >
+          <div className="mx-auto flex w-full max-w-xl flex-col gap-1.5">
+            {BOOT_LINES.map((line, i) => (
+              <p key={line} className="boot-line" style={{ animationDelay: `${i * 0.16}s` }}>{line}</p>
+            ))}
+            <div className="boot-bar"><span /></div>
+            <button type="button" onClick={dismiss} className="mt-4 cursor-pointer self-end text-[10px] tracking-[0.22em] text-[#d6e5d0]/70 underline underline-offset-4 hover:text-[#7dffb2]">
+              Skip intro
+            </button>
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+}
+
+/** Reading-progress beam pinned to the top of the viewport */
 function ScrollProgress() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 26, mass: 0.4 })

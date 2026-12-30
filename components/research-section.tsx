@@ -28,6 +28,7 @@ const papers: Paper[] = [
     title: 'Empirical Evaluation of 4-Bit Post-Training Quantization on Llama-3-8B: Memory Footprint, Latency, and Multi-Domain Accuracy on Consumer Hardware',
     abstract:
       'A comprehensive empirical benchmarking of Post-Training Quantization (PTQ) techniques—specifically Activation-Aware Weight Quantization (AWQ) and GPTQ—applied to Meta-Llama-3-8B-Instruct on NVIDIA RTX 4090. Results demonstrate that 4-bit AWQ reduces VRAM footprint from 16.1 GB to 5.7 GB (saving 10.4 GB), boosting decode throughput by 124% (to 121.5 tok/s) with only a 1.8% degradation in zero-shot coding accuracy (HumanEval).',
+    author: 'Ansh Chhari',
     tags: ['#AWQ', '#GPTQ', '#PostTrainingQuantization', '#vLLM', '#RTX4090', '#HumanEval', '#MMLU'],
     pdfUrl: 'https://drive.google.com/file/d/1sblkauILH9eMorbZq_56Ry6tOW8HFf_s/view?usp=sharing',
     status: 'published',

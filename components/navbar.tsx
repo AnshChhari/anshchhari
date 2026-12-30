@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { useIstClock } from '@/hooks/use-clock'
 
 const navItems = [
   { label: 'Research', href: '/research' },
@@ -15,23 +17,9 @@ const navItems = [
 ]
 
 export function Navbar() {
-  const [time, setTime] = useState('')
+  const time = useIstClock()
+  const pathname = usePathname()
   const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const updateTime = () => {
-      setTime(new Intl.DateTimeFormat('en-IN', {
-        timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
-      }).format(new Date()))
-    }
-    updateTime()
-    const interval = setInterval(updateTime, 1000)
-    return () => clearInterval(interval)
-  }, [])
-
-  function closeMenu() {
-    setMenuOpen(false)
-  }
 
   useEffect(() => {
     if (!menuOpen) return
@@ -46,29 +34,60 @@ export function Navbar() {
     }
   }, [menuOpen])
 
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
+
   return (
-    <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }} className="nb-card sticky top-2 z-50 overflow-visible sm:top-3">
-      <div className="flex min-h-14 items-center gap-3 px-3 sm:px-5 lg:min-h-16">
-        <Link href="/" aria-label="Ansh Chhari — home" className="nb-focus flex items-center gap-2">
-          <span className="nb-display grid size-9 place-items-center border-2 border-[var(--nb-ink)] bg-[var(--nb-ink)] text-lg text-[var(--nb-paper)]">AC</span>
+    <motion.header
+      initial={{ opacity: 0, y: -14 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ type: 'spring', stiffness: 260, damping: 26 }}
+      className="nb-card sticky top-2 z-50 overflow-visible border-[var(--nb-ink)] bg-[var(--nb-cream)]/90 backdrop-blur-md sm:top-3"
+    >
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--nb-phosphor)] to-transparent opacity-70" />
+
+      <div className="flex min-h-14 items-center gap-3 px-3 sm:px-4 lg:min-h-16">
+        <Link href="/" aria-label="Ansh Chhari — home" className="nb-focus group flex shrink-0 items-center gap-2.5">
+          <span className="relative grid size-10 place-items-center border border-[var(--nb-ink)] bg-[var(--nb-ink)] text-[var(--nb-paper)] transition-colors group-hover:bg-[var(--nb-phosphor)] group-hover:text-[var(--nb-deep)]">
+            <span className="nb-display text-[26px] leading-none">AC</span>
+            <span aria-hidden="true" className="absolute -right-1 -top-1 size-2 rounded-full border border-[var(--nb-cream)] bg-[var(--nb-phosphor)] shadow-[0_0_8px_var(--nb-phosphor)]" />
+          </span>
           <span className="flex flex-col leading-none">
-            <span className="nb-display text-lg tracking-tight sm:text-xl">Ansh Chhari</span>
-            <span className="nb-kicker mt-1 text-[9px] tracking-[.14em]">Science · Field notes</span>
+            <span className="nb-display text-[23px] tracking-tight sm:text-[25px]">Ansh Chhari</span>
+            <span className="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--nb-muted)]">Field console · AC-01</span>
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden flex-1 items-center justify-center gap-5 md:flex lg:gap-8 xl:gap-10">
-          {navItems.map((item) => <a key={item.href} href={item.href} onClick={closeMenu} className="nb-navlink">{item.label}</a>)}
+        <nav aria-label="Primary navigation" className="hidden flex-1 items-center justify-center gap-6 lg:flex xl:gap-8">
+          {navItems.map((item, index) => {
+            const active = pathname === item.href
+            return (
+              <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className="nb-navlink nb-focus group inline-flex items-baseline gap-1.5">
+                <span aria-hidden="true" className="font-mono text-[9px] tracking-[0.1em] text-[var(--nb-phosphor)] opacity-70">0{index + 1}</span>
+                {item.label}
+              </Link>
+            )
+          })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 md:ml-0 sm:gap-3">
-          <div className="hidden items-center gap-2 sm:flex md:hidden xl:flex" aria-label={`Current time ${time} IST`}>
-            <span className="size-2.5 animate-pulse rounded-full border-2 border-[var(--nb-ink)] bg-[var(--nb-teal)]" aria-hidden="true" />
-            <span className="nb-kicker tabular-nums">{time} IST</span>
+        <div className="ml-auto flex items-center gap-2 lg:ml-0">
+          <div className="hidden items-center gap-2 border border-[var(--nb-line)] px-2.5 py-1.5 sm:flex" aria-label={`Current time ${time} IST`}>
+            <span className="led" aria-hidden="true" />
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] tabular-nums">{time} <span className="text-[var(--nb-muted)]">IST</span></span>
           </div>
-          <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill hidden min-h-10 py-1.5 sm:inline-flex">Connect <ArrowUpRight className="size-4" aria-hidden="true" /></a>
+          <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" className="nb-pill hidden min-h-10 py-1.5 xl:inline-flex">
+            Connect <ArrowUpRight className="size-4" aria-hidden="true" />
+          </a>
           <ThemeToggle />
-          <button type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen((open) => !open)} className="nb-focus inline-flex size-11 items-center justify-center rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] transition-colors hover:bg-[var(--nb-yellow)] md:hidden">
+          <button
+            type="button"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="nb-focus inline-flex size-11 items-center justify-center rounded-sm border border-[var(--nb-ink)] bg-[var(--nb-paper)] transition-colors hover:border-[var(--nb-phosphor)] hover:text-[var(--nb-phosphor)] lg:hidden"
+          >
             {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
           </button>
         </div>
@@ -76,10 +95,41 @@ export function Navbar() {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.nav id="mobile-navigation" aria-label="Mobile navigation" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} className="nb-line-t overflow-hidden md:hidden">
-            <div className="flex flex-col gap-2 p-3">
-              {navItems.map((item, index) => <a key={item.href} href={item.href} onClick={closeMenu} className={`nb-pill justify-between ${['nb-pink', 'nb-teal', 'nb-yellow', 'nb-blue', 'nb-paper'][index]}`}>{item.label}<ArrowUpRight className="size-4" aria-hidden="true" /></a>)}
-              <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="nb-pill nb-orange justify-between">Instagram<ArrowUpRight className="size-4" aria-hidden="true" /></a>
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }}
+            className="overflow-hidden border-t border-[var(--nb-line)] lg:hidden"
+          >
+            <div className="flex max-h-[calc(100dvh-6rem)] flex-col gap-1.5 overflow-y-auto p-3">
+              {navItems.map((item, index) => {
+                const active = pathname === item.href
+                return (
+                  <motion.div key={item.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * index, duration: 0.25 }}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
+                      className={`nb-focus group flex min-h-13 items-center justify-between gap-3 rounded-sm border px-4 py-3 transition-colors ${active ? 'border-[var(--nb-phosphor)] bg-[var(--nb-phosphor-soft)]' : 'border-[var(--nb-line)] bg-[var(--nb-paper)] hover:border-[var(--nb-ink)]'}`}
+                    >
+                      <span className="flex items-baseline gap-3">
+                        <span aria-hidden="true" className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[var(--nb-phosphor)]">0{index + 1}</span>
+                        <span className="nb-display text-2xl">{item.label}</span>
+                      </span>
+                      <ArrowUpRight className="size-5 text-[var(--nb-muted)] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--nb-phosphor)]" aria-hidden="true" />
+                    </Link>
+                  </motion.div>
+                )
+              })}
+              <div className="mt-1 flex items-center justify-between gap-3 border-t border-[var(--nb-line)] px-1 pt-3">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] tabular-nums text-[var(--nb-muted)]">{time} IST</span>
+                <a href="https://www.instagram.com/anshchhari1/" target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)} className="nb-pill nb-yellow min-h-11">
+                  Instagram <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </motion.nav>
         )}

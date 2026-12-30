@@ -268,10 +268,10 @@ export function MeshAnalyzer() {
         <Pop className="nb-card nb-shadow relative h-[380px] sm:h-[480px] lg:h-[600px]">
           <Globe data={globeData} src={src} dst={dst} showLinks={showLinks} autoRotate={false} />
           <div className="pointer-events-none absolute left-3 top-3 flex flex-col gap-1 text-xs font-bold text-[var(--nb-ink)]">
-            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[var(--nb-yellow)]" />Satellite</span>
-            <span className="flex items-center gap-2"><span className="inline-block h-0.5 w-4 bg-[var(--nb-pink)]" />Laser link</span>
-            <span className="flex items-center gap-2"><span className="inline-block h-1 w-4 bg-[var(--nb-orange)]" />Lowest-latency route</span>
-            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[var(--nb-orange)]" />{src.label} <span className="inline-block size-2.5 rounded-full bg-[var(--nb-teal)]" />{dst.label}</span>
+            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[var(--nb-phosphor)] shadow-[0_0_8px_var(--nb-phosphor)]" />Satellite</span>
+            <span className="flex items-center gap-2"><span className="inline-block h-0.5 w-4 bg-[var(--nb-phosphor)] opacity-50" />Laser link</span>
+            <span className="flex items-center gap-2"><span className="inline-block h-1 w-4 bg-[var(--nb-amber)]" />Lowest-latency route</span>
+            <span className="flex items-center gap-2"><span className="inline-block size-2.5 rounded-full bg-[var(--nb-amber)]" />{src.label} <span className="inline-block size-2.5 rounded-full bg-[var(--nb-info)]" />{dst.label}</span>
           </div>
           <label className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border-2 border-[var(--nb-ink)] bg-[var(--nb-paper)] px-3 py-1.5 text-xs font-bold">
             <input type="checkbox" checked={showLinks} onChange={(e) => setShowLinks(e.target.checked)} className="accent-[var(--nb-ink)]" /> Show all links

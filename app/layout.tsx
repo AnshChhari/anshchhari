@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist_Mono } from 'next/font/google'
+import { Geist_Mono, VT323 } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
@@ -7,7 +7,13 @@ import './globals.css'
 const geistMono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-geist-mono',
-});
+})
+
+const vt323 = VT323({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-vt323',
+})
 
 const personStructuredData = {
   '@context': 'https://schema.org',
@@ -19,10 +25,10 @@ const personStructuredData = {
 }
 
 export const metadata: Metadata = {
-  title: 'Ansh Chhari | Medical Student • AI • Robotics • Space',
-  description: 'A science-minded field notebook exploring artificial intelligence, satellite networks, brain-computer interfaces, philosophy, and psychology.',
+  title: 'Ansh Chhari | Field Console — AI, Space, Brain Signals',
+  description: 'A field console for a 17-year-old tinkerer: research papers, live Starlink mesh routing, real EEG brain-signal analysis, launch windows, and lectures worth sitting with.',
   generator: 'v0.app',
-  keywords: ['medical student', 'AI', 'space systems', 'robotics', 'aerospace', 'technology', 'portfolio', 'cinematic'],
+  keywords: ['medical student', 'AI', 'space systems', 'robotics', 'aerospace', 'brain-computer interface', 'Starlink', 'EEG', 'portfolio', 'field console'],
   authors: [{ name: 'Ansh Chhari' }],
   icons: {
     icon: [
@@ -44,7 +50,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#d3c6ad',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#030605' },
+    { media: '(prefers-color-scheme: light)', color: '#e6e2d1' },
+  ],
   width: 'device-width',
   initialScale: 1,
 }
@@ -55,9 +64,9 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${geistMono.variable} font-sans antialiased bg-[var(--nb-page)] text-foreground`}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth" className={`${geistMono.variable} ${vt323.variable} bg-[var(--nb-page)]`}>
+      <body className="font-sans antialiased bg-[var(--nb-page)] text-foreground">
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
           <script
             type="application/ld+json"
             dangerouslySetInnerHTML={{
