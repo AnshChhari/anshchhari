@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { GlitchText } from '@/components/glitch-text'
 import { useIstClock } from '@/hooks/use-clock'
 
 const navItems = [
@@ -49,12 +50,12 @@ export function Navbar() {
 
       <div className="flex min-h-14 items-center gap-3 px-3 sm:px-4 lg:min-h-16">
         <Link href="/" aria-label="Ansh Chhari — home" className="nb-focus group flex shrink-0 items-center gap-2.5">
-          <span className="relative grid size-10 place-items-center border border-[var(--nb-ink)] bg-[var(--nb-ink)] text-[var(--nb-paper)] transition-colors group-hover:bg-[var(--nb-phosphor)] group-hover:text-[var(--nb-deep)]">
+          <span className="relative grid size-10 place-items-center border border-[var(--nb-ink)] bg-[var(--nb-title-bg)] text-[var(--nb-title-fg)] transition-colors group-hover:bg-[var(--nb-phosphor)] group-hover:text-[var(--nb-deep)]">
             <span className="nb-display text-[26px] leading-none">AC</span>
             <span aria-hidden="true" className="absolute -right-1 -top-1 size-2 rounded-full border border-[var(--nb-cream)] bg-[var(--nb-phosphor)] shadow-[0_0_8px_var(--nb-phosphor)]" />
           </span>
           <span className="flex flex-col leading-none">
-            <span className="nb-display text-[23px] tracking-tight sm:text-[25px]">Ansh Chhari</span>
+            <GlitchText text="Ansh Chhari" className="nb-display text-[23px] tracking-tight sm:text-[25px]" hover />
             <span className="mt-1 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[var(--nb-muted)]">Field console · AC-01</span>
           </span>
         </Link>
@@ -65,7 +66,7 @@ export function Navbar() {
             return (
               <Link key={item.href} href={item.href} aria-current={active ? 'page' : undefined} className="nb-navlink nb-focus group inline-flex items-baseline gap-1.5">
                 <span aria-hidden="true" className="font-mono text-[9px] tracking-[0.1em] text-[var(--nb-phosphor)] opacity-70">0{index + 1}</span>
-                {item.label}
+                <GlitchText text={item.label} hover />
               </Link>
             )
           })}
@@ -117,7 +118,7 @@ export function Navbar() {
                     >
                       <span className="flex items-baseline gap-3">
                         <span aria-hidden="true" className="font-mono text-[10px] font-semibold tracking-[0.14em] text-[var(--nb-phosphor)]">0{index + 1}</span>
-                        <span className="nb-display text-2xl">{item.label}</span>
+                        <GlitchText text={item.label} className="nb-display text-2xl" hover />
                       </span>
                       <ArrowUpRight className="size-5 text-[var(--nb-muted)] transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--nb-phosphor)]" aria-hidden="true" />
                     </Link>

@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { useIstClock } from '@/hooks/use-clock'
+import { GlitchText } from '@/components/glitch-text'
 
 const indexLinks = [
   { label: 'Research', href: '/research' },
@@ -33,7 +34,8 @@ export function TickerFooter() {
         <div>
           <p className="nb-kicker text-[var(--nb-red)]">Ansh Chhari · Field notes</p>
           <p className="nb-display mt-2 text-[46px] uppercase leading-[0.84] sm:text-[56px]">
-            Ansh Chhari<span aria-hidden="true" className="cursor-block ml-1.5" />
+            <GlitchText text="Ansh Chhari" variant="strong" hover />
+            <span aria-hidden="true" className="cursor-block ml-1.5" />
           </p>
           <p className="nb-small mt-3 max-w-sm text-[var(--nb-muted)]">
             Exploring the intersection of medicine, technology, and the future &mdash; one instrument at a time.

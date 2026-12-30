@@ -1,3 +1,5 @@
+import { GlitchText } from '@/components/glitch-text'
+
 const bigItems = ['Neural map', 'Orbital mesh', 'EEG lab', 'Launch ledger', 'Lecture archive', 'Research papers']
 const smallItems = ['Signal locked', 'Field notes vol. 01', 'Science / systems / questions', 'Open channel', 'Built on curiosity', 'Night watch active']
 
@@ -22,13 +24,13 @@ export function ConsoleTicker() {
       <Row duration="44s">
         {bigItems.map((item, index) => (
           <span key={item} className="flex shrink-0 items-center">
-            <span
+            <GlitchText
+              text={item}
+              hover
               className={`font-display text-[30px] uppercase leading-none sm:text-[38px] ${
                 index % 3 === 0 ? 'text-outline' : index % 3 === 1 ? 'text-[var(--nb-ink)]' : 'text-[var(--nb-phosphor)]'
               }`}
-            >
-              {item}
-            </span>
+            />
             <span aria-hidden="true" className="mx-5 inline-block size-2 rotate-45 bg-[var(--nb-amber)] sm:mx-7" />
           </span>
         ))}

@@ -377,16 +377,16 @@ export function EegDashboard() {
     <section className="flex flex-col gap-4 lg:gap-6">
       <Pop className="nb-card nb-title-panel nb-shadow relative grid gap-5 p-5 sm:p-7 md:grid-cols-[1fr_150px] md:items-center">
         <div className="space-y-3">
-          <p className="nb-kicker text-[var(--nb-yellow)]">Neurology · BCI · Real recordings</p>
+          <p className="nb-kicker text-[var(--nb-title-accent)]">Neurology · BCI · Real recordings</p>
           <h1 className="nb-display text-4xl sm:text-6xl lg:text-7xl"><BounceLetters text="Brain signal lab" delay={0.1} /></h1>
-          <p className="nb-small max-w-2xl text-[var(--nb-paper)]">
+          <p className="nb-small max-w-2xl">
             Real scalp EEG from a public brain–computer-interface dataset, played back and analysed live in your browser: brainwave bands, the eyes-closed alpha effect,
             and a tiny decoder that reads left- vs right-hand movement from motor-cortex rhythms.
           </p>
         </div>
-        <figure className="relative hidden aspect-[4/5] overflow-hidden border-2 border-[var(--nb-paper)]/70 md:block">
+        <figure className="relative hidden aspect-[4/5] overflow-hidden border-2 border-[var(--nb-title-fg)]/70 md:block">
           <Image src="/images/archive-brain-plate.png" alt="Archival anatomical engraving of the brain with a printed EEG waveform" fill loading="eager" sizes="150px" className="object-cover" />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-[var(--nb-ink)]/85 px-2 py-1 font-mono text-[9px] tracking-widest text-[var(--nb-paper)]">PLATE 02 · NEUROLOGY</figcaption>
+          <figcaption className="nb-plate-cap absolute inset-x-0 bottom-0 px-2 py-1 font-mono text-[9px] tracking-widest">PLATE 02 · NEUROLOGY</figcaption>
         </figure>
       </Pop>
 

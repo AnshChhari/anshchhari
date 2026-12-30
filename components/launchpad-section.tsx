@@ -31,8 +31,8 @@ function LaunchCard({ launch, onOpen, index }: { launch: Launch; onOpen: (launch
 
   return (
     <button type="button" onClick={() => onOpen(launch)} className="nb-card nb-shadow nb-lift nb-focus group flex h-full w-full flex-col text-left">
-      <div className="nb-line-b relative flex h-32 w-full items-center justify-center overflow-hidden bg-[var(--nb-ink)] sm:h-48">
-        {launch.image ? <img src={launch.image} alt={`${launch.name} mission`} className="nb-photo h-full w-full object-cover" /> : <Satellite aria-hidden="true" className="h-12 w-12 text-[var(--nb-paper)]" />}
+      <div className="nb-line-b relative flex h-32 w-full items-center justify-center overflow-hidden bg-[var(--nb-title-bg)] sm:h-48">
+        {launch.image ? <img src={launch.image} alt={`${launch.name} mission`} className="nb-photo h-full w-full object-cover" /> : <Satellite aria-hidden="true" className="h-12 w-12 text-[var(--nb-title-fg)]" />}
         <div className="nb-kicker absolute right-3 top-3 flex items-center gap-2 rounded-sm border-2 border-[var(--nb-ink)] bg-[var(--nb-yellow)] px-2.5 py-1 text-[10px]"><span className="h-2 w-2 animate-pulse rounded-full bg-[var(--nb-ink)]" />{status}</div>
       </div>
       <div className={`nb-line-b px-4 py-2 sm:px-5 ${CARD_COLORS[index % CARD_COLORS.length]}`}>
@@ -80,7 +80,7 @@ export function LaunchpadSection() {
       <div className="space-y-4">
         <div className="nb-pill min-h-0 self-start py-1.5"><Radio className="h-4 w-4 animate-pulse" aria-hidden="true" />Live orbital feed</div>
         <h2 className="nb-display text-5xl md:text-7xl lg:text-8xl"><BounceLetters text="Launchpad" delay={0.15} /></h2>
-        <p className="nb-small max-w-xl text-[var(--nb-paper)]">Upcoming missions, launch windows, and orbital hardware in motion.</p>
+        <p className="nb-small max-w-xl">Upcoming missions, launch windows, and orbital hardware in motion.</p>
       </div>
       <div className="flex flex-col items-start gap-4 md:items-end">
         <p className="hidden border-l border-white/50 pl-4 font-mono text-xs tracking-widest md:block">MISSION<br />LEDGER · 03</p>

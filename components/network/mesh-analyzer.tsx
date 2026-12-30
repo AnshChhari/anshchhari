@@ -203,16 +203,16 @@ export function MeshAnalyzer() {
       {/* Header */}
       <Pop className="nb-card nb-title-panel nb-shadow relative grid gap-5 p-5 sm:p-7 md:grid-cols-[1fr_170px] md:items-center">
         <div className="space-y-3">
-          <p className="nb-kicker text-[var(--nb-yellow)]">Live orbital data · Routing study</p>
+          <p className="nb-kicker text-[var(--nb-title-accent)]">Live orbital data · Routing study</p>
           <h1 className="nb-display text-4xl sm:text-6xl lg:text-7xl"><BounceLetters text="Mesh network analyzer" delay={0.1} /></h1>
-          <p className="nb-small max-w-2xl text-[var(--nb-paper)]">
+          <p className="nb-small max-w-2xl">
             Real Starlink orbits propagated with SGP4, connected by line-of-sight laser links, routed for the lowest latency between two places on Earth,
             plus the Doppler and beam-steering a phone on the ground would see. Every number below is computed in your browser from the data.
           </p>
         </div>
-        <figure className="relative hidden aspect-[3/2] overflow-hidden border-2 border-[var(--nb-paper)]/70 md:block">
+        <figure className="relative hidden aspect-[3/2] overflow-hidden border-2 border-[var(--nb-title-fg)]/70 md:block">
           <Image src="/images/archive-satellite.png" alt="Archival photograph of an early communications satellite above Earth" fill loading="eager" sizes="170px" className="object-cover" />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-[var(--nb-ink)]/85 px-2 py-1 font-mono text-[9px] tracking-widest text-[var(--nb-paper)]">ORBITAL SYSTEMS · PLATE 03</figcaption>
+          <figcaption className="nb-plate-cap absolute inset-x-0 bottom-0 px-2 py-1 font-mono text-[9px] tracking-widest">ORBITAL SYSTEMS · PLATE 03</figcaption>
         </figure>
       </Pop>
 

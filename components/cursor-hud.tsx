@@ -5,10 +5,15 @@ import { useEffect, useRef } from 'react'
 const INTERACTIVE_SELECTOR = 'a, button, [role="button"], [data-cursor]'
 
 /**
- * A field-console reticle that follows the pointer: a phosphor ring, a lagging
- * crosshair pair, and corner brackets that snap onto whatever interactive
- * element is hovered. Pointer-fine desktops only — touch and reduced-motion
- * visitors keep the native cursor.
+ * A field-console reticle that follows the pointer: a phosphor dot pinned
+ * exactly to the cursor, a trailing ring and crosshair pair, and corner
+ * brackets that snap onto whatever interactive element is hovered.
+ *
+ * Runs on the compositor-friendly path: the dot is written straight from the
+ * pointer event, the trailing layers animate only while settling, hover is
+ * detected through pointerover/pointerout (no closest() per move), and element
+ * rects are cached instead of being measured every frame. Pointer-fine
+ * desktops only — touch and reduced-motion visitors keep the native cursor.
  */
 export function CursorHud() {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -21,106 +26,166 @@ export function CursorHud() {
   const pingRef = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
-    const coarsePointer = window.matchMedia('(pointer: coarse)').matches
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (coarsePointer || reduceMotion) return
+    if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const root = rootRef.current
-    if (!root) return
+    const dot = dotRef.current
+    const ringEl = ringRef.current
+    const hLine = hLineRef.current
+    const vLine = vLineRef.current
+    const lock = lockRef.current
+    const readout = readoutRef.current
+    const ping = pingRef.current
+    if (!root || !dot || !ringEl || !hLine || !vLine || !lock || !readout) return
 
     document.documentElement.classList.add('cursor-hud-on')
 
-    const pointer = { x: window.innerWidth / 2, y: window.innerHeight / 2 }
-    const ring = { ...pointer }
-    const cross = { ...pointer }
-    let locked: HTMLElement | null = null
-    let lastReadout = 0
+    let px = window.innerWidth / 2
+    let py = window.innerHeight / 2
+    let rx = px
+    let ry = py
+    let cx = px
+    let cy = py
+    let active = false
     let raf = 0
+    let scrollQueued = false
+    let readoutAt = 0
+    let readoutText = ''
+    let locked: HTMLElement | null = null
+    let lockedRect: DOMRect | null = null
+
+    const writeDot = () => {
+      dot.style.transform = `translate3d(${px}px, ${py}px, 0)`
+    }
+
+    const writeRing = () => {
+      ringEl.style.transform = `translate3d(${rx}px, ${ry}px, 0)`
+      hLine.style.transform = `translate3d(0, ${cy}px, 0)`
+      vLine.style.transform = `translate3d(${cx}px, 0, 0)`
+      readout.style.transform = `translate3d(${Math.round(rx + 20)}px, ${Math.round(ry + 22)}px, 0)`
+    }
 
     const placeLock = () => {
-      const lock = lockRef.current
-      if (!lock || !locked) return
-      const rect = locked.getBoundingClientRect()
-      lock.style.width = `${Math.round(rect.width + 10)}px`
-      lock.style.height = `${Math.round(rect.height + 10)}px`
-      lock.style.transform = `translate3d(${Math.round(rect.left - 5)}px, ${Math.round(rect.top - 5)}px, 0)`
+      if (!locked) return
+      const rect = lockedRect ?? locked.getBoundingClientRect()
+      lockedRect = rect
+      lock.style.width = `${Math.ceil(rect.width + 8)}px`
+      lock.style.height = `${Math.ceil(rect.height + 8)}px`
+      lock.style.transform = `translate3d(${Math.round(rect.left - 4)}px, ${Math.round(rect.top - 4)}px, 0)`
     }
 
-    const writeReadout = (now: number) => {
-      const el = readoutRef.current
-      if (!el || now - lastReadout < 90) return
-      lastReadout = now
-      const x = String(Math.round(pointer.x)).padStart(4, '0')
-      const y = String(Math.round(pointer.y)).padStart(4, '0')
-      const label = locked
-        ? locked.dataset.cursor || (locked.tagName === 'BUTTON' ? 'PRESS' : 'OPEN')
-        : 'TRACK'
-      el.textContent = `X ${x} · Y ${y} · ${label}`
+    const writeReadout = (now: number, force = false) => {
+      if (!force && now - readoutAt < 110) return
+      readoutAt = now
+      const label = locked ? locked.dataset.cursor || (locked.tagName === 'BUTTON' ? 'PRESS' : 'OPEN') : 'TRACK'
+      const next = `X ${String(Math.round(px)).padStart(4, '0')} · Y ${String(Math.round(py)).padStart(4, '0')} · ${label}`
+      if (next !== readoutText) {
+        readoutText = next
+        readout.textContent = next
+      }
     }
 
-    const frame = (now: number) => {
-      ring.x += (pointer.x - ring.x) * 0.2
-      ring.y += (pointer.y - ring.y) * 0.2
-      cross.x += (pointer.x - cross.x) * 0.45
-      cross.y += (pointer.y - cross.y) * 0.45
+    const tick = (now: number) => {
+      raf = 0
+      rx += (px - rx) * 0.34
+      ry += (py - ry) * 0.34
+      cx += (px - cx) * 0.6
+      cy += (py - cy) * 0.6
+      writeRing()
+      const settled = Math.abs(px - rx) < 0.3 && Math.abs(py - ry) < 0.3 && Math.abs(px - cx) < 0.3 && Math.abs(py - cy) < 0.3
+      writeReadout(now, settled)
+      if (active && !settled) raf = requestAnimationFrame(tick)
+    }
 
-      dotRef.current?.style.setProperty('transform', `translate3d(${pointer.x}px, ${pointer.y}px, 0)`)
-      ringRef.current?.style.setProperty('transform', `translate3d(${ring.x}px, ${ring.y}px, 0)`)
-      hLineRef.current?.style.setProperty('transform', `translate3d(0, ${cross.y}px, 0)`)
-      vLineRef.current?.style.setProperty('transform', `translate3d(${cross.x}px, 0, 0)`)
-      readoutRef.current?.style.setProperty('transform', `translate3d(${ring.x + 20}px, ${ring.y + 22}px, 0)`)
-      writeReadout(now)
-      raf = requestAnimationFrame(frame)
+    const kick = () => {
+      if (!raf && active) raf = requestAnimationFrame(tick)
     }
 
     const onPointerMove = (event: PointerEvent) => {
-      pointer.x = event.clientX
-      pointer.y = event.clientY
-      root.dataset.active = 'true'
-      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(INTERACTIVE_SELECTOR) : null
-      if (target !== locked) {
-        locked = target
-        root.dataset.hover = target ? 'true' : 'false'
+      if (event.pointerType === 'touch') return
+      px = event.clientX
+      py = event.clientY
+      if (!active) {
+        active = true
+        root.dataset.active = 'true'
+        rx = px
+        ry = py
+        cx = px
+        cy = py
+        writeRing()
       }
-      placeLock()
+      // The dot is written synchronously so it never trails the hardware cursor.
+      writeDot()
+      kick()
+    }
+
+    const onPointerOver = (event: PointerEvent) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLElement>(INTERACTIVE_SELECTOR) : null
+      if (target === locked) return
+      locked = target
+      lockedRect = target ? target.getBoundingClientRect() : null
+      root.dataset.hover = target ? 'true' : 'false'
+      if (target) placeLock()
+    }
+
+    const onScroll = () => {
+      if (!locked || scrollQueued) return
+      scrollQueued = true
+      requestAnimationFrame(() => {
+        scrollQueued = false
+        if (!locked) return
+        lockedRect = locked.getBoundingClientRect()
+        placeLock()
+      })
     }
 
     const onPointerDown = (event: PointerEvent) => {
-      pointer.x = event.clientX
-      pointer.y = event.clientY
+      px = event.clientX
+      py = event.clientY
       root.dataset.down = 'true'
-      const ping = pingRef.current
+      writeDot()
       if (ping) {
-        ping.style.left = `${event.clientX}px`
-        ping.style.top = `${event.clientY}px`
+        ping.style.left = `${px}px`
+        ping.style.top = `${py}px`
         ping.dataset.fire = 'false'
-        void ping.offsetWidth
-        ping.dataset.fire = 'true'
+        requestAnimationFrame(() => {
+          ping.dataset.fire = 'true'
+        })
       }
+      kick()
     }
 
-    const onPointerUp = () => { root.dataset.down = 'false' }
-    const onLeave = () => { root.dataset.active = 'false'; root.dataset.hover = 'false' }
-    const onEnter = () => { root.dataset.active = 'true' }
-    const onScroll = () => placeLock()
+    const onPointerUp = () => {
+      root.dataset.down = 'false'
+    }
+
+    const onLeave = () => {
+      active = false
+      root.dataset.active = 'false'
+      root.dataset.hover = 'false'
+      locked = null
+      lockedRect = null
+    }
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
+    window.addEventListener('pointerover', onPointerOver, { passive: true })
     window.addEventListener('pointerdown', onPointerDown, { passive: true })
     window.addEventListener('pointerup', onPointerUp, { passive: true })
     window.addEventListener('pointercancel', onPointerUp, { passive: true })
     window.addEventListener('scroll', onScroll, { passive: true })
-    document.addEventListener('mouseleave', onLeave)
-    document.addEventListener('mouseenter', onEnter)
-    raf = requestAnimationFrame(frame)
+    window.addEventListener('resize', onScroll, { passive: true })
+    document.documentElement.addEventListener('mouseleave', onLeave)
 
     return () => {
-      cancelAnimationFrame(raf)
+      if (raf) cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerover', onPointerOver)
       window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointerup', onPointerUp)
       window.removeEventListener('pointercancel', onPointerUp)
       window.removeEventListener('scroll', onScroll)
-      document.removeEventListener('mouseleave', onLeave)
-      document.removeEventListener('mouseenter', onEnter)
+      window.removeEventListener('resize', onScroll)
+      document.documentElement.removeEventListener('mouseleave', onLeave)
       document.documentElement.classList.remove('cursor-hud-on')
     }
   }, [])
