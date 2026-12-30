@@ -67,7 +67,7 @@ export function ResearchSection() {
         {/* Section heading */}
         <Pop className="nb-card nb-title-panel nb-shadow relative grid gap-4 p-5 sm:p-7 md:grid-cols-[1fr_auto] md:items-center">
           <div>
-            <p className="nb-kicker text-[var(--nb-yellow)]">Research archive · Field notes</p>
+            <p className="nb-kicker text-[var(--nb-title-accent)]">Research archive · Field notes</p>
             <h2 className="nb-display mt-2 text-4xl sm:text-5xl md:text-7xl"><BounceLetters text="Research papers" delay={0.15} /></h2>
           </div>
           <p className="nb-kicker hidden border-l border-white/50 pl-5 text-right md:block">Studies<br />&amp; experiments</p>

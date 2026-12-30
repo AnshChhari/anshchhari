@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Pause, Play } from 'lucide-react'
 import { Pop } from '@/components/brutal/ui'
+import { GlitchText } from '@/components/glitch-text'
 
 const FEED_FACTS = [
   { label: 'Loop', value: '7.8 s' },
-  { label: 'Raster', value: '480 × 854' },
+  { label: 'Raster', value: '360 × 640' },
   { label: 'Ink', value: 'Blue on black' },
   { label: 'Audio', value: 'Muted' },
 ]
@@ -15,39 +16,68 @@ const FEED_FACTS = [
 export function OperatorScan() {
   const videoRef = useRef<HTMLVideoElement>(null)
   const timeRef = useRef<HTMLSpanElement>(null)
+  const playingRef = useRef(true)
+  const inViewRef = useRef(false)
   const [playing, setPlaying] = useState(true)
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.pause()
+    let reduceMotion = false
+    try {
+      reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    } catch {
+      reduceMotion = false
+    }
+    if (reduceMotion) {
+      playingRef.current = false
       setPlaying(false)
+      video.pause()
       return
     }
-    video.play().catch(() => setPlaying(false))
-  }, [])
 
-  useEffect(() => {
-    const onVisibilityChange = () => {
-      const video = videoRef.current
+    // Only decode frames while the feed is actually on screen and the tab is awake.
+    const sync = () => {
       if (!video) return
-      if (document.hidden) video.pause()
-      else if (playing) video.play().catch(() => undefined)
+      if (document.hidden || !inViewRef.current || !playingRef.current) {
+        video.pause()
+        return
+      }
+      if (video.paused) video.play().catch(() => {
+        playingRef.current = false
+        setPlaying(false)
+      })
     }
-    document.addEventListener('visibilitychange', onVisibilityChange)
-    return () => document.removeEventListener('visibilitychange', onVisibilityChange)
-  }, [playing])
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        inViewRef.current = entries[0]?.isIntersecting ?? false
+        sync()
+      },
+      { threshold: 0.15 },
+    )
+    observer.observe(video)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
 
   const toggle = () => {
     const video = videoRef.current
     if (!video) return
     if (video.paused) {
-      video.play().catch(() => undefined)
+      playingRef.current = true
       setPlaying(true)
+      video.play().catch(() => {
+        playingRef.current = false
+        setPlaying(false)
+      })
     } else {
-      video.pause()
+      playingRef.current = false
       setPlaying(false)
+      video.pause()
     }
   }
 
@@ -73,10 +103,11 @@ export function OperatorScan() {
             <div className="hud-corners relative size-full overflow-hidden border border-[var(--nb-line)] bg-black">
               <video
                 ref={videoRef}
-                className="size-full object-cover"
+                className="operator-video size-full object-cover"
                 muted
                 loop
                 playsInline
+                disablePictureInPicture
                 preload="metadata"
                 poster="/media/operator-scan-poster.jpg"
                 onTimeUpdate={(event) => {
@@ -109,7 +140,9 @@ export function OperatorScan() {
         <div className="flex flex-col gap-5 p-5 sm:gap-6 sm:p-7">
           <Pop className="flex flex-col gap-2.5">
             <p className="nb-kicker text-[var(--nb-red)]">Operator · visual</p>
-            <h2 id="scan-title" className="nb-h2 max-w-[20ch]">A person, rebuilt out of characters.</h2>
+            <h2 id="scan-title" className="nb-h2 max-w-[20ch]">
+              <GlitchText text="A person, rebuilt out of characters." variant="strong" hover />
+            </h2>
             <p className="nb-small max-w-xl text-[var(--nb-muted)]">
               Every frame of this loop is a silhouette re-inked in glyphs, then wiped back to black &mdash; a sketch of a signal rather than a photograph of a face. It runs beside the console as a reminder of the whole method here: read the signal, reconstruct what carried it.
             </p>

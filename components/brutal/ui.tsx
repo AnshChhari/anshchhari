@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform, type Variants } from 'framer-motion'
 import { CursorHud } from '@/components/cursor-hud'
+import { GlitchText } from '@/components/glitch-text'
 
 /* ───────── Shared field-console page frame ───────── */
 
@@ -30,7 +31,7 @@ const STARS = (() => {
     seed = (seed * 1664525 + 1013904223) % 4294967296
     return seed / 4294967296
   }
-  return Array.from({ length: 54 }, () => ({
+  return Array.from({ length: 28 }, () => ({
     x: +(rand() * 100).toFixed(2),
     y: +(rand() * 100).toFixed(2),
     size: +(rand() * 1.6 + 0.7).toFixed(2),
@@ -190,9 +191,9 @@ export function Magnetic({ children, className = '', strength = 0.3 }: { childre
   )
 }
 
-/** Keeps legacy call sites while rendering publication-style, non-animated headings. */
+/** Keeps legacy call sites; display headings get the console's glitch treatment. */
 export function BounceLetters({ text, className = '' }: { text: string; delay?: number; className?: string; wordClassName?: string }) {
-  return <span className={className}>{text}</span>
+  return <GlitchText text={text} className={className} variant="strong" />
 }
 
 /** Moves children with the page scroll at a different speed (parallax) */

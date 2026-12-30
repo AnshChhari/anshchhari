@@ -83,12 +83,46 @@ function Typewriter({ text, speed = 20, delay = 550 }: { text: string; speed?: n
 
 export function Hero() {
   const cardRef = useRef<HTMLElement>(null)
+  const spotRef = useRef<HTMLDivElement>(null)
+  const spotFrame = useRef(0)
+  const pointerPos = useRef({ x: 0, y: 0 })
+
+  // The spotlight is a GPU-composited layer moved with translate3d: updating a
+  // radial-gradient centre instead would repaint the whole hero on every move.
+  useEffect(() => {
+    const card = cardRef.current
+    const spot = spotRef.current
+    if (!card || !spot) return
+    const rect = card.getBoundingClientRect()
+    spot.style.transform = `translate3d(${Math.round(rect.width * 0.5)}px, ${Math.round(rect.height * 0.34)}px, 0)`
+    spot.dataset.active = 'true'
+    return () => {
+      if (spotFrame.current) cancelAnimationFrame(spotFrame.current)
+    }
+  }, [])
+
+  function applySpotlight() {
+    spotFrame.current = 0
+    const card = cardRef.current
+    const spot = spotRef.current
+    if (!card || !spot) return
+    const rect = card.getBoundingClientRect()
+    spot.style.transform = `translate3d(${Math.round(pointerPos.current.x - rect.left)}px, ${Math.round(pointerPos.current.y - rect.top)}px, 0)`
+  }
 
   function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
-    if (event.pointerType !== 'mouse' || !cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    cardRef.current.style.setProperty('--mx', `${event.clientX - rect.left}px`)
-    cardRef.current.style.setProperty('--my', `${event.clientY - rect.top}px`)
+    if (event.pointerType !== 'mouse') return
+    pointerPos.current.x = event.clientX
+    pointerPos.current.y = event.clientY
+    const spot = spotRef.current
+    if (spot && spot.dataset.active !== 'true') spot.dataset.active = 'true'
+    if (!spotFrame.current) spotFrame.current = requestAnimationFrame(applySpotlight)
+  }
+
+  function handlePointerLeave(event: React.PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse') return
+    const spot = spotRef.current
+    if (spot) spot.dataset.active = 'false'
   }
 
   return (
@@ -98,15 +132,12 @@ export function Hero() {
       initial="hidden"
       animate="visible"
       onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
       aria-labelledby="hero-title"
       className="nb-card hud-corners relative border-[var(--nb-ink)]"
     >
       {/* cursor-following console spotlight */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{ background: 'radial-gradient(560px circle at var(--mx, 50%) var(--my, 30%), var(--nb-phosphor-soft), transparent 65%)' }}
-      />
+      <div ref={spotRef} aria-hidden="true" className="hero-spot z-0" data-active="false" />
 
       {/* system strip */}
       <div className="console-bar relative z-10">
@@ -166,7 +197,7 @@ export function Hero() {
           <div className="pointer-events-none relative z-10 flex items-start justify-between gap-3 p-4 sm:p-5">
             <div>
               <p className="nb-kicker flex items-center gap-2 text-[var(--nb-ink)]"><span className="led" aria-hidden="true" /> Neural map</p>
-              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[var(--nb-muted)]">Signal cascade · live</p>
+              <p className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[var(--nb-muted)]">Forward + backprop · live</p>
             </div>
             <div className="text-right font-mono text-[9.5px] uppercase tracking-[0.16em] text-[var(--nb-muted)]">
               <p>7 layers · 41 nodes</p>
@@ -180,9 +211,9 @@ export function Hero() {
 
           <div className="pointer-events-none relative z-10 mt-auto flex flex-wrap items-end justify-between gap-2 p-4 sm:p-5">
             <ul className="flex items-center gap-4 font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[var(--nb-muted)]">
-              <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--nb-phosphor)] shadow-[0_0_8px_var(--nb-phosphor)]" /> Signal</li>
-              <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--nb-amber)] shadow-[0_0_8px_var(--nb-amber)]" /> Relay</li>
-              <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--nb-info)] shadow-[0_0_8px_var(--nb-info)]" /> Probe</li>
+              <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--nb-phosphor)] shadow-[0_0_8px_var(--nb-phosphor)]" /> Forward</li>
+              <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full bg-[var(--nb-phosphor)] opacity-60" /> Weight</li>
+              <li className="flex items-center gap-1.5"><span aria-hidden="true" className="size-1.5 rounded-full border border-[var(--nb-phosphor)]" /> Backprop</li>
             </ul>
             <p className="hidden font-mono text-[9.5px] font-semibold uppercase tracking-[0.16em] text-[var(--nb-muted)] sm:block">Click the map to fire a wave</p>
           </div>

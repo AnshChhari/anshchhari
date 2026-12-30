@@ -34,6 +34,12 @@
   --nb-info: #2c5f8f;
   --nb-deep: #10160f;
 
+  /* Inverted title slabs: always a dark surface with light type in both themes */
+  --nb-title-bg: #10160f;
+  --nb-title-fg: #f6f3e6;
+  --nb-title-accent: #ebd99f;
+  --nb-title-stripe: rgba(246, 243, 230, 0.06);
+
   /* shadcn/ui surfaces */
   --background: #f1eee0;
   --foreground: #10160f;
@@ -98,6 +104,11 @@
   --nb-amber: #ffb45c;
   --nb-info: #7ab6ff;
   --nb-deep: #030605;
+
+  --nb-title-bg: #040a07;
+  --nb-title-fg: #d6e5d0;
+  --nb-title-accent: #ffb45c;
+  --nb-title-stripe: rgba(214, 229, 208, 0.05);
 
   --background: #060b09;
   --foreground: #d6e5d0;
@@ -216,9 +227,13 @@
 @utility nb-paper { background-color: var(--nb-paper); }
 @utility nb-cream { background-color: var(--nb-cream); }
 @utility nb-title-panel {
-  color: var(--nb-paper);
-  background-color: var(--nb-ink);
-  background-image: repeating-linear-gradient(135deg, rgba(246, 243, 230, 0.06) 0, rgba(246, 243, 230, 0.06) 1px, transparent 1px, transparent 10px);
+  color: var(--nb-title-fg);
+  background-color: var(--nb-title-bg);
+  background-image: repeating-linear-gradient(135deg, var(--nb-title-stripe) 0, var(--nb-title-stripe) 1px, transparent 1px, transparent 10px);
+}
+@utility nb-plate-cap {
+  background-color: color-mix(in oklab, var(--nb-title-bg) 86%, transparent);
+  color: var(--nb-title-fg);
 }
 
 @layer components {
@@ -435,12 +450,6 @@
   .nb-dialog [data-slot="dialog-close"] { border: var(--nb-border) solid var(--nb-ink); border-radius: 2px; background: var(--nb-yellow); color: var(--nb-ink); opacity: 1; --tw-ring-color: var(--nb-ink); --tw-ring-offset-color: var(--nb-paper); }
   .nb-dialog [data-slot="dialog-close"]:hover { background: var(--nb-orange); }
 
-  .dark .nb-title-panel {
-    background-color: var(--nb-ink);
-    color: var(--nb-paper);
-    background-image: repeating-linear-gradient(135deg, rgba(6, 11, 9, 0.08) 0, rgba(6, 11, 9, 0.08) 1px, transparent 1px, transparent 10px);
-  }
-
   /* ───────── Legacy playful bits (kept for unused showcase components) ───────── */
 
   .nb-spin { animation: nb-spin 14s linear infinite; }
@@ -482,6 +491,7 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
+    contain: layout paint style;
   }
   .cb-glow {
     position: absolute;
@@ -491,10 +501,11 @@
       radial-gradient(38% 34% at 86% 78%, color-mix(in oklab, var(--nb-amber) 11%, transparent), transparent 70%),
       radial-gradient(50% 44% at 55% 45%, color-mix(in oklab, var(--nb-info) 7%, transparent), transparent 72%);
     animation: cb-breathe 16s ease-in-out infinite alternate;
+    will-change: transform, opacity;
   }
   .cb-grid {
     position: absolute;
-    inset: -10% -10% -30%;
+    inset: -56px -10% -30%;
     background-image:
       linear-gradient(var(--nb-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--nb-grid) 1px, transparent 1px);
@@ -502,6 +513,7 @@
     mask-image: radial-gradient(70% 60% at 50% 42%, black 20%, transparent 100%);
     -webkit-mask-image: radial-gradient(70% 60% at 50% 42%, black 20%, transparent 100%);
     animation: cb-grid-drift 26s linear infinite;
+    will-change: transform;
   }
   .cb-floor {
     position: absolute;
@@ -509,16 +521,23 @@
     right: -20%;
     bottom: -6%;
     height: 42vh;
-    background-image:
-      linear-gradient(color-mix(in oklab, var(--nb-phosphor) 26%, transparent) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in oklab, var(--nb-phosphor) 22%, transparent) 1px, transparent 1px);
-    background-size: 64px 44px;
+    overflow: hidden;
     transform: perspective(520px) rotateX(66deg);
     transform-origin: 50% 100%;
     mask-image: linear-gradient(to top, black 10%, transparent 92%);
     -webkit-mask-image: linear-gradient(to top, black 10%, transparent 92%);
     opacity: 0.5;
+  }
+  .cb-floor::before {
+    content: '';
+    position: absolute;
+    inset: -44px 0 0;
+    background-image:
+      linear-gradient(color-mix(in oklab, var(--nb-phosphor) 26%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in oklab, var(--nb-phosphor) 22%, transparent) 1px, transparent 1px);
+    background-size: 64px 44px;
     animation: cb-floor 9s linear infinite;
+    will-change: transform;
   }
   .cb-star {
     position: absolute;
@@ -535,8 +554,8 @@
     z-index: 130;
     transform: translateY(-200%);
     padding: 10px 14px;
-    background: var(--nb-ink);
-    color: var(--nb-paper);
+    background: var(--nb-title-bg);
+    color: var(--nb-title-fg);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -556,15 +575,17 @@
     left: 0;
     right: 0;
     height: 180px;
-    top: -200px;
+    top: 0;
     background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--nb-phosphor) 7%, transparent), transparent);
     animation: cb-beam 9s linear infinite;
+    will-change: transform;
   }
   .cb-noise {
     position: absolute;
     inset: 0;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.055;
+    background-image: url('/media/noise.png');
+    background-size: 96px 96px;
   }
   .cb-vignette {
     position: absolute;
@@ -573,9 +594,9 @@
   }
 
   @keyframes cb-breathe { from { transform: scale(1) translate3d(0, 0, 0); opacity: 0.85; } to { transform: scale(1.06) translate3d(1.5%, -1%, 0); opacity: 1; } }
-  @keyframes cb-grid-drift { to { background-position: 56px 56px, 56px 56px; } }
-  @keyframes cb-floor { to { background-position: 0 44px, 0 0; } }
-  @keyframes cb-beam { 0% { top: -200px; } 100% { top: 110%; } }
+  @keyframes cb-grid-drift { to { transform: translate3d(56px, 56px, 0); } }
+  @keyframes cb-floor { to { transform: translate3d(0, 44px, 0); } }
+  @keyframes cb-beam { 0% { transform: translate3d(0, -200px, 0); } 100% { transform: translate3d(0, 110vh, 0); } }
 
   /* HUD corner brackets on a panel */
   .hud-corners::before,
@@ -694,7 +715,8 @@
     width: 0;
     height: 0;
     opacity: 0;
-    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition: opacity 0.16s ease;
+    will-change: transform;
   }
   .cursor-hud[data-hover='true'] .cursor-hud__lock { opacity: 1; }
   .cursor-hud__lock span {
@@ -793,26 +815,46 @@
     background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.35) 0, rgba(0, 0, 0, 0.35) 1px, transparent 1px, transparent 3px);
   }
 
-  /* Scan bar sweeping down the operator feed */
+  /* Scan bar sweeping down the operator feed (transform-only so it stays on the compositor) */
   .scan-bar {
     position: absolute;
     left: 0;
     right: 0;
+    top: 0;
     height: 22%;
     pointer-events: none;
     background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--nb-info) 26%, transparent), transparent);
     animation: scan-bar 4.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    will-change: transform;
   }
   @keyframes scan-bar {
-    0% { top: -25%; }
-    100% { top: 105%; }
+    0% { transform: translate3d(0, -114%, 0); }
+    100% { transform: translate3d(0, 477%, 0); }
   }
+  .operator-video { transform: translateZ(0); backface-visibility: hidden; }
 
   /* Duotone archival plate */
   .duotone {
     filter: grayscale(1) contrast(1.25) brightness(0.92);
   }
   .dark .duotone { filter: grayscale(1) contrast(1.35) brightness(0.72) sepia(0.5) hue-rotate(52deg) saturate(2.2); }
+
+  /* Cursor-following console spotlight — a promoted layer moved with translate3d */
+  .hero-spot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1100px;
+    height: 1100px;
+    margin: -550px 0 0 -550px;
+    border-radius: 999px;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--nb-phosphor-soft), transparent 66%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    will-change: transform;
+  }
+  .hero-spot[data-active='true'] { opacity: 1; }
 
   /* Glitch headline layers */
   .glitch-text { position: relative; display: inline-block; }
