@@ -1,14 +1,14 @@
 'use client'
 
-// Small hand-rolled SVG charts in the comic style. Validated series colours (dataviz validator, surface #fbf5e8):
-// slot 1 #d9620f, slot 2 #2f5fc4 — CVD ΔE ≥ 27, contrast ≥ 3:1. Single-series charts use ink.
+// Small hand-rolled SVG charts. Colours resolve from the console theme tokens so they read on both
+// the night-watch surface and the daylight paper log.
 
 import { useEffect, useRef, useState } from 'react'
 
-export const SERIES = ['#d9620f', '#2f5fc4'] as const
-const INK = '#111111'
-const GRID = '#e3dccb'
-const MUTED = '#5c574c'
+export const SERIES = ['var(--series-1)', 'var(--series-2)'] as const
+const INK = 'var(--nb-ink)'
+const GRID = 'var(--nb-chart-grid)'
+const MUTED = 'var(--nb-muted)'
 
 function useWidth<T extends HTMLElement>() {
   const ref = useRef<T>(null)
@@ -92,7 +92,7 @@ export function LineChart({
         <svg width={width} height={height} role="img" aria-label={ariaLabel} onPointerMove={onMove} onPointerLeave={() => setHover(null)} className="touch-none select-none">
           {niceTicks(yMin, yMax, 4).map((t) => (
             <g key={t}>
-              <line x1={pad.l} x2={pad.l + w} y1={sy(t)} y2={sy(t)} stroke={t === 0 && zeroLine ? '#b9b2a2' : GRID} strokeWidth={1} />
+              <line x1={pad.l} x2={pad.l + w} y1={sy(t)} y2={sy(t)} stroke={t === 0 && zeroLine ? 'var(--nb-line)' : GRID} strokeWidth={1} />
               <text x={pad.l - 6} y={sy(t)} dy="0.32em" textAnchor="end" fontSize={11} fill={MUTED} style={{ fontVariantNumeric: 'tabular-nums' }}>{formatY(t)}</text>
             </g>
           ))}
@@ -110,7 +110,7 @@ export function LineChart({
           <path d={path} fill="none" stroke={INK} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
           {hp && (
             <g>
-              <line x1={sx(hp.x)} x2={sx(hp.x)} y1={pad.t} y2={pad.t + h} stroke="#8a8474" strokeWidth={1} />
+              <line x1={sx(hp.x)} x2={sx(hp.x)} y1={pad.t} y2={pad.t + h} stroke="var(--nb-muted)" strokeWidth={1} />
               <circle cx={sx(hp.x)} cy={sy(hp.y)} r={5} fill={INK} stroke="var(--nb-paper)" strokeWidth={2} />
             </g>
           )}
@@ -179,7 +179,7 @@ export function BarChart({
               })}
             </g>
           ))}
-          <line x1={pad.l} x2={pad.l + w} y1={pad.t + h} y2={pad.t + h} stroke="#b9b2a2" strokeWidth={1} />
+          <line x1={pad.l} x2={pad.l + w} y1={pad.t + h} y2={pad.t + h} stroke="var(--nb-line)" strokeWidth={1} />
         </svg>
       )}
       {hover && hv !== null && (
@@ -206,7 +206,7 @@ export function StripPlot({
 }) {
   const { ref, width } = useWidth<HTMLDivElement>()
   const [hover, setHover] = useState<number | null>(null)
-  const pad = { l: 64, r: 14, t: 18, b: 34 }
+  const pad = { l: 88, r: 14, t: 18, b: 34 }
   const w = Math.max(0, width - pad.l - pad.r)
   const rowH = (height - pad.t - pad.b) / series.length
   const ext = Math.max(...items.map((d) => Math.abs(d.value)), 0.1) * 1.1
